@@ -313,6 +313,16 @@
          },
          "type" : "list"
       },
+      "com.amazonaws.invoicing#CountryCode" : {
+         "traits" : {
+            "smithy.api#length" : {
+               "max" : 2,
+               "min" : 2
+            },
+            "smithy.api#pattern" : "^[A-Z]{2}$"
+         },
+         "type" : "string"
+      },
       "com.amazonaws.invoicing#CreateInvoiceUnit" : {
          "errors" : [
             {
@@ -472,6 +482,12 @@
                   "smithy.api#required" : {}
                }
             },
+            "EinvoiceDeliveryEmail" : {
+               "target" : "com.amazonaws.invoicing#EmailString",
+               "traits" : {
+                  "smithy.api#documentation" : "<p>The production email address that receives customer invoices for Zip.</p>"
+               }
+            },
             "EinvoiceDeliveryEnabled" : {
                "target" : "smithy.api#Boolean",
                "traits" : {
@@ -483,6 +499,18 @@
                "target" : "com.amazonaws.invoicing#EinvoiceDeliveryPreference",
                "traits" : {
                   "smithy.api#documentation" : "<p>Specifies the e-invoice delivery configuration including document types, attachment types, and customization settings for the portal.</p>"
+               }
+            },
+            "MarketplacePunchOutEnabled" : {
+               "target" : "smithy.api#Boolean",
+               "traits" : {
+                  "smithy.api#documentation" : "<p>Specifies whether Amazon Web Services Marketplace PunchOut is enabled for this procurement portal connection. The default value is false.</p>"
+               }
+            },
+            "MarketplacePunchOutPreference" : {
+               "target" : "com.amazonaws.invoicing#MarketplacePunchOutPreference",
+               "traits" : {
+                  "smithy.api#documentation" : "<p>The configuration for Amazon Web Services Marketplace PunchOut. This member is required for Coupa when <code>MarketplacePunchOutEnabled</code> is <code>true</code>.</p>"
                }
             },
             "ProcurementPortalInstanceEndpoint" : {
@@ -530,7 +558,7 @@
             "SupplierIdentifier" : {
                "target" : "com.amazonaws.invoicing#BasicStringWithoutSpace",
                "traits" : {
-                  "smithy.api#documentation" : "<p>The unique identifier for the supplier in the procurement portal.</p>",
+                  "smithy.api#documentation" : "<p>Specifies the supplier identifier in the procurement portal. The value depends on the portal:</p> <ul> <li> <p>For Coupa, specify a free-form value.</p> </li> <li> <p>For all other portals, call <code>ListProcurementPortals</code> to get the portal identifier, and then call <code>ListProcurementPortalSuppliers</code>. Use the exact <code>SupplierIdentifier</code> that the operation returns for the appropriate environment.</p> </li> </ul>",
                   "smithy.api#required" : {}
                }
             },
@@ -688,6 +716,9 @@
          "errors" : [
             {
                "target" : "com.amazonaws.invoicing#AccessDeniedException"
+            },
+            {
+               "target" : "com.amazonaws.invoicing#ConflictException"
             },
             {
                "target" : "com.amazonaws.invoicing#InternalServerException"
@@ -918,7 +949,7 @@
             "Protocol" : {
                "target" : "com.amazonaws.invoicing#Protocol",
                "traits" : {
-                  "smithy.api#documentation" : "<p>The communication protocol to use for e-invoice delivery.</p>",
+                  "smithy.api#documentation" : "<p>The communication protocol to use for e-invoice delivery. The value depends on the portal:</p> <ul> <li> <p>For Zip, use Universal Business Language (<code>UBL</code>).</p> </li> <li> <p>For all other procurement portals, use commerce eXtensible Markup Language (cXML).</p> </li> </ul>",
                   "smithy.api#required" : {}
                }
             },
@@ -958,7 +989,8 @@
                "max" : 1024,
                "min" : 1
             },
-            "smithy.api#pattern" : "^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$"
+            "smithy.api#pattern" : "^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$",
+            "smithy.api#sensitive" : {}
          },
          "type" : "string"
       },
@@ -979,6 +1011,20 @@
          },
          "traits" : {
             "smithy.api#documentation" : "<p>The organization name providing Amazon Web Services services.</p>"
+         },
+         "type" : "structure"
+      },
+      "com.amazonaws.invoicing#FeatureConfigurations" : {
+         "members" : {
+            "InvoiceConfiguration" : {
+               "target" : "com.amazonaws.invoicing#InvoiceConfiguration",
+               "traits" : {
+                  "smithy.api#documentation" : "<p>The invoice configuration settings for the procurement portal.</p>"
+               }
+            }
+         },
+         "traits" : {
+            "smithy.api#documentation" : "<p>Contains the default feature configuration settings for a procurement portal.</p>"
          },
          "type" : "structure"
       },
@@ -1310,6 +1356,26 @@
             "smithy.api#documentation" : "<p>The processing request failed because of an unknown error, exception, or failure. </p>",
             "smithy.api#error" : "server",
             "smithy.api#httpError" : 500
+         },
+         "type" : "structure"
+      },
+      "com.amazonaws.invoicing#InvoiceConfiguration" : {
+         "members" : {
+            "AttachmentTypes" : {
+               "target" : "com.amazonaws.invoicing#EinvoiceDeliveryAttachmentTypes",
+               "traits" : {
+                  "smithy.api#documentation" : "<p>The attachment types supported by the procurement portal for e-invoice delivery.</p>"
+               }
+            },
+            "DocumentTypes" : {
+               "target" : "com.amazonaws.invoicing#EinvoiceDeliveryDocumentTypes",
+               "traits" : {
+                  "smithy.api#documentation" : "<p>The e-invoice document types supported by the procurement portal.</p>"
+               }
+            }
+         },
+         "traits" : {
+            "smithy.api#documentation" : "<p>Specifies the supported document types and attachment types for invoice delivery to a procurement portal.</p>"
          },
          "type" : "structure"
       },
@@ -1660,6 +1726,18 @@
                "traits" : {
                   "smithy.api#enumValue" : "PAYMENT_RECEIPT"
                }
+            },
+            "SETTLEMENT_STATEMENT" : {
+               "target" : "smithy.api#Unit",
+               "traits" : {
+                  "smithy.api#enumValue" : "SETTLEMENT_STATEMENT"
+               }
+            },
+            "SETTLEMENT_STATEMENT_CREDIT" : {
+               "target" : "smithy.api#Unit",
+               "traits" : {
+                  "smithy.api#enumValue" : "SETTLEMENT_STATEMENT_CREDIT"
+               }
             }
          },
          "type" : "enum"
@@ -1813,6 +1891,12 @@
             },
             {
                "target" : "com.amazonaws.invoicing#ListProcurementPortalPreferences"
+            },
+            {
+               "target" : "com.amazonaws.invoicing#ListProcurementPortals"
+            },
+            {
+               "target" : "com.amazonaws.invoicing#ListProcurementPortalSuppliers"
             },
             {
                "target" : "com.amazonaws.invoicing#ListTagsForResource"
@@ -2570,6 +2654,166 @@
          },
          "type" : "structure"
       },
+      "com.amazonaws.invoicing#ListProcurementPortalSuppliers" : {
+         "errors" : [
+            {
+               "target" : "com.amazonaws.invoicing#AccessDeniedException"
+            },
+            {
+               "target" : "com.amazonaws.invoicing#InternalServerException"
+            },
+            {
+               "target" : "com.amazonaws.invoicing#ResourceNotFoundException"
+            },
+            {
+               "target" : "com.amazonaws.invoicing#ThrottlingException"
+            },
+            {
+               "target" : "com.amazonaws.invoicing#ValidationException"
+            }
+         ],
+         "input" : {
+            "target" : "com.amazonaws.invoicing#ListProcurementPortalSuppliersRequest"
+         },
+         "output" : {
+            "target" : "com.amazonaws.invoicing#ListProcurementPortalSuppliersResponse"
+         },
+         "traits" : {
+            "smithy.api#documentation" : "<p>Returns the allowlisted suppliers for a specified procurement portal, including supplier identifiers and associated metadata. Use this operation to select a supplier identifier for every portal except Coupa. For faster, more reliable responses, use pagination.</p>",
+            "smithy.api#paginated" : {
+               "inputToken" : "NextToken",
+               "items" : "ProcurementPortalSuppliers",
+               "outputToken" : "NextToken",
+               "pageSize" : "MaxResults"
+            },
+            "smithy.api#readonly" : {}
+         },
+         "type" : "operation"
+      },
+      "com.amazonaws.invoicing#ListProcurementPortalSuppliersRequest" : {
+         "members" : {
+            "MaxResults" : {
+               "target" : "com.amazonaws.invoicing#MaxResults",
+               "traits" : {
+                  "smithy.api#default" : 100,
+                  "smithy.api#documentation" : "<p>The maximum number of results to return in a single call. To retrieve the remaining results, make another call with the returned NextToken value. Default is 100.</p>"
+               }
+            },
+            "NextToken" : {
+               "target" : "com.amazonaws.invoicing#BasicStringWithoutSpace",
+               "traits" : {
+                  "smithy.api#documentation" : "<p>The token for the next set of results. You received this token from a previous call.</p>"
+               }
+            },
+            "PortalIdentifier" : {
+               "target" : "com.amazonaws.invoicing#ProcurementPortalIdString",
+               "traits" : {
+                  "smithy.api#documentation" : "<p>The unique identifier of the procurement portal for which to list suppliers. Use the <code>PortalIdentifier</code> value returned by <code>ListProcurementPortals</code>.</p>",
+                  "smithy.api#required" : {}
+               }
+            }
+         },
+         "traits" : {
+            "smithy.api#input" : {}
+         },
+         "type" : "structure"
+      },
+      "com.amazonaws.invoicing#ListProcurementPortalSuppliersResponse" : {
+         "members" : {
+            "NextToken" : {
+               "target" : "com.amazonaws.invoicing#BasicStringWithoutSpace",
+               "traits" : {
+                  "smithy.api#documentation" : "<p>The token to use to retrieve the next set of results, or null if there are no more results.</p>"
+               }
+            },
+            "ProcurementPortalSuppliers" : {
+               "target" : "com.amazonaws.invoicing#ProcurementPortalSuppliers",
+               "traits" : {
+                  "smithy.api#documentation" : "<p>The list of suppliers configured for the specified procurement portal.</p>",
+                  "smithy.api#required" : {}
+               }
+            }
+         },
+         "traits" : {
+            "smithy.api#output" : {}
+         },
+         "type" : "structure"
+      },
+      "com.amazonaws.invoicing#ListProcurementPortals" : {
+         "errors" : [
+            {
+               "target" : "com.amazonaws.invoicing#AccessDeniedException"
+            },
+            {
+               "target" : "com.amazonaws.invoicing#InternalServerException"
+            },
+            {
+               "target" : "com.amazonaws.invoicing#ThrottlingException"
+            },
+            {
+               "target" : "com.amazonaws.invoicing#ValidationException"
+            }
+         ],
+         "input" : {
+            "target" : "com.amazonaws.invoicing#ListProcurementPortalsRequest"
+         },
+         "output" : {
+            "target" : "com.amazonaws.invoicing#ListProcurementPortalsResponse"
+         },
+         "traits" : {
+            "smithy.api#documentation" : "<p>Returns the Amazon Web Services-supported procurement portals for e-invoice delivery and purchase order retrieval. Each entry includes the portal identifier, name, and default feature configurations, which define the supported document and attachment types. For faster, more reliable responses, use pagination.</p>",
+            "smithy.api#paginated" : {
+               "inputToken" : "NextToken",
+               "items" : "ProcurementPortals",
+               "outputToken" : "NextToken",
+               "pageSize" : "MaxResults"
+            },
+            "smithy.api#readonly" : {}
+         },
+         "type" : "operation"
+      },
+      "com.amazonaws.invoicing#ListProcurementPortalsRequest" : {
+         "members" : {
+            "MaxResults" : {
+               "target" : "com.amazonaws.invoicing#MaxResults",
+               "traits" : {
+                  "smithy.api#default" : 100,
+                  "smithy.api#documentation" : "<p>The maximum number of results to return in a single call. To retrieve the remaining results, make another call with the returned NextToken value. Default is 100.</p>"
+               }
+            },
+            "NextToken" : {
+               "target" : "com.amazonaws.invoicing#BasicStringWithoutSpace",
+               "traits" : {
+                  "smithy.api#documentation" : "<p>The token for the next set of results. You received this token from a previous call.</p>"
+               }
+            }
+         },
+         "traits" : {
+            "smithy.api#input" : {}
+         },
+         "type" : "structure"
+      },
+      "com.amazonaws.invoicing#ListProcurementPortalsResponse" : {
+         "members" : {
+            "NextToken" : {
+               "target" : "com.amazonaws.invoicing#BasicStringWithoutSpace",
+               "traits" : {
+                  "smithy.api#documentation" : "<p>The token to use to retrieve the next set of results, or null if there are no more results.</p>"
+               }
+            },
+            "ProcurementPortals" : {
+               "target" : "com.amazonaws.invoicing#ProcurementPortals",
+               "traits" : {
+                  "smithy.api#documentation" : "<p>The list of procurement portals available for configuration.</p>",
+                  "smithy.api#required" : {}
+               }
+            }
+         },
+         "traits" : {
+            "smithy.api#output" : {}
+         },
+         "type" : "structure"
+      },
       "com.amazonaws.invoicing#ListTagsForResource" : {
          "errors" : [
             {
@@ -2629,6 +2873,20 @@
          },
          "type" : "structure"
       },
+      "com.amazonaws.invoicing#MarketplacePunchOutPreference" : {
+         "members" : {
+            "ApprovalRequestRedirectUrl" : {
+               "target" : "com.amazonaws.invoicing#BasicStringWithoutSpace",
+               "traits" : {
+                  "smithy.api#documentation" : "<p>The URL that buyers are redirected to for approval requests in the procurement portal. This is only supported for Coupa. When provided together with the procurement portal instance endpoint, its host must match the host of that endpoint.</p>"
+               }
+            }
+         },
+         "traits" : {
+            "smithy.api#documentation" : "<p>Represents the Amazon Web Services Marketplace PunchOut configuration for a procurement portal preference.</p>"
+         },
+         "type" : "structure"
+      },
       "com.amazonaws.invoicing#MaxResults" : {
          "traits" : {
             "smithy.api#default" : 100,
@@ -2667,6 +2925,70 @@
          },
          "type" : "string"
       },
+      "com.amazonaws.invoicing#ProcurementPortal" : {
+         "members" : {
+            "DefaultFeatureConfigurations" : {
+               "target" : "com.amazonaws.invoicing#FeatureConfigurations",
+               "traits" : {
+                  "smithy.api#documentation" : "<p>The default feature configurations for the procurement portal.</p>"
+               }
+            },
+            "PortalDisplayName" : {
+               "target" : "com.amazonaws.invoicing#BasicString",
+               "traits" : {
+                  "smithy.api#documentation" : "<p>The display name of the procurement portal.</p>"
+               }
+            },
+            "PortalIdentifier" : {
+               "target" : "com.amazonaws.invoicing#ProcurementPortalIdString",
+               "traits" : {
+                  "smithy.api#documentation" : "<p>The unique identifier of the procurement portal.</p>",
+                  "smithy.api#required" : {}
+               }
+            },
+            "PortalName" : {
+               "target" : "com.amazonaws.invoicing#ProcurementPortalName",
+               "traits" : {
+                  "smithy.api#documentation" : "<p>The name of the procurement portal.</p>",
+                  "smithy.api#required" : {}
+               }
+            }
+         },
+         "traits" : {
+            "smithy.api#documentation" : "<p>Contains metadata for a procurement portal, including the portal identifier, name, and default feature configurations.</p>"
+         },
+         "type" : "structure"
+      },
+      "com.amazonaws.invoicing#ProcurementPortalEnv" : {
+         "members" : {
+            "PROD" : {
+               "target" : "smithy.api#Unit",
+               "traits" : {
+                  "smithy.api#documentation" : "<p>The production environment.</p>",
+                  "smithy.api#enumValue" : "PROD"
+               }
+            },
+            "TEST" : {
+               "target" : "smithy.api#Unit",
+               "traits" : {
+                  "smithy.api#documentation" : "<p>The sandbox or test environment.</p>",
+                  "smithy.api#enumValue" : "TEST"
+               }
+            }
+         },
+         "traits" : {
+            "smithy.api#documentation" : "<p>The environment of a procurement portal supplier. <code>PROD</code> indicates the production environment. <code>TEST</code> indicates the sandbox or test environment.</p>"
+         },
+         "type" : "enum"
+      },
+      "com.amazonaws.invoicing#ProcurementPortalIdString" : {
+         "traits" : {
+            "smithy.api#length" : {
+               "min" : 1
+            }
+         },
+         "type" : "string"
+      },
       "com.amazonaws.invoicing#ProcurementPortalName" : {
          "members" : {
             "COUPA" : {
@@ -2679,6 +3001,12 @@
                "target" : "smithy.api#Unit",
                "traits" : {
                   "smithy.api#enumValue" : "SAP_BUSINESS_NETWORK"
+               }
+            },
+            "ZIP" : {
+               "target" : "smithy.api#Unit",
+               "traits" : {
+                  "smithy.api#enumValue" : "ZIP"
                }
             }
          },
@@ -2720,6 +3048,12 @@
                   "smithy.api#required" : {}
                }
             },
+            "EinvoiceDeliveryEmail" : {
+               "target" : "com.amazonaws.invoicing#EmailString",
+               "traits" : {
+                  "smithy.api#documentation" : "<p>The production email address that receives customer invoices for Zip.</p>"
+               }
+            },
             "EinvoiceDeliveryEnabled" : {
                "target" : "smithy.api#Boolean",
                "traits" : {
@@ -2730,7 +3064,7 @@
             "EinvoiceDeliveryPreference" : {
                "target" : "com.amazonaws.invoicing#EinvoiceDeliveryPreference",
                "traits" : {
-                  "smithy.api#documentation" : "<p>The configuration settings that specify how e-invoices are delivered to the procurement portal.</p>"
+                  "smithy.api#documentation" : "<p>The e-invoice delivery configuration including document types, attachment types, and customization settings.</p>"
                }
             },
             "EinvoiceDeliveryPreferenceStatus" : {
@@ -2750,6 +3084,18 @@
                "traits" : {
                   "smithy.api#documentation" : "<p>The date and time when the procurement portal preference was last updated.</p>",
                   "smithy.api#required" : {}
+               }
+            },
+            "MarketplacePunchOutEnabled" : {
+               "target" : "smithy.api#Boolean",
+               "traits" : {
+                  "smithy.api#documentation" : "<p>Indicates whether Amazon Web Services Marketplace PunchOut is enabled for this procurement portal preference. Defaults to <code>false</code>.</p>"
+               }
+            },
+            "MarketplacePunchOutPreference" : {
+               "target" : "com.amazonaws.invoicing#MarketplacePunchOutPreference",
+               "traits" : {
+                  "smithy.api#documentation" : "<p>The Amazon Web Services Marketplace PunchOut configuration for this procurement portal preference. This is present when <code>MarketplacePunchOutEnabled</code> is <code>true</code>.</p>"
                }
             },
             "ProcurementPortalInstanceEndpoint" : {
@@ -2816,7 +3162,7 @@
             "SupplierIdentifier" : {
                "target" : "com.amazonaws.invoicing#BasicStringWithoutSpace",
                "traits" : {
-                  "smithy.api#documentation" : "<p>The unique identifier for the supplier in the procurement portal.</p>",
+                  "smithy.api#documentation" : "<p>The supplier identifier in the procurement portal.</p>",
                   "smithy.api#required" : {}
                }
             },
@@ -2978,6 +3324,12 @@
                   "smithy.api#required" : {}
                }
             },
+            "MarketplacePunchOutEnabled" : {
+               "target" : "smithy.api#Boolean",
+               "traits" : {
+                  "smithy.api#documentation" : "<p>Indicates whether Amazon Web Services Marketplace PunchOut is enabled for this procurement portal preference. Defaults to <code>false</code>.</p>"
+               }
+            },
             "ProcurementPortalName" : {
                "target" : "com.amazonaws.invoicing#ProcurementPortalName",
                "traits" : {
@@ -3024,7 +3376,7 @@
             "SupplierIdentifier" : {
                "target" : "com.amazonaws.invoicing#BasicStringWithoutSpace",
                "traits" : {
-                  "smithy.api#documentation" : "<p>The unique identifier for the supplier in the procurement portal.</p>",
+                  "smithy.api#documentation" : "<p>The supplier identifier in the procurement portal.</p>",
                   "smithy.api#required" : {}
                }
             },
@@ -3041,6 +3393,51 @@
          },
          "type" : "structure"
       },
+      "com.amazonaws.invoicing#ProcurementPortalSupplier" : {
+         "members" : {
+            "CountryCode" : {
+               "target" : "com.amazonaws.invoicing#CountryCode",
+               "traits" : {
+                  "smithy.api#documentation" : "<p>The two-letter ISO 3166-1 alpha-2 country code associated with the supplier.</p>"
+               }
+            },
+            "Environment" : {
+               "target" : "com.amazonaws.invoicing#ProcurementPortalEnv",
+               "traits" : {
+                  "smithy.api#documentation" : "<p>The environment identifier for the supplier in the procurement portal. PROD for production env, or TEST for sandbox/test env.</p>"
+               }
+            },
+            "SellerOfRecord" : {
+               "target" : "com.amazonaws.invoicing#BasicStringWithoutSpace",
+               "traits" : {
+                  "smithy.api#documentation" : "<p>The Amazon Web Services seller of record associated with the supplier—the Amazon Web Services legal entity that issues invoices for the account (for example, <code>AWS_INC</code> or <code>AWS_EUROPE</code>).</p>"
+               }
+            },
+            "SupplierIdentifier" : {
+               "target" : "com.amazonaws.invoicing#SupplierIdString",
+               "traits" : {
+                  "smithy.api#documentation" : "<p>The allowlisted supplier identifier in the procurement portal. Use this exact value as the <code>SupplierIdentifier</code> when you create the procurement portal preference.</p>",
+                  "smithy.api#required" : {}
+               }
+            }
+         },
+         "traits" : {
+            "smithy.api#documentation" : "<p>Contains metadata for a supplier configured within a procurement portal.</p>"
+         },
+         "type" : "structure"
+      },
+      "com.amazonaws.invoicing#ProcurementPortalSuppliers" : {
+         "member" : {
+            "target" : "com.amazonaws.invoicing#ProcurementPortalSupplier"
+         },
+         "type" : "list"
+      },
+      "com.amazonaws.invoicing#ProcurementPortals" : {
+         "member" : {
+            "target" : "com.amazonaws.invoicing#ProcurementPortal"
+         },
+         "type" : "list"
+      },
       "com.amazonaws.invoicing#ProfileList" : {
          "member" : {
             "target" : "com.amazonaws.invoicing#InvoiceProfile"
@@ -3052,7 +3449,15 @@
             "CXML" : {
                "target" : "smithy.api#Unit",
                "traits" : {
+                  "smithy.api#documentation" : "<p>The cXML protocol. Use this protocol for every procurement portal other than Zip.</p>",
                   "smithy.api#enumValue" : "CXML"
+               }
+            },
+            "UBL" : {
+               "target" : "smithy.api#Unit",
+               "traits" : {
+                  "smithy.api#documentation" : "<p>The Universal Business Language (UBL) protocol. Use this protocol only for Zip.</p>",
+                  "smithy.api#enumValue" : "UBL"
                }
             }
          },
@@ -3164,6 +3569,18 @@
                "target" : "com.amazonaws.invoicing#EinvoiceDeliveryPreference",
                "traits" : {
                   "smithy.api#documentation" : "<p>Updated e-invoice delivery configuration including document types, attachment types, and customization settings for the portal.</p>"
+               }
+            },
+            "MarketplacePunchOutEnabled" : {
+               "target" : "smithy.api#Boolean",
+               "traits" : {
+                  "smithy.api#documentation" : "<p>Specifies whether Amazon Web Services Marketplace PunchOut is enabled for this connection. The default value is false.</p>"
+               }
+            },
+            "MarketplacePunchOutPreference" : {
+               "target" : "com.amazonaws.invoicing#MarketplacePunchOutPreference",
+               "traits" : {
+                  "smithy.api#documentation" : "<p>The configuration for Amazon Web Services Marketplace PunchOut. This member is required for Coupa when <code>MarketplacePunchOutEnabled</code> is <code>true</code>.</p>"
                }
             },
             "ProcurementPortalInstanceEndpoint" : {
@@ -3605,6 +4022,14 @@
          },
          "type" : "enum"
       },
+      "com.amazonaws.invoicing#SupplierIdString" : {
+         "traits" : {
+            "smithy.api#length" : {
+               "min" : 1
+            }
+         },
+         "type" : "string"
+      },
       "com.amazonaws.invoicing#TagResource" : {
          "errors" : [
             {
@@ -3767,6 +4192,12 @@
                   "smithy.api#required" : {}
                }
             },
+            "EinvoiceDeliveryEmail" : {
+               "target" : "com.amazonaws.invoicing#EmailString",
+               "traits" : {
+                  "smithy.api#documentation" : "<p>The test environment email address that receives customer invoices for Zip.</p>"
+               }
+            },
             "ProcurementPortalInstanceEndpoint" : {
                "target" : "com.amazonaws.invoicing#BasicStringWithoutSpace",
                "traits" : {
@@ -3795,7 +4226,7 @@
             "SupplierIdentifier" : {
                "target" : "com.amazonaws.invoicing#BasicStringWithoutSpace",
                "traits" : {
-                  "smithy.api#documentation" : "<p>The unique identifier for the supplier in the test environment of the procurement portal.</p>",
+                  "smithy.api#documentation" : "<p>Specifies the supplier identifier in the test environment of the procurement portal.</p>",
                   "smithy.api#required" : {}
                }
             }
@@ -3821,6 +4252,12 @@
                   "smithy.api#required" : {}
                }
             },
+            "EinvoiceDeliveryEmail" : {
+               "target" : "com.amazonaws.invoicing#EmailString",
+               "traits" : {
+                  "smithy.api#documentation" : "<p>The test environment email address that receives customer invoices for Zip.</p>"
+               }
+            },
             "ProcurementPortalInstanceEndpoint" : {
                "target" : "com.amazonaws.invoicing#BasicStringWithoutSpace",
                "traits" : {
@@ -3843,7 +4280,7 @@
             "SupplierIdentifier" : {
                "target" : "com.amazonaws.invoicing#BasicStringWithoutSpace",
                "traits" : {
-                  "smithy.api#documentation" : "<p>The unique identifier to use for the supplier in the test environment.</p>",
+                  "smithy.api#documentation" : "<p>Specifies the supplier identifier in the test environment. The value depends on the portal:</p> <ul> <li> <p>For Coupa, specify a free-form value.</p> </li> <li> <p>For all other portals, use the exact <code>SupplierIdentifier</code> that <code>ListProcurementPortalSuppliers</code> returns for the test environment.</p> </li> </ul>",
                   "smithy.api#required" : {}
                }
             }
