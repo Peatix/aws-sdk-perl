@@ -5,7 +5,7 @@
             "AccessRights" : {
                "target" : "com.amazonaws.pcaconnectorad#AccessRights",
                "traits" : {
-                  "smithy.api#documentation" : "<p>Permissions to allow or deny an Active Directory group to enroll or autoenroll certificates issued\n         against a template.</p>"
+                  "smithy.api#documentation" : "<p>Permissions to allow or deny an Active Directory group to enroll or autoenroll certificates issued against a template.</p>"
                }
             },
             "CreatedAt" : {
@@ -23,7 +23,7 @@
             "GroupSecurityIdentifier" : {
                "target" : "com.amazonaws.pcaconnectorad#GroupSecurityIdentifier",
                "traits" : {
-                  "smithy.api#documentation" : "<p>Security identifier (SID) of the group object from Active Directory. The SID starts with\n         \"S-\".</p>"
+                  "smithy.api#documentation" : "<p>Security identifier (SID) of the group object from Active Directory. The SID starts with \"S-\".</p>"
                }
             },
             "TemplateArn" : {
@@ -40,7 +40,7 @@
             }
          },
          "traits" : {
-            "smithy.api#documentation" : "<p> An access control entry allows or denies Active Directory groups based on their security\n         identifiers (SIDs) from enrolling and/or autoenrolling with the template.</p>"
+            "smithy.api#documentation" : "<p> An access control entry allows or denies Active Directory groups based on their security identifiers (SIDs) from enrolling and/or autoenrolling with the template.</p>"
          },
          "type" : "structure"
       },
@@ -55,7 +55,7 @@
             "AccessRights" : {
                "target" : "com.amazonaws.pcaconnectorad#AccessRights",
                "traits" : {
-                  "smithy.api#documentation" : "<p>Allow or deny an Active Directory group from enrolling and autoenrolling certificates issued against\n         a template.</p>"
+                  "smithy.api#documentation" : "<p>Allow or deny an Active Directory group from enrolling and autoenrolling certificates issued against a template.</p>"
                }
             },
             "CreatedAt" : {
@@ -73,7 +73,7 @@
             "GroupSecurityIdentifier" : {
                "target" : "com.amazonaws.pcaconnectorad#GroupSecurityIdentifier",
                "traits" : {
-                  "smithy.api#documentation" : "<p>Security identifier (SID) of the group object from Active Directory. The SID starts with\n         \"S-\".</p>"
+                  "smithy.api#documentation" : "<p>Security identifier (SID) of the group object from Active Directory. The SID starts with \"S-\".</p>"
                }
             },
             "TemplateArn" : {
@@ -90,7 +90,7 @@
             }
          },
          "traits" : {
-            "smithy.api#documentation" : "<p>Summary of group access control entries that allow or deny Active Directory groups based on their\n         security identifiers (SIDs) from enrolling and/or autofenrolling with the template.</p>"
+            "smithy.api#documentation" : "<p>Summary of group access control entries that allow or deny Active Directory groups based on their security identifiers (SIDs) from enrolling and/or autofenrolling with the template.</p>"
          },
          "type" : "structure"
       },
@@ -104,7 +104,7 @@
             }
          },
          "traits" : {
-            "smithy.api#documentation" : "<p>You can receive this error if you attempt to create a resource share when you don't have\n         the required permissions. This can be caused by insufficient permissions in policies\n         attached to your Amazon Web Services Identity and Access Management (IAM) principal. It can also happen\n         because of restrictions in place from an Amazon Web Services Organizations service control policy (SCP)\n         that affects your Amazon Web Services account. </p>",
+            "smithy.api#documentation" : "<p>You can receive this error if you attempt to create a resource share when you don't have the required permissions. This can be caused by insufficient permissions in policies attached to your Amazon Web Services Identity and Access Management (IAM) principal. It can also happen because of restrictions in place from an Amazon Web Services Organizations service control policy (SCP) that affects your Amazon Web Services account. </p>",
             "smithy.api#error" : "client",
             "smithy.api#httpError" : 403
          },
@@ -132,18 +132,18 @@
             "AutoEnroll" : {
                "target" : "com.amazonaws.pcaconnectorad#AccessRight",
                "traits" : {
-                  "smithy.api#documentation" : "<p>Allow or deny an Active Directory group from autoenrolling certificates issued against a template.\n         The Active Directory group must be allowed to enroll to allow autoenrollment</p>"
+                  "smithy.api#documentation" : "<p>Allow or deny an Active Directory group from autoenrolling certificates issued against a template. The Active Directory group must be allowed to enroll to allow autoenrollment</p>"
                }
             },
             "Enroll" : {
                "target" : "com.amazonaws.pcaconnectorad#AccessRight",
                "traits" : {
-                  "smithy.api#documentation" : "<p>Allow or deny an Active Directory group from enrolling certificates issued against a\n         template.</p>"
+                  "smithy.api#documentation" : "<p>Allow or deny an Active Directory group from enrolling certificates issued against a template.</p>"
                }
             }
          },
          "traits" : {
-            "smithy.api#documentation" : "<p> Allow or deny permissions for an Active Directory group to enroll or autoenroll certificates for a\n         template.</p>"
+            "smithy.api#documentation" : "<p> Allow or deny permissions for an Active Directory group to enroll or autoenroll certificates for a template.</p>"
          },
          "type" : "structure"
       },
@@ -623,20 +623,20 @@
             "RenewalPeriod" : {
                "target" : "com.amazonaws.pcaconnectorad#ValidityPeriod",
                "traits" : {
-                  "smithy.api#documentation" : "<p>Renewal period is the period of time before certificate expiration when a new\n         certificate will be requested.</p>",
+                  "smithy.api#documentation" : "<p>Renewal period is the period of time before certificate expiration when a new certificate will be requested.</p>",
                   "smithy.api#required" : {}
                }
             },
             "ValidityPeriod" : {
                "target" : "com.amazonaws.pcaconnectorad#ValidityPeriod",
                "traits" : {
-                  "smithy.api#documentation" : "<p>Information describing the end of the validity period of the certificate. This parameter\n         sets the “Not After” date for the certificate. Certificate validity is the period of time\n         during which a certificate is valid. Validity can be expressed as an explicit date and time\n         when the certificate expires, or as a span of time after issuance, stated in days, months,\n         or years. For more information, see Validity in RFC 5280. This value is unaffected when\n         ValidityNotBefore is also specified. For example, if Validity is set to 20 days in the\n         future, the certificate will expire 20 days from issuance time regardless of the\n         ValidityNotBefore value.</p>",
+                  "smithy.api#documentation" : "<p>Information describing the end of the validity period of the certificate. This parameter sets the “Not After” date for the certificate. Certificate validity is the period of time during which a certificate is valid. Validity can be expressed as an explicit date and time when the certificate expires, or as a span of time after issuance, stated in days, months, or years. For more information, see Validity in RFC 5280. This value is unaffected when ValidityNotBefore is also specified. For example, if Validity is set to 20 days in the future, the certificate will expire 20 days from issuance time regardless of the ValidityNotBefore value.</p>",
                   "smithy.api#required" : {}
                }
             }
          },
          "traits" : {
-            "smithy.api#documentation" : "<p>Information describing the end of the validity period of the certificate. This parameter\n         sets the “Not After” date for the certificate. Certificate validity is the period of time\n         during which a certificate is valid. Validity can be expressed as an explicit date and time\n         when the certificate expires, or as a span of time after issuance, stated in days, months,\n         or years. For more information, see Validity in RFC 5280. This value is unaffected when\n         ValidityNotBefore is also specified. For example, if Validity is set to 20 days in the\n         future, the certificate will expire 20 days from issuance time regardless of the\n         ValidityNotBefore value.</p>"
+            "smithy.api#documentation" : "<p>Information describing the end of the validity period of the certificate. This parameter sets the “Not After” date for the certificate. Certificate validity is the period of time during which a certificate is valid. Validity can be expressed as an explicit date and time when the certificate expires, or as a span of time after issuance, stated in days, months, or years. For more information, see Validity in RFC 5280. This value is unaffected when ValidityNotBefore is also specified. For example, if Validity is set to 20 days in the future, the certificate will expire 20 days from issuance time regardless of the ValidityNotBefore value.</p>"
          },
          "type" : "structure"
       },
@@ -773,7 +773,7 @@
             }
          },
          "traits" : {
-            "smithy.api#documentation" : "<p>This request cannot be completed for one of the following reasons because the requested\n         resource was being concurrently modified by another request.</p>",
+            "smithy.api#documentation" : "<p>This request cannot be completed for one of the following reasons because the requested resource was being concurrently modified by another request.</p>",
             "smithy.api#error" : "client",
             "smithy.api#httpError" : 409
          },
@@ -796,7 +796,7 @@
             "CertificateEnrollmentPolicyServerEndpoint" : {
                "target" : "smithy.api#String",
                "traits" : {
-                  "smithy.api#documentation" : "<p>Certificate enrollment endpoint for Active Directory domain-joined objects reach out to when\n         requesting certificates.</p>"
+                  "smithy.api#documentation" : "<p>Certificate enrollment endpoint for Active Directory domain-joined objects reach out to when requesting certificates.</p>"
                }
             },
             "CreatedAt" : {
@@ -837,7 +837,7 @@
             }
          },
          "traits" : {
-            "smithy.api#documentation" : "<p>Amazon Web Services Private CA Connector for Active Directory is a service that links your Active Directory with Amazon Web Services Private CA. The connector brokers the\n         exchange of certificates from Amazon Web Services Private CA to domain-joined users and machines managed with\n         Active Directory.</p>"
+            "smithy.api#documentation" : "<p>Amazon Web Services Private CA Connector for Active Directory is a service that links your Active Directory with Amazon Web Services Private CA. The connector brokers the exchange of certificates from Amazon Web Services Private CA to domain-joined users and machines managed with Active Directory.</p>"
          },
          "type" : "structure"
       },
@@ -999,7 +999,7 @@
             "CertificateEnrollmentPolicyServerEndpoint" : {
                "target" : "smithy.api#String",
                "traits" : {
-                  "smithy.api#documentation" : "<p>Certificate enrollment endpoint for Active Directory domain-joined objects to request\n         certificates.</p>"
+                  "smithy.api#documentation" : "<p>Certificate enrollment endpoint for Active Directory domain-joined objects to request certificates.</p>"
                }
             },
             "CreatedAt" : {
@@ -1040,7 +1040,7 @@
             }
          },
          "traits" : {
-            "smithy.api#documentation" : "<p>Summary description of the Amazon Web Services Private CA AD connectors belonging to an Amazon Web Services\n         account.</p>"
+            "smithy.api#documentation" : "<p>Summary description of the Amazon Web Services Private CA AD connectors belonging to an Amazon Web Services account.</p>"
          },
          "type" : "structure"
       },
@@ -1075,7 +1075,7 @@
             "target" : "com.amazonaws.pcaconnectorad#CreateConnectorResponse"
          },
          "traits" : {
-            "smithy.api#documentation" : "<p>Creates a connector between Amazon Web Services Private CA and an Active Directory. You must specify the private CA,\n         directory ID, and security groups.</p>",
+            "smithy.api#documentation" : "<p>Creates a connector between Amazon Web Services Private CA and an Active Directory. You must specify the private CA, directory ID, and security groups.</p>",
             "smithy.api#http" : {
                "code" : 202,
                "method" : "POST",
@@ -1169,7 +1169,7 @@
             "target" : "com.amazonaws.pcaconnectorad#CreateDirectoryRegistrationResponse"
          },
          "traits" : {
-            "smithy.api#documentation" : "<p>Creates a directory registration that authorizes communication between Amazon Web Services Private CA and an\n         Active Directory</p>",
+            "smithy.api#documentation" : "<p>Creates a directory registration that authorizes communication between Amazon Web Services Private CA and an Active Directory</p>",
             "smithy.api#http" : {
                "code" : 202,
                "method" : "POST",
@@ -1249,7 +1249,7 @@
             "target" : "smithy.api#Unit"
          },
          "traits" : {
-            "smithy.api#documentation" : "<p>Creates a service principal name (SPN) for the service account in Active Directory. Kerberos\n         authentication uses SPNs to associate a service instance with a service sign-in\n         account.</p>",
+            "smithy.api#documentation" : "<p>Creates a service principal name (SPN) for the service account in Active Directory. Kerberos authentication uses SPNs to associate a service instance with a service sign-in account.</p>",
             "smithy.api#http" : {
                "code" : 202,
                "method" : "POST",
@@ -1321,7 +1321,7 @@
             "target" : "com.amazonaws.pcaconnectorad#CreateTemplateResponse"
          },
          "traits" : {
-            "smithy.api#documentation" : "<p>Creates an Active Directory compatible certificate template. The connectors issues certificates\n         using these templates based on the requester’s Active Directory group membership.</p>",
+            "smithy.api#documentation" : "<p>Creates an Active Directory compatible certificate template. The connectors issues certificates using these templates based on the requester’s Active Directory group membership.</p>",
             "smithy.api#http" : {
                "code" : 200,
                "method" : "POST",
@@ -1361,7 +1361,7 @@
             "target" : "smithy.api#Unit"
          },
          "traits" : {
-            "smithy.api#documentation" : "<p>Create a group access control entry. Allow or deny Active Directory groups from enrolling and/or\n         autoenrolling with the template based on the group security identifiers (SIDs).</p>",
+            "smithy.api#documentation" : "<p>Create a group access control entry. Allow or deny Active Directory groups from enrolling and/or autoenrolling with the template based on the group security identifiers (SIDs).</p>",
             "smithy.api#http" : {
                "code" : 200,
                "method" : "POST",
@@ -1376,7 +1376,7 @@
             "AccessRights" : {
                "target" : "com.amazonaws.pcaconnectorad#AccessRights",
                "traits" : {
-                  "smithy.api#documentation" : "<p> Allow or deny permissions for an Active Directory group to enroll or autoenroll certificates for a\n         template.</p>",
+                  "smithy.api#documentation" : "<p> Allow or deny permissions for an Active Directory group to enroll or autoenroll certificates for a template.</p>",
                   "smithy.api#required" : {}
                }
             },
@@ -1397,7 +1397,7 @@
             "GroupSecurityIdentifier" : {
                "target" : "com.amazonaws.pcaconnectorad#GroupSecurityIdentifier",
                "traits" : {
-                  "smithy.api#documentation" : "<p>Security identifier (SID) of the group object from Active Directory. The SID starts with\n         \"S-\".</p>",
+                  "smithy.api#documentation" : "<p>Security identifier (SID) of the group object from Active Directory. The SID starts with \"S-\".</p>",
                   "smithy.api#required" : {}
                }
             },
@@ -1434,7 +1434,7 @@
             "Definition" : {
                "target" : "com.amazonaws.pcaconnectorad#TemplateDefinition",
                "traits" : {
-                  "smithy.api#documentation" : "<p>Template configuration to define the information included in certificates. Define\n         certificate validity and renewal periods, certificate request handling and enrollment\n         options, key usage extensions, application policies, and cryptography settings.</p>",
+                  "smithy.api#documentation" : "<p>Template configuration to define the information included in certificates. Define certificate validity and renewal periods, certificate request handling and enrollment options, key usage extensions, application policies, and cryptography settings.</p>",
                   "smithy.api#required" : {}
                }
             },
@@ -1529,7 +1529,7 @@
             "target" : "smithy.api#Unit"
          },
          "traits" : {
-            "smithy.api#documentation" : "<p>Deletes a connector for Active Directory. You must provide the Amazon Resource Name (ARN) of the\n         connector that you want to delete. You can find the ARN by calling the <a href=\"https://docs.aws.amazon.com/pca-connector-ad/latest/APIReference/API_ListConnectors\">https://docs.aws.amazon.com/pca-connector-ad/latest/APIReference/API_ListConnectors</a>\n         action. Deleting a connector does not deregister your directory with Amazon Web Services Private CA. You can\n         deregister your directory by calling the <a href=\"https://docs.aws.amazon.com/pca-connector-ad/latest/APIReference/API_DeleteDirectoryRegistration\">https://docs.aws.amazon.com/pca-connector-ad/latest/APIReference/API_DeleteDirectoryRegistration</a>\n         action.</p>",
+            "smithy.api#documentation" : "<p>Deletes a connector for Active Directory. You must provide the Amazon Resource Name (ARN) of the connector that you want to delete. You can find the ARN by calling the <a href=\"https://docs.aws.amazon.com/pca-connector-ad/latest/APIReference/API_ListConnectors\">https://docs.aws.amazon.com/pca-connector-ad/latest/APIReference/API_ListConnectors</a> action. Deleting a connector does not deregister your directory with Amazon Web Services Private CA. You can deregister your directory by calling the <a href=\"https://docs.aws.amazon.com/pca-connector-ad/latest/APIReference/API_DeleteDirectoryRegistration\">https://docs.aws.amazon.com/pca-connector-ad/latest/APIReference/API_DeleteDirectoryRegistration</a> action.</p>",
             "smithy.api#http" : {
                "code" : 202,
                "method" : "DELETE",
@@ -1580,7 +1580,7 @@
             "target" : "smithy.api#Unit"
          },
          "traits" : {
-            "smithy.api#documentation" : "<p>Deletes a directory registration. Deleting a directory registration deauthorizes\n         Amazon Web Services Private CA with the directory. </p>",
+            "smithy.api#documentation" : "<p>Deletes a directory registration. Deleting a directory registration deauthorizes Amazon Web Services Private CA with the directory. </p>",
             "smithy.api#http" : {
                "code" : 202,
                "method" : "DELETE",
@@ -1631,7 +1631,7 @@
             "target" : "smithy.api#Unit"
          },
          "traits" : {
-            "smithy.api#documentation" : "<p>Deletes the service principal name (SPN) used by a connector to authenticate with your\n         Active Directory.</p>",
+            "smithy.api#documentation" : "<p>Deletes the service principal name (SPN) used by a connector to authenticate with your Active Directory.</p>",
             "smithy.api#http" : {
                "code" : 202,
                "method" : "DELETE",
@@ -1693,7 +1693,7 @@
             "target" : "smithy.api#Unit"
          },
          "traits" : {
-            "smithy.api#documentation" : "<p>Deletes a template. Certificates issued using the template are still valid until they\n         are revoked or expired.</p>",
+            "smithy.api#documentation" : "<p>Deletes a template. Certificates issued using the template are still valid until they are revoked or expired.</p>",
             "smithy.api#http" : {
                "code" : 202,
                "method" : "DELETE",
@@ -1746,7 +1746,7 @@
             "GroupSecurityIdentifier" : {
                "target" : "com.amazonaws.pcaconnectorad#GroupSecurityIdentifier",
                "traits" : {
-                  "smithy.api#documentation" : "<p>Security identifier (SID) of the group object from Active Directory. The SID starts with\n         \"S-\".</p>",
+                  "smithy.api#documentation" : "<p>Security identifier (SID) of the group object from Active Directory. The SID starts with \"S-\".</p>",
                   "smithy.api#httpLabel" : {},
                   "smithy.api#required" : {}
                }
@@ -1792,7 +1792,7 @@
             "Arn" : {
                "target" : "com.amazonaws.pcaconnectorad#DirectoryRegistrationArn",
                "traits" : {
-                  "smithy.api#documentation" : "<p>The Amazon Resource Name (ARN) that was returned when you called\n         CreateDirectoryRegistration. </p>"
+                  "smithy.api#documentation" : "<p>The Amazon Resource Name (ARN) that was returned when you called CreateDirectoryRegistration. </p>"
                }
             },
             "CreatedAt" : {
@@ -1816,7 +1816,7 @@
             "StatusReason" : {
                "target" : "com.amazonaws.pcaconnectorad#DirectoryRegistrationStatusReason",
                "traits" : {
-                  "smithy.api#documentation" : "<p>Additional information about the directory registration status if the status is\n         failed.</p>"
+                  "smithy.api#documentation" : "<p>Additional information about the directory registration status if the status is failed.</p>"
                }
             },
             "UpdatedAt" : {
@@ -1827,7 +1827,7 @@
             }
          },
          "traits" : {
-            "smithy.api#documentation" : "<p>The directory registration represents the authorization of the connector service with a\n         directory.</p>"
+            "smithy.api#documentation" : "<p>The directory registration represents the authorization of the connector service with a directory.</p>"
          },
          "type" : "structure"
       },
@@ -1971,7 +1971,7 @@
             "StatusReason" : {
                "target" : "com.amazonaws.pcaconnectorad#DirectoryRegistrationStatusReason",
                "traits" : {
-                  "smithy.api#documentation" : "<p>Additional information about the directory registration status if the status is\n         failed.</p>"
+                  "smithy.api#documentation" : "<p>Additional information about the directory registration status if the status is failed.</p>"
                }
             },
             "UpdatedAt" : {
@@ -1982,7 +1982,7 @@
             }
          },
          "traits" : {
-            "smithy.api#documentation" : "<p>The directory registration represents the authorization of the connector service with\n         the Active Directory.</p>"
+            "smithy.api#documentation" : "<p>The directory registration represents the authorization of the connector service with the Active Directory.</p>"
          },
          "type" : "structure"
       },
@@ -2013,7 +2013,7 @@
             "NoSecurityExtension" : {
                "target" : "smithy.api#Boolean",
                "traits" : {
-                  "smithy.api#documentation" : "<p>This flag instructs the CA to not include the security extension\n         szOID_NTDS_CA_SECURITY_EXT (OID:1.3.6.1.4.1.311.25.2), as specified in [MS-WCCE] sections\n         2.2.2.7.7.4 and 3.2.2.6.2.1.4.5.9, in the issued certificate. This addresses a Windows\n         Kerberos elevation-of-privilege vulnerability.</p>"
+                  "smithy.api#documentation" : "<p>This flag instructs the CA to not include the security extension szOID_NTDS_CA_SECURITY_EXT (OID:1.3.6.1.4.1.311.25.2), as specified in [MS-WCCE] sections 2.2.2.7.7.4 and 3.2.2.6.2.1.4.5.9, in the issued certificate. This addresses a Windows Kerberos elevation-of-privilege vulnerability.</p>"
                }
             },
             "RemoveInvalidCertificateFromPersonalStore" : {
@@ -2025,7 +2025,7 @@
             "UserInteractionRequired" : {
                "target" : "smithy.api#Boolean",
                "traits" : {
-                  "smithy.api#documentation" : "<p>Require user interaction when the subject is enrolled and the private key associated\n         with the certificate is used.</p>"
+                  "smithy.api#documentation" : "<p>Require user interaction when the subject is enrolled and the private key associated with the certificate is used.</p>"
                }
             }
          },
@@ -2051,7 +2051,7 @@
             "NoSecurityExtension" : {
                "target" : "smithy.api#Boolean",
                "traits" : {
-                  "smithy.api#documentation" : "<p>This flag instructs the CA to not include the security extension\n         szOID_NTDS_CA_SECURITY_EXT (OID:1.3.6.1.4.1.311.25.2), as specified in [MS-WCCE] sections\n         2.2.2.7.7.4 and 3.2.2.6.2.1.4.5.9, in the issued certificate. This addresses a Windows\n         Kerberos elevation-of-privilege vulnerability.</p>"
+                  "smithy.api#documentation" : "<p>This flag instructs the CA to not include the security extension szOID_NTDS_CA_SECURITY_EXT (OID:1.3.6.1.4.1.311.25.2), as specified in [MS-WCCE] sections 2.2.2.7.7.4 and 3.2.2.6.2.1.4.5.9, in the issued certificate. This addresses a Windows Kerberos elevation-of-privilege vulnerability.</p>"
                }
             },
             "RemoveInvalidCertificateFromPersonalStore" : {
@@ -2063,7 +2063,7 @@
             "UserInteractionRequired" : {
                "target" : "smithy.api#Boolean",
                "traits" : {
-                  "smithy.api#documentation" : "<p>Require user interaction when the subject is enrolled and the private key associated\n         with the certificate is used.</p>"
+                  "smithy.api#documentation" : "<p>Require user interaction when the subject is enrolled and the private key associated with the certificate is used.</p>"
                }
             }
          },
@@ -2089,7 +2089,7 @@
             "NoSecurityExtension" : {
                "target" : "smithy.api#Boolean",
                "traits" : {
-                  "smithy.api#documentation" : "<p>This flag instructs the CA to not include the security extension\n         szOID_NTDS_CA_SECURITY_EXT (OID:1.3.6.1.4.1.311.25.2), as specified in [MS-WCCE] sections\n         2.2.2.7.7.4 and 3.2.2.6.2.1.4.5.9, in the issued certificate. This addresses a Windows\n         Kerberos elevation-of-privilege vulnerability.</p>"
+                  "smithy.api#documentation" : "<p>This flag instructs the CA to not include the security extension szOID_NTDS_CA_SECURITY_EXT (OID:1.3.6.1.4.1.311.25.2), as specified in [MS-WCCE] sections 2.2.2.7.7.4 and 3.2.2.6.2.1.4.5.9, in the issued certificate. This addresses a Windows Kerberos elevation-of-privilege vulnerability.</p>"
                }
             },
             "RemoveInvalidCertificateFromPersonalStore" : {
@@ -2101,7 +2101,7 @@
             "UserInteractionRequired" : {
                "target" : "smithy.api#Boolean",
                "traits" : {
-                  "smithy.api#documentation" : "<p>Require user interaction when the subject is enrolled and the private key associated\n         with the certificate is used.</p>"
+                  "smithy.api#documentation" : "<p>Require user interaction when the subject is enrolled and the private key associated with the certificate is used.</p>"
                }
             }
          },
@@ -2121,7 +2121,7 @@
             "KeyUsage" : {
                "target" : "com.amazonaws.pcaconnectorad#KeyUsage",
                "traits" : {
-                  "smithy.api#documentation" : "<p>The key usage extension defines the purpose (e.g., encipherment, signature, certificate\n         signing) of the key contained in the certificate.</p>",
+                  "smithy.api#documentation" : "<p>The key usage extension defines the purpose (e.g., encipherment, signature, certificate signing) of the key contained in the certificate.</p>",
                   "smithy.api#required" : {}
                }
             }
@@ -2142,7 +2142,7 @@
             "KeyUsage" : {
                "target" : "com.amazonaws.pcaconnectorad#KeyUsage",
                "traits" : {
-                  "smithy.api#documentation" : "<p>The key usage extension defines the purpose (e.g., encipherment, signature, certificate\n         signing) of the key contained in the certificate.</p>",
+                  "smithy.api#documentation" : "<p>The key usage extension defines the purpose (e.g., encipherment, signature, certificate signing) of the key contained in the certificate.</p>",
                   "smithy.api#required" : {}
                }
             }
@@ -2163,7 +2163,7 @@
             "KeyUsage" : {
                "target" : "com.amazonaws.pcaconnectorad#KeyUsage",
                "traits" : {
-                  "smithy.api#documentation" : "<p>The key usage extension defines the purpose (e.g., encipherment, signature) of the key\n         contained in the certificate.</p>",
+                  "smithy.api#documentation" : "<p>The key usage extension defines the purpose (e.g., encipherment, signature) of the key contained in the certificate.</p>",
                   "smithy.api#required" : {}
                }
             }
@@ -2178,18 +2178,18 @@
             "AutoEnrollment" : {
                "target" : "smithy.api#Boolean",
                "traits" : {
-                  "smithy.api#documentation" : "<p>Allows certificate issuance using autoenrollment. Set to TRUE to allow\n         autoenrollment.</p>"
+                  "smithy.api#documentation" : "<p>Allows certificate issuance using autoenrollment. Set to TRUE to allow autoenrollment.</p>"
                }
             },
             "MachineType" : {
                "target" : "smithy.api#Boolean",
                "traits" : {
-                  "smithy.api#documentation" : "<p>Defines if the template is for machines or users. Set to TRUE if the template is for\n         machines. Set to FALSE if the template is for users.</p>"
+                  "smithy.api#documentation" : "<p>Defines if the template is for machines or users. Set to TRUE if the template is for machines. Set to FALSE if the template is for users.</p>"
                }
             }
          },
          "traits" : {
-            "smithy.api#documentation" : "<p>General flags for v2 template schema that defines if the template is for a machine or a\n         user and if the template can be issued using autoenrollment.</p>"
+            "smithy.api#documentation" : "<p>General flags for v2 template schema that defines if the template is for a machine or a user and if the template can be issued using autoenrollment.</p>"
          },
          "type" : "structure"
       },
@@ -2198,18 +2198,18 @@
             "AutoEnrollment" : {
                "target" : "smithy.api#Boolean",
                "traits" : {
-                  "smithy.api#documentation" : "<p>Allows certificate issuance using autoenrollment. Set to TRUE to allow\n         autoenrollment.</p>"
+                  "smithy.api#documentation" : "<p>Allows certificate issuance using autoenrollment. Set to TRUE to allow autoenrollment.</p>"
                }
             },
             "MachineType" : {
                "target" : "smithy.api#Boolean",
                "traits" : {
-                  "smithy.api#documentation" : "<p>Defines if the template is for machines or users. Set to TRUE if the template is for\n         machines. Set to FALSE if the template is for users</p>"
+                  "smithy.api#documentation" : "<p>Defines if the template is for machines or users. Set to TRUE if the template is for machines. Set to FALSE if the template is for users</p>"
                }
             }
          },
          "traits" : {
-            "smithy.api#documentation" : "<p>General flags for v3 template schema that defines if the template is for a machine or a\n         user and if the template can be issued using autoenrollment.</p>"
+            "smithy.api#documentation" : "<p>General flags for v3 template schema that defines if the template is for a machine or a user and if the template can be issued using autoenrollment.</p>"
          },
          "type" : "structure"
       },
@@ -2218,18 +2218,18 @@
             "AutoEnrollment" : {
                "target" : "smithy.api#Boolean",
                "traits" : {
-                  "smithy.api#documentation" : "<p>Allows certificate issuance using autoenrollment. Set to TRUE to allow\n         autoenrollment.</p>"
+                  "smithy.api#documentation" : "<p>Allows certificate issuance using autoenrollment. Set to TRUE to allow autoenrollment.</p>"
                }
             },
             "MachineType" : {
                "target" : "smithy.api#Boolean",
                "traits" : {
-                  "smithy.api#documentation" : "<p>Defines if the template is for machines or users. Set to TRUE if the template is for\n         machines. Set to FALSE if the template is for users</p>"
+                  "smithy.api#documentation" : "<p>Defines if the template is for machines or users. Set to TRUE if the template is for machines. Set to FALSE if the template is for users</p>"
                }
             }
          },
          "traits" : {
-            "smithy.api#documentation" : "<p>General flags for v4 template schema that defines if the template is for a machine or a\n         user and if the template can be issued using autoenrollment.</p>"
+            "smithy.api#documentation" : "<p>General flags for v4 template schema that defines if the template is for a machine or a user and if the template can be issued using autoenrollment.</p>"
          },
          "type" : "structure"
       },
@@ -2258,7 +2258,7 @@
             "target" : "com.amazonaws.pcaconnectorad#GetConnectorResponse"
          },
          "traits" : {
-            "smithy.api#documentation" : "<p>Lists information about your connector. You specify the connector on input by its ARN\n         (Amazon Resource Name). </p>",
+            "smithy.api#documentation" : "<p>Lists information about your connector. You specify the connector on input by its ARN (Amazon Resource Name). </p>",
             "smithy.api#http" : {
                "code" : 200,
                "method" : "GET",
@@ -2356,7 +2356,7 @@
                "target" : "com.amazonaws.pcaconnectorad#DirectoryRegistration",
                "traits" : {
                   "aws.cloudformation#cfnExcludeProperty" : {},
-                  "smithy.api#documentation" : "<p>The directory registration represents the authorization of the connector service with a\n         directory.</p>"
+                  "smithy.api#documentation" : "<p>The directory registration represents the authorization of the connector service with a directory.</p>"
                }
             }
          },
@@ -2390,7 +2390,7 @@
             "target" : "com.amazonaws.pcaconnectorad#GetServicePrincipalNameResponse"
          },
          "traits" : {
-            "smithy.api#documentation" : "<p>Lists the service principal name that the connector uses to authenticate with\n         Active Directory.</p>",
+            "smithy.api#documentation" : "<p>Lists the service principal name that the connector uses to authenticate with Active Directory.</p>",
             "smithy.api#http" : {
                "code" : 200,
                "method" : "GET",
@@ -2464,7 +2464,7 @@
             "target" : "com.amazonaws.pcaconnectorad#GetTemplateResponse"
          },
          "traits" : {
-            "smithy.api#documentation" : "<p>Retrieves a certificate template that the connector uses to issue certificates from a\n         private CA.</p>",
+            "smithy.api#documentation" : "<p>Retrieves a certificate template that the connector uses to issue certificates from a private CA.</p>",
             "smithy.api#http" : {
                "code" : 200,
                "method" : "GET",
@@ -2514,7 +2514,7 @@
             "GroupSecurityIdentifier" : {
                "target" : "com.amazonaws.pcaconnectorad#GroupSecurityIdentifier",
                "traits" : {
-                  "smithy.api#documentation" : "<p>Security identifier (SID) of the group object from Active Directory. The SID starts with\n         \"S-\".</p>",
+                  "smithy.api#documentation" : "<p>Security identifier (SID) of the group object from Active Directory. The SID starts with \"S-\".</p>",
                   "smithy.api#httpLabel" : {},
                   "smithy.api#required" : {}
                }
@@ -2539,7 +2539,7 @@
                "target" : "com.amazonaws.pcaconnectorad#AccessControlEntry",
                "traits" : {
                   "aws.cloudformation#cfnExcludeProperty" : {},
-                  "smithy.api#documentation" : "<p>An access control entry allows or denies an Active Directory group from enrolling and/or\n         autoenrolling with a template.</p>"
+                  "smithy.api#documentation" : "<p>An access control entry allows or denies an Active Directory group from enrolling and/or autoenrolling with a template.</p>"
                }
             }
          },
@@ -2570,7 +2570,7 @@
                "target" : "com.amazonaws.pcaconnectorad#Template",
                "traits" : {
                   "aws.cloudformation#cfnExcludeProperty" : {},
-                  "smithy.api#documentation" : "<p>A certificate template that the connector uses to issue certificates from a private\n         CA.</p>"
+                  "smithy.api#documentation" : "<p>A certificate template that the connector uses to issue certificates from a private CA.</p>"
                }
             }
          },
@@ -2622,7 +2622,7 @@
             }
          },
          "traits" : {
-            "smithy.api#documentation" : "<p>The request processing has failed because of an unknown error, exception or failure with\n         an internal server. </p>",
+            "smithy.api#documentation" : "<p>The request processing has failed because of an unknown error, exception or failure with an internal server. </p>",
             "smithy.api#error" : "server",
             "smithy.api#httpError" : 500,
             "smithy.api#retryable" : {}
@@ -2674,13 +2674,13 @@
             "UsageFlags" : {
                "target" : "com.amazonaws.pcaconnectorad#KeyUsageFlags",
                "traits" : {
-                  "smithy.api#documentation" : "<p>The key usage flags represent the purpose (e.g., encipherment, signature) of the key\n         contained in the certificate.</p>",
+                  "smithy.api#documentation" : "<p>The key usage flags represent the purpose (e.g., encipherment, signature) of the key contained in the certificate.</p>",
                   "smithy.api#required" : {}
                }
             }
          },
          "traits" : {
-            "smithy.api#documentation" : "<p>The key usage extension defines the purpose (e.g., encipherment, signature) of the key\n         contained in the certificate.</p>"
+            "smithy.api#documentation" : "<p>The key usage extension defines the purpose (e.g., encipherment, signature) of the key contained in the certificate.</p>"
          },
          "type" : "structure"
       },
@@ -2689,13 +2689,13 @@
             "DataEncipherment" : {
                "target" : "smithy.api#Boolean",
                "traits" : {
-                  "smithy.api#documentation" : "<p>DataEncipherment is asserted when the subject public key is used for directly\n         enciphering raw user data without the use of an intermediate symmetric cipher.</p>"
+                  "smithy.api#documentation" : "<p>DataEncipherment is asserted when the subject public key is used for directly enciphering raw user data without the use of an intermediate symmetric cipher.</p>"
                }
             },
             "DigitalSignature" : {
                "target" : "smithy.api#Boolean",
                "traits" : {
-                  "smithy.api#documentation" : "<p>The digitalSignature is asserted when the subject public key is used for verifying\n         digital signatures.</p>"
+                  "smithy.api#documentation" : "<p>The digitalSignature is asserted when the subject public key is used for verifying digital signatures.</p>"
                }
             },
             "KeyAgreement" : {
@@ -2707,18 +2707,18 @@
             "KeyEncipherment" : {
                "target" : "smithy.api#Boolean",
                "traits" : {
-                  "smithy.api#documentation" : "<p>KeyEncipherment is asserted when the subject public key is used for enciphering private\n         or secret keys, i.e., for key transport.</p>"
+                  "smithy.api#documentation" : "<p>KeyEncipherment is asserted when the subject public key is used for enciphering private or secret keys, i.e., for key transport.</p>"
                }
             },
             "NonRepudiation" : {
                "target" : "smithy.api#Boolean",
                "traits" : {
-                  "smithy.api#documentation" : "<p>NonRepudiation is asserted when the subject public key is used to verify digital\n         signatures.</p>"
+                  "smithy.api#documentation" : "<p>NonRepudiation is asserted when the subject public key is used to verify digital signatures.</p>"
                }
             }
          },
          "traits" : {
-            "smithy.api#documentation" : "<p>The key usage flags represent the purpose (e.g., encipherment, signature) of the key\n         contained in the certificate.</p>"
+            "smithy.api#documentation" : "<p>The key usage flags represent the purpose (e.g., encipherment, signature) of the key contained in the certificate.</p>"
          },
          "type" : "structure"
       },
@@ -2727,18 +2727,18 @@
             "PropertyFlags" : {
                "target" : "com.amazonaws.pcaconnectorad#KeyUsagePropertyFlags",
                "traits" : {
-                  "smithy.api#documentation" : "<p>You can specify key usage for encryption, key agreement, and signature. You can use\n         property flags or property type but not both. </p>"
+                  "smithy.api#documentation" : "<p>You can specify key usage for encryption, key agreement, and signature. You can use property flags or property type but not both. </p>"
                }
             },
             "PropertyType" : {
                "target" : "com.amazonaws.pcaconnectorad#KeyUsagePropertyType",
                "traits" : {
-                  "smithy.api#documentation" : "<p>You can specify all key usages using property type ALL. You can use property type or\n         property flags but not both. </p>"
+                  "smithy.api#documentation" : "<p>You can specify all key usages using property type ALL. You can use property type or property flags but not both. </p>"
                }
             }
          },
          "traits" : {
-            "smithy.api#documentation" : "<p>The key usage property defines the purpose of the private key contained in the\n         certificate. You can specify specific purposes using property flags or all by using\n         property type ALL.</p>"
+            "smithy.api#documentation" : "<p>The key usage property defines the purpose of the private key contained in the certificate. You can specify specific purposes using property flags or all by using property type ALL.</p>"
          },
          "type" : "union"
       },
@@ -2822,14 +2822,14 @@
             "MaxResults" : {
                "target" : "com.amazonaws.pcaconnectorad#MaxResults",
                "traits" : {
-                  "smithy.api#documentation" : "<p>Use this parameter when paginating results to specify the maximum number of items to\n         return in the response on each page. If additional items exist beyond the number you\n         specify, the <code>NextToken</code> element is sent in the response. Use this\n            <code>NextToken</code> value in a subsequent request to retrieve additional\n         items.</p>",
+                  "smithy.api#documentation" : "<p>Use this parameter when paginating results to specify the maximum number of items to return in the response on each page. If additional items exist beyond the number you specify, the <code>NextToken</code> element is sent in the response. Use this <code>NextToken</code> value in a subsequent request to retrieve additional items.</p>",
                   "smithy.api#httpQuery" : "MaxResults"
                }
             },
             "NextToken" : {
                "target" : "com.amazonaws.pcaconnectorad#NextToken",
                "traits" : {
-                  "smithy.api#documentation" : "<p>Use this parameter when paginating results in a subsequent request after you receive a\n         response with truncated results. Set it to the value of the <code>NextToken</code>\n         parameter from the response you just received.</p>",
+                  "smithy.api#documentation" : "<p>Use this parameter when paginating results in a subsequent request after you receive a response with truncated results. Set it to the value of the <code>NextToken</code> parameter from the response you just received.</p>",
                   "smithy.api#httpQuery" : "NextToken"
                }
             }
@@ -2850,7 +2850,7 @@
             "NextToken" : {
                "target" : "com.amazonaws.pcaconnectorad#NextToken",
                "traits" : {
-                  "smithy.api#documentation" : "<p>Use this parameter when paginating results in a subsequent request after you receive a\n         response with truncated results. Set it to the value of the NextToken parameter from the\n         response you just received.</p>"
+                  "smithy.api#documentation" : "<p>Use this parameter when paginating results in a subsequent request after you receive a response with truncated results. Set it to the value of the NextToken parameter from the response you just received.</p>"
                }
             }
          },
@@ -2881,7 +2881,7 @@
             "target" : "com.amazonaws.pcaconnectorad#ListDirectoryRegistrationsResponse"
          },
          "traits" : {
-            "smithy.api#documentation" : "<p>Lists the directory registrations that you created by using the <a href=\"https://docs.aws.amazon.com/pca-connector-ad/latest/APIReference/API_CreateDirectoryRegistration\">https://docs.aws.amazon.com/pca-connector-ad/latest/APIReference/API_CreateDirectoryRegistration</a>\n         action.</p>",
+            "smithy.api#documentation" : "<p>Lists the directory registrations that you created by using the <a href=\"https://docs.aws.amazon.com/pca-connector-ad/latest/APIReference/API_CreateDirectoryRegistration\">https://docs.aws.amazon.com/pca-connector-ad/latest/APIReference/API_CreateDirectoryRegistration</a> action.</p>",
             "smithy.api#http" : {
                "code" : 200,
                "method" : "GET",
@@ -2902,14 +2902,14 @@
             "MaxResults" : {
                "target" : "com.amazonaws.pcaconnectorad#MaxResults",
                "traits" : {
-                  "smithy.api#documentation" : "<p>Use this parameter when paginating results to specify the maximum number of items to\n         return in the response on each page. If additional items exist beyond the number you\n         specify, the <code>NextToken</code> element is sent in the response. Use this\n            <code>NextToken</code> value in a subsequent request to retrieve additional\n         items.</p>",
+                  "smithy.api#documentation" : "<p>Use this parameter when paginating results to specify the maximum number of items to return in the response on each page. If additional items exist beyond the number you specify, the <code>NextToken</code> element is sent in the response. Use this <code>NextToken</code> value in a subsequent request to retrieve additional items.</p>",
                   "smithy.api#httpQuery" : "MaxResults"
                }
             },
             "NextToken" : {
                "target" : "com.amazonaws.pcaconnectorad#NextToken",
                "traits" : {
-                  "smithy.api#documentation" : "<p>Use this parameter when paginating results in a subsequent request after you receive a\n         response with truncated results. Set it to the value of the <code>NextToken</code>\n         parameter from the response you just received.</p>",
+                  "smithy.api#documentation" : "<p>Use this parameter when paginating results in a subsequent request after you receive a response with truncated results. Set it to the value of the <code>NextToken</code> parameter from the response you just received.</p>",
                   "smithy.api#httpQuery" : "NextToken"
                }
             }
@@ -2930,7 +2930,7 @@
             "NextToken" : {
                "target" : "com.amazonaws.pcaconnectorad#NextToken",
                "traits" : {
-                  "smithy.api#documentation" : "<p>Use this parameter when paginating results in a subsequent request after you receive a\n         response with truncated results. Set it to the value of the <code>NextToken</code>\n         parameter from the response you just received.</p>"
+                  "smithy.api#documentation" : "<p>Use this parameter when paginating results in a subsequent request after you receive a response with truncated results. Set it to the value of the <code>NextToken</code> parameter from the response you just received.</p>"
                }
             }
          },
@@ -2964,7 +2964,7 @@
             "target" : "com.amazonaws.pcaconnectorad#ListServicePrincipalNamesResponse"
          },
          "traits" : {
-            "smithy.api#documentation" : "<p>Lists the service principal names that the connector uses to authenticate with\n         Active Directory.</p>",
+            "smithy.api#documentation" : "<p>Lists the service principal names that the connector uses to authenticate with Active Directory.</p>",
             "smithy.api#http" : {
                "code" : 200,
                "method" : "GET",
@@ -2993,14 +2993,14 @@
             "MaxResults" : {
                "target" : "com.amazonaws.pcaconnectorad#MaxResults",
                "traits" : {
-                  "smithy.api#documentation" : "<p>Use this parameter when paginating results to specify the maximum number of items to\n         return in the response on each page. If additional items exist beyond the number you\n         specify, the <code>NextToken</code> element is sent in the response. Use this\n            <code>NextToken</code> value in a subsequent request to retrieve additional\n         items.</p>",
+                  "smithy.api#documentation" : "<p>Use this parameter when paginating results to specify the maximum number of items to return in the response on each page. If additional items exist beyond the number you specify, the <code>NextToken</code> element is sent in the response. Use this <code>NextToken</code> value in a subsequent request to retrieve additional items.</p>",
                   "smithy.api#httpQuery" : "MaxResults"
                }
             },
             "NextToken" : {
                "target" : "com.amazonaws.pcaconnectorad#NextToken",
                "traits" : {
-                  "smithy.api#documentation" : "<p>Use this parameter when paginating results in a subsequent request after you receive a\n         response with truncated results. Set it to the value of the <code>NextToken</code>\n         parameter from the response you just received.</p>",
+                  "smithy.api#documentation" : "<p>Use this parameter when paginating results in a subsequent request after you receive a response with truncated results. Set it to the value of the <code>NextToken</code> parameter from the response you just received.</p>",
                   "smithy.api#httpQuery" : "NextToken"
                }
             }
@@ -3015,13 +3015,13 @@
             "NextToken" : {
                "target" : "com.amazonaws.pcaconnectorad#NextToken",
                "traits" : {
-                  "smithy.api#documentation" : "<p>Use this parameter when paginating results in a subsequent request after you receive a\n         response with truncated results. Set it to the value of the <code>NextToken</code>\n         parameter from the response you just received.</p>"
+                  "smithy.api#documentation" : "<p>Use this parameter when paginating results in a subsequent request after you receive a response with truncated results. Set it to the value of the <code>NextToken</code> parameter from the response you just received.</p>"
                }
             },
             "ServicePrincipalNames" : {
                "target" : "com.amazonaws.pcaconnectorad#ServicePrincipalNameList",
                "traits" : {
-                  "smithy.api#documentation" : "<p>The service principal name, if any, that the connector uses to authenticate with\n         Active Directory.</p>"
+                  "smithy.api#documentation" : "<p>The service principal name, if any, that the connector uses to authenticate with Active Directory.</p>"
                }
             }
          },
@@ -3141,14 +3141,14 @@
             "MaxResults" : {
                "target" : "com.amazonaws.pcaconnectorad#MaxResults",
                "traits" : {
-                  "smithy.api#documentation" : "<p>Use this parameter when paginating results to specify the maximum number of items to\n         return in the response on each page. If additional items exist beyond the number you\n         specify, the <code>NextToken</code> element is sent in the response. Use this\n            <code>NextToken</code> value in a subsequent request to retrieve additional\n         items.</p>",
+                  "smithy.api#documentation" : "<p>Use this parameter when paginating results to specify the maximum number of items to return in the response on each page. If additional items exist beyond the number you specify, the <code>NextToken</code> element is sent in the response. Use this <code>NextToken</code> value in a subsequent request to retrieve additional items.</p>",
                   "smithy.api#httpQuery" : "MaxResults"
                }
             },
             "NextToken" : {
                "target" : "com.amazonaws.pcaconnectorad#NextToken",
                "traits" : {
-                  "smithy.api#documentation" : "<p>Use this parameter when paginating results in a subsequent request after you receive a\n         response with truncated results. Set it to the value of the <code>NextToken</code>\n         parameter from the response you just received.</p>",
+                  "smithy.api#documentation" : "<p>Use this parameter when paginating results in a subsequent request after you receive a response with truncated results. Set it to the value of the <code>NextToken</code> parameter from the response you just received.</p>",
                   "smithy.api#httpQuery" : "NextToken"
                }
             },
@@ -3171,13 +3171,13 @@
             "AccessControlEntries" : {
                "target" : "com.amazonaws.pcaconnectorad#AccessControlEntryList",
                "traits" : {
-                  "smithy.api#documentation" : "<p>An access control entry grants or denies permission to an Active Directory group to enroll\n         certificates for a template.</p>"
+                  "smithy.api#documentation" : "<p>An access control entry grants or denies permission to an Active Directory group to enroll certificates for a template.</p>"
                }
             },
             "NextToken" : {
                "target" : "com.amazonaws.pcaconnectorad#NextToken",
                "traits" : {
-                  "smithy.api#documentation" : "<p>Use this parameter when paginating results in a subsequent request after you receive a\n         response with truncated results. Set it to the value of the <code>NextToken</code>\n         parameter from the response you just received.</p>"
+                  "smithy.api#documentation" : "<p>Use this parameter when paginating results in a subsequent request after you receive a response with truncated results. Set it to the value of the <code>NextToken</code> parameter from the response you just received.</p>"
                }
             }
          },
@@ -3240,14 +3240,14 @@
             "MaxResults" : {
                "target" : "com.amazonaws.pcaconnectorad#MaxResults",
                "traits" : {
-                  "smithy.api#documentation" : "<p>Use this parameter when paginating results to specify the maximum number of items to\n         return in the response on each page. If additional items exist beyond the number you\n         specify, the <code>NextToken</code> element is sent in the response. Use this\n            <code>NextToken</code> value in a subsequent request to retrieve additional\n         items.</p>",
+                  "smithy.api#documentation" : "<p>Use this parameter when paginating results to specify the maximum number of items to return in the response on each page. If additional items exist beyond the number you specify, the <code>NextToken</code> element is sent in the response. Use this <code>NextToken</code> value in a subsequent request to retrieve additional items.</p>",
                   "smithy.api#httpQuery" : "MaxResults"
                }
             },
             "NextToken" : {
                "target" : "com.amazonaws.pcaconnectorad#NextToken",
                "traits" : {
-                  "smithy.api#documentation" : "<p>Use this parameter when paginating results in a subsequent request after you receive a\n         response with truncated results. Set it to the value of the <code>NextToken</code>\n         parameter from the response you just received.</p>",
+                  "smithy.api#documentation" : "<p>Use this parameter when paginating results in a subsequent request after you receive a response with truncated results. Set it to the value of the <code>NextToken</code> parameter from the response you just received.</p>",
                   "smithy.api#httpQuery" : "NextToken"
                }
             }
@@ -3262,7 +3262,7 @@
             "NextToken" : {
                "target" : "com.amazonaws.pcaconnectorad#NextToken",
                "traits" : {
-                  "smithy.api#documentation" : "<p>Use this parameter when paginating results in a subsequent request after you receive a\n         response with truncated results. Set it to the value of the <code>NextToken</code>\n         parameter from the response you just received.</p>"
+                  "smithy.api#documentation" : "<p>Use this parameter when paginating results in a subsequent request after you receive a response with truncated results. Set it to the value of the <code>NextToken</code> parameter from the response you just received.</p>"
                }
             },
             "Templates" : {
@@ -3336,6 +3336,22 @@
             "aws.auth#sigv4" : {
                "name" : "pca-connector-ad"
             },
+            "aws.endpoints#standardRegionalEndpoints" : {
+               "partitionSpecialCases" : {
+                  "aws-us-gov" : [
+                     {
+                        "dualStack" : false,
+                        "endpoint" : "https://pca-connector-ad.{region}.{dnsSuffix}",
+                        "fips" : true
+                     },
+                     {
+                        "dualStack" : true,
+                        "endpoint" : "https://pca-connector-ad.{region}.{dualStackDnsSuffix}",
+                        "fips" : true
+                     }
+                  ]
+               }
+            },
             "aws.protocols#restJson1" : {},
             "smithy.api#cors" : {
                "additionalAllowedHeaders" : [
@@ -3353,7 +3369,7 @@
                ],
                "maxAge" : 86400
             },
-            "smithy.api#documentation" : "<p>Amazon Web Services Private CA Connector for Active Directory creates a connector between Amazon Web Services Private CA and Active Directory (AD) that enables you to\n         provision security certificates for AD signed by a private CA that you own. For more\n         information, see <a href=\"https://docs.aws.amazon.com/privateca/latest/userguide/ad-connector.html\">Amazon Web Services Private CA Connector for Active Directory</a>.</p>",
+            "smithy.api#documentation" : "<p>Amazon Web Services Private CA Connector for Active Directory creates a connector between Amazon Web Services Private CA and Active Directory (AD) that enables you to provision security certificates for AD signed by a private CA that you own. For more information, see <a href=\"https://docs.aws.amazon.com/privateca/latest/userguide/ad-connector.html\">Amazon Web Services Private CA Connector for Active Directory</a>.</p>",
             "smithy.api#title" : "PcaConnectorAd",
             "smithy.rules#endpointBdd" : {
                "conditions" : [
@@ -3407,13 +3423,13 @@
                               {
                                  "ref" : "PartitionResult"
                               },
-                              "supportsDualStack"
+                              "name"
                            ],
                            "fn" : "getAttr"
                         },
-                        true
+                        "aws-us-gov"
                      ],
-                     "fn" : "booleanEquals"
+                     "fn" : "stringEquals"
                   },
                   {
                      "argv" : [
@@ -3429,10 +3445,25 @@
                         true
                      ],
                      "fn" : "booleanEquals"
+                  },
+                  {
+                     "argv" : [
+                        {
+                           "argv" : [
+                              {
+                                 "ref" : "PartitionResult"
+                              },
+                              "supportsDualStack"
+                           ],
+                           "fn" : "getAttr"
+                        },
+                        true
+                     ],
+                     "fn" : "booleanEquals"
                   }
                ],
-               "nodeCount" : 13,
-               "nodes" : "/////wAAAAH/////AAAAAAAAAAwAAAADAAAAAQAAAAQF9eELAAAAAgAAAAUF9eELAAAAAwAAAAgAAAAGAAAABAAAAAcF9eEKAAAABQX14QgF9eEJAAAABAAAAAoAAAAJAAAABgX14QYF9eEHAAAABQAAAAsF9eEFAAAABgX14QQF9eEFAAAAAwX14QEAAAANAAAABAX14QIF9eED",
+               "nodeCount" : 15,
+               "nodes" : "/////wAAAAH/////AAAAAAAAAA4AAAADAAAAAQAAAAQF9eELAAAAAgAAAAUF9eELAAAAAwAAAAgAAAAGAAAABAAAAAcF9eEEAAAABwX14QUF9eEKAAAABAAAAAsAAAAJAAAABQX14QQAAAAKAAAABgX14QgF9eEJAAAABQX14QUAAAAMAAAABgAAAA0F9eEHAAAABwX14QYF9eEHAAAAAwX14QEAAAAPAAAABAX14QIF9eED",
                "parameters" : {
                   "Endpoint" : {
                      "builtIn" : "SDK::Endpoint",
@@ -3488,6 +3519,24 @@
                      "endpoint" : {
                         "headers" : {},
                         "properties" : {},
+                        "url" : "https://pca-connector-ad.{Region}.{PartitionResult#dnsSuffix}"
+                     },
+                     "type" : "endpoint"
+                  },
+                  {
+                     "conditions" : [],
+                     "endpoint" : {
+                        "headers" : {},
+                        "properties" : {},
+                        "url" : "https://pca-connector-ad.{Region}.{PartitionResult#dualStackDnsSuffix}"
+                     },
+                     "type" : "endpoint"
+                  },
+                  {
+                     "conditions" : [],
+                     "endpoint" : {
+                        "headers" : {},
+                        "properties" : {},
                         "url" : "https://pca-connector-ad-fips.{Region}.{PartitionResult#dualStackDnsSuffix}"
                      },
                      "type" : "endpoint"
@@ -3513,26 +3562,8 @@
                   },
                   {
                      "conditions" : [],
-                     "endpoint" : {
-                        "headers" : {},
-                        "properties" : {},
-                        "url" : "https://pca-connector-ad.{Region}.{PartitionResult#dualStackDnsSuffix}"
-                     },
-                     "type" : "endpoint"
-                  },
-                  {
-                     "conditions" : [],
                      "error" : "DualStack is enabled but this partition does not support DualStack",
                      "type" : "error"
-                  },
-                  {
-                     "conditions" : [],
-                     "endpoint" : {
-                        "headers" : {},
-                        "properties" : {},
-                        "url" : "https://pca-connector-ad.{Region}.{PartitionResult#dnsSuffix}"
-                     },
-                     "type" : "endpoint"
                   },
                   {
                      "conditions" : [],
@@ -3668,6 +3699,92 @@
                                           {
                                              "argv" : [
                                                 {
+                                                   "argv" : [
+                                                      {
+                                                         "ref" : "PartitionResult"
+                                                      },
+                                                      "name"
+                                                   ],
+                                                   "fn" : "getAttr"
+                                                },
+                                                "aws-us-gov"
+                                             ],
+                                             "fn" : "stringEquals"
+                                          },
+                                          {
+                                             "argv" : [
+                                                {
+                                                   "ref" : "UseFIPS"
+                                                },
+                                                true
+                                             ],
+                                             "fn" : "booleanEquals"
+                                          },
+                                          {
+                                             "argv" : [
+                                                {
+                                                   "ref" : "UseDualStack"
+                                                },
+                                                false
+                                             ],
+                                             "fn" : "booleanEquals"
+                                          }
+                                       ],
+                                       "endpoint" : {
+                                          "headers" : {},
+                                          "properties" : {},
+                                          "url" : "https://pca-connector-ad.{Region}.{PartitionResult#dnsSuffix}"
+                                       },
+                                       "type" : "endpoint"
+                                    },
+                                    {
+                                       "conditions" : [
+                                          {
+                                             "argv" : [
+                                                {
+                                                   "argv" : [
+                                                      {
+                                                         "ref" : "PartitionResult"
+                                                      },
+                                                      "name"
+                                                   ],
+                                                   "fn" : "getAttr"
+                                                },
+                                                "aws-us-gov"
+                                             ],
+                                             "fn" : "stringEquals"
+                                          },
+                                          {
+                                             "argv" : [
+                                                {
+                                                   "ref" : "UseFIPS"
+                                                },
+                                                true
+                                             ],
+                                             "fn" : "booleanEquals"
+                                          },
+                                          {
+                                             "argv" : [
+                                                {
+                                                   "ref" : "UseDualStack"
+                                                },
+                                                true
+                                             ],
+                                             "fn" : "booleanEquals"
+                                          }
+                                       ],
+                                       "endpoint" : {
+                                          "headers" : {},
+                                          "properties" : {},
+                                          "url" : "https://pca-connector-ad.{Region}.{PartitionResult#dualStackDnsSuffix}"
+                                       },
+                                       "type" : "endpoint"
+                                    },
+                                    {
+                                       "conditions" : [
+                                          {
+                                             "argv" : [
+                                                {
                                                    "ref" : "UseFIPS"
                                                 },
                                                 true
@@ -3721,18 +3838,12 @@
                                              "rules" : [
                                                 {
                                                    "conditions" : [],
-                                                   "rules" : [
-                                                      {
-                                                         "conditions" : [],
-                                                         "endpoint" : {
-                                                            "headers" : {},
-                                                            "properties" : {},
-                                                            "url" : "https://pca-connector-ad-fips.{Region}.{PartitionResult#dualStackDnsSuffix}"
-                                                         },
-                                                         "type" : "endpoint"
-                                                      }
-                                                   ],
-                                                   "type" : "tree"
+                                                   "endpoint" : {
+                                                      "headers" : {},
+                                                      "properties" : {},
+                                                      "url" : "https://pca-connector-ad-fips.{Region}.{PartitionResult#dualStackDnsSuffix}"
+                                                   },
+                                                   "type" : "endpoint"
                                                 }
                                              ],
                                              "type" : "tree"
@@ -3753,6 +3864,15 @@
                                                    "ref" : "UseFIPS"
                                                 },
                                                 true
+                                             ],
+                                             "fn" : "booleanEquals"
+                                          },
+                                          {
+                                             "argv" : [
+                                                {
+                                                   "ref" : "UseDualStack"
+                                                },
+                                                false
                                              ],
                                              "fn" : "booleanEquals"
                                           }
@@ -3779,18 +3899,12 @@
                                              "rules" : [
                                                 {
                                                    "conditions" : [],
-                                                   "rules" : [
-                                                      {
-                                                         "conditions" : [],
-                                                         "endpoint" : {
-                                                            "headers" : {},
-                                                            "properties" : {},
-                                                            "url" : "https://pca-connector-ad-fips.{Region}.{PartitionResult#dnsSuffix}"
-                                                         },
-                                                         "type" : "endpoint"
-                                                      }
-                                                   ],
-                                                   "type" : "tree"
+                                                   "endpoint" : {
+                                                      "headers" : {},
+                                                      "properties" : {},
+                                                      "url" : "https://pca-connector-ad-fips.{Region}.{PartitionResult#dnsSuffix}"
+                                                   },
+                                                   "type" : "endpoint"
                                                 }
                                              ],
                                              "type" : "tree"
@@ -3805,6 +3919,15 @@
                                     },
                                     {
                                        "conditions" : [
+                                          {
+                                             "argv" : [
+                                                {
+                                                   "ref" : "UseFIPS"
+                                                },
+                                                false
+                                             ],
+                                             "fn" : "booleanEquals"
+                                          },
                                           {
                                              "argv" : [
                                                 {
@@ -3837,18 +3960,12 @@
                                              "rules" : [
                                                 {
                                                    "conditions" : [],
-                                                   "rules" : [
-                                                      {
-                                                         "conditions" : [],
-                                                         "endpoint" : {
-                                                            "headers" : {},
-                                                            "properties" : {},
-                                                            "url" : "https://pca-connector-ad.{Region}.{PartitionResult#dualStackDnsSuffix}"
-                                                         },
-                                                         "type" : "endpoint"
-                                                      }
-                                                   ],
-                                                   "type" : "tree"
+                                                   "endpoint" : {
+                                                      "headers" : {},
+                                                      "properties" : {},
+                                                      "url" : "https://pca-connector-ad.{Region}.{PartitionResult#dualStackDnsSuffix}"
+                                                   },
+                                                   "type" : "endpoint"
                                                 }
                                              ],
                                              "type" : "tree"
@@ -3863,18 +3980,12 @@
                                     },
                                     {
                                        "conditions" : [],
-                                       "rules" : [
-                                          {
-                                             "conditions" : [],
-                                             "endpoint" : {
-                                                "headers" : {},
-                                                "properties" : {},
-                                                "url" : "https://pca-connector-ad.{Region}.{PartitionResult#dnsSuffix}"
-                                             },
-                                             "type" : "endpoint"
-                                          }
-                                       ],
-                                       "type" : "tree"
+                                       "endpoint" : {
+                                          "headers" : {},
+                                          "properties" : {},
+                                          "url" : "https://pca-connector-ad.{Region}.{PartitionResult#dnsSuffix}"
+                                       },
+                                       "type" : "endpoint"
                                     }
                                  ],
                                  "type" : "tree"
@@ -3895,6 +4006,39 @@
             },
             "smithy.rules#endpointTests" : {
                "testCases" : [
+                  {
+                     "documentation" : "For custom endpoint with region not set and fips disabled",
+                     "expect" : {
+                        "endpoint" : {
+                           "url" : "https://example.com"
+                        }
+                     },
+                     "params" : {
+                        "Endpoint" : "https://example.com",
+                        "UseFIPS" : false
+                     }
+                  },
+                  {
+                     "documentation" : "For custom endpoint with fips enabled",
+                     "expect" : {
+                        "error" : "Invalid Configuration: FIPS and custom endpoint are not supported"
+                     },
+                     "params" : {
+                        "Endpoint" : "https://example.com",
+                        "UseFIPS" : true
+                     }
+                  },
+                  {
+                     "documentation" : "For custom endpoint with fips disabled and dualstack enabled",
+                     "expect" : {
+                        "error" : "Invalid Configuration: Dualstack and custom endpoint are not supported"
+                     },
+                     "params" : {
+                        "Endpoint" : "https://example.com",
+                        "UseDualStack" : true,
+                        "UseFIPS" : false
+                     }
+                  },
                   {
                      "documentation" : "For region us-east-1 with FIPS enabled and DualStack enabled",
                      "expect" : {
@@ -3948,105 +4092,79 @@
                      }
                   },
                   {
-                     "documentation" : "For region cn-north-1 with FIPS enabled and DualStack enabled",
+                     "documentation" : "For region cn-northwest-1 with FIPS enabled and DualStack enabled",
                      "expect" : {
                         "endpoint" : {
-                           "url" : "https://pca-connector-ad-fips.cn-north-1.api.amazonwebservices.com.cn"
+                           "url" : "https://pca-connector-ad-fips.cn-northwest-1.api.amazonwebservices.com.cn"
                         }
                      },
                      "params" : {
-                        "Region" : "cn-north-1",
+                        "Region" : "cn-northwest-1",
                         "UseDualStack" : true,
                         "UseFIPS" : true
                      }
                   },
                   {
-                     "documentation" : "For region cn-north-1 with FIPS enabled and DualStack disabled",
+                     "documentation" : "For region cn-northwest-1 with FIPS enabled and DualStack disabled",
                      "expect" : {
                         "endpoint" : {
-                           "url" : "https://pca-connector-ad-fips.cn-north-1.amazonaws.com.cn"
+                           "url" : "https://pca-connector-ad-fips.cn-northwest-1.amazonaws.com.cn"
                         }
                      },
                      "params" : {
-                        "Region" : "cn-north-1",
+                        "Region" : "cn-northwest-1",
                         "UseDualStack" : false,
                         "UseFIPS" : true
                      }
                   },
                   {
-                     "documentation" : "For region cn-north-1 with FIPS disabled and DualStack enabled",
+                     "documentation" : "For region cn-northwest-1 with FIPS disabled and DualStack enabled",
                      "expect" : {
                         "endpoint" : {
-                           "url" : "https://pca-connector-ad.cn-north-1.api.amazonwebservices.com.cn"
+                           "url" : "https://pca-connector-ad.cn-northwest-1.api.amazonwebservices.com.cn"
                         }
                      },
                      "params" : {
-                        "Region" : "cn-north-1",
+                        "Region" : "cn-northwest-1",
                         "UseDualStack" : true,
                         "UseFIPS" : false
                      }
                   },
                   {
-                     "documentation" : "For region cn-north-1 with FIPS disabled and DualStack disabled",
+                     "documentation" : "For region cn-northwest-1 with FIPS disabled and DualStack disabled",
                      "expect" : {
                         "endpoint" : {
-                           "url" : "https://pca-connector-ad.cn-north-1.amazonaws.com.cn"
+                           "url" : "https://pca-connector-ad.cn-northwest-1.amazonaws.com.cn"
                         }
                      },
                      "params" : {
-                        "Region" : "cn-north-1",
+                        "Region" : "cn-northwest-1",
                         "UseDualStack" : false,
                         "UseFIPS" : false
                      }
                   },
                   {
-                     "documentation" : "For region us-gov-east-1 with FIPS enabled and DualStack enabled",
+                     "documentation" : "For region eusc-de-east-1 with FIPS enabled and DualStack disabled",
                      "expect" : {
                         "endpoint" : {
-                           "url" : "https://pca-connector-ad-fips.us-gov-east-1.api.aws"
+                           "url" : "https://pca-connector-ad-fips.eusc-de-east-1.amazonaws.eu"
                         }
                      },
                      "params" : {
-                        "Region" : "us-gov-east-1",
-                        "UseDualStack" : true,
-                        "UseFIPS" : true
-                     }
-                  },
-                  {
-                     "documentation" : "For region us-gov-east-1 with FIPS enabled and DualStack disabled",
-                     "expect" : {
-                        "endpoint" : {
-                           "url" : "https://pca-connector-ad-fips.us-gov-east-1.amazonaws.com"
-                        }
-                     },
-                     "params" : {
-                        "Region" : "us-gov-east-1",
+                        "Region" : "eusc-de-east-1",
                         "UseDualStack" : false,
                         "UseFIPS" : true
                      }
                   },
                   {
-                     "documentation" : "For region us-gov-east-1 with FIPS disabled and DualStack enabled",
+                     "documentation" : "For region eusc-de-east-1 with FIPS disabled and DualStack disabled",
                      "expect" : {
                         "endpoint" : {
-                           "url" : "https://pca-connector-ad.us-gov-east-1.api.aws"
+                           "url" : "https://pca-connector-ad.eusc-de-east-1.amazonaws.eu"
                         }
                      },
                      "params" : {
-                        "Region" : "us-gov-east-1",
-                        "UseDualStack" : true,
-                        "UseFIPS" : false
-                     }
-                  },
-                  {
-                     "documentation" : "For region us-gov-east-1 with FIPS disabled and DualStack disabled",
-                     "expect" : {
-                        "endpoint" : {
-                           "url" : "https://pca-connector-ad.us-gov-east-1.amazonaws.com"
-                        }
-                     },
-                     "params" : {
-                        "Region" : "us-gov-east-1",
+                        "Region" : "eusc-de-east-1",
                         "UseDualStack" : false,
                         "UseFIPS" : false
                      }
@@ -4104,53 +4222,106 @@
                      }
                   },
                   {
-                     "documentation" : "For custom endpoint with region set and fips disabled and dualstack disabled",
+                     "documentation" : "For region eu-isoe-west-1 with FIPS enabled and DualStack disabled",
                      "expect" : {
                         "endpoint" : {
-                           "url" : "https://example.com"
+                           "url" : "https://pca-connector-ad-fips.eu-isoe-west-1.cloud.adc-e.uk"
                         }
                      },
                      "params" : {
-                        "Endpoint" : "https://example.com",
-                        "Region" : "us-east-1",
-                        "UseDualStack" : false,
-                        "UseFIPS" : false
-                     }
-                  },
-                  {
-                     "documentation" : "For custom endpoint with region not set and fips disabled and dualstack disabled",
-                     "expect" : {
-                        "endpoint" : {
-                           "url" : "https://example.com"
-                        }
-                     },
-                     "params" : {
-                        "Endpoint" : "https://example.com",
-                        "UseDualStack" : false,
-                        "UseFIPS" : false
-                     }
-                  },
-                  {
-                     "documentation" : "For custom endpoint with fips enabled and dualstack disabled",
-                     "expect" : {
-                        "error" : "Invalid Configuration: FIPS and custom endpoint are not supported"
-                     },
-                     "params" : {
-                        "Endpoint" : "https://example.com",
-                        "Region" : "us-east-1",
+                        "Region" : "eu-isoe-west-1",
                         "UseDualStack" : false,
                         "UseFIPS" : true
                      }
                   },
                   {
-                     "documentation" : "For custom endpoint with fips disabled and dualstack enabled",
+                     "documentation" : "For region eu-isoe-west-1 with FIPS disabled and DualStack disabled",
                      "expect" : {
-                        "error" : "Invalid Configuration: Dualstack and custom endpoint are not supported"
+                        "endpoint" : {
+                           "url" : "https://pca-connector-ad.eu-isoe-west-1.cloud.adc-e.uk"
+                        }
                      },
                      "params" : {
-                        "Endpoint" : "https://example.com",
-                        "Region" : "us-east-1",
+                        "Region" : "eu-isoe-west-1",
+                        "UseDualStack" : false,
+                        "UseFIPS" : false
+                     }
+                  },
+                  {
+                     "documentation" : "For region us-isof-south-1 with FIPS enabled and DualStack disabled",
+                     "expect" : {
+                        "endpoint" : {
+                           "url" : "https://pca-connector-ad-fips.us-isof-south-1.csp.hci.ic.gov"
+                        }
+                     },
+                     "params" : {
+                        "Region" : "us-isof-south-1",
+                        "UseDualStack" : false,
+                        "UseFIPS" : true
+                     }
+                  },
+                  {
+                     "documentation" : "For region us-isof-south-1 with FIPS disabled and DualStack disabled",
+                     "expect" : {
+                        "endpoint" : {
+                           "url" : "https://pca-connector-ad.us-isof-south-1.csp.hci.ic.gov"
+                        }
+                     },
+                     "params" : {
+                        "Region" : "us-isof-south-1",
+                        "UseDualStack" : false,
+                        "UseFIPS" : false
+                     }
+                  },
+                  {
+                     "documentation" : "For region us-gov-west-1 with FIPS enabled and DualStack enabled",
+                     "expect" : {
+                        "endpoint" : {
+                           "url" : "https://pca-connector-ad.us-gov-west-1.api.aws"
+                        }
+                     },
+                     "params" : {
+                        "Region" : "us-gov-west-1",
                         "UseDualStack" : true,
+                        "UseFIPS" : true
+                     }
+                  },
+                  {
+                     "documentation" : "For region us-gov-west-1 with FIPS enabled and DualStack disabled",
+                     "expect" : {
+                        "endpoint" : {
+                           "url" : "https://pca-connector-ad.us-gov-west-1.amazonaws.com"
+                        }
+                     },
+                     "params" : {
+                        "Region" : "us-gov-west-1",
+                        "UseDualStack" : false,
+                        "UseFIPS" : true
+                     }
+                  },
+                  {
+                     "documentation" : "For region us-gov-west-1 with FIPS disabled and DualStack enabled",
+                     "expect" : {
+                        "endpoint" : {
+                           "url" : "https://pca-connector-ad.us-gov-west-1.api.aws"
+                        }
+                     },
+                     "params" : {
+                        "Region" : "us-gov-west-1",
+                        "UseDualStack" : true,
+                        "UseFIPS" : false
+                     }
+                  },
+                  {
+                     "documentation" : "For region us-gov-west-1 with FIPS disabled and DualStack disabled",
+                     "expect" : {
+                        "endpoint" : {
+                           "url" : "https://pca-connector-ad.us-gov-west-1.amazonaws.com"
+                        }
+                     },
+                     "params" : {
+                        "Region" : "us-gov-west-1",
+                        "UseDualStack" : false,
                         "UseFIPS" : false
                      }
                   },
@@ -4207,7 +4378,7 @@
             "KeySpec" : {
                "target" : "com.amazonaws.pcaconnectorad#KeySpec",
                "traits" : {
-                  "smithy.api#documentation" : "<p>Defines the purpose of the private key. Set it to \"KEY_EXCHANGE\" or \"SIGNATURE\"\n         value.</p>",
+                  "smithy.api#documentation" : "<p>Defines the purpose of the private key. Set it to \"KEY_EXCHANGE\" or \"SIGNATURE\" value.</p>",
                   "smithy.api#required" : {}
                }
             },
@@ -4245,14 +4416,14 @@
             "KeySpec" : {
                "target" : "com.amazonaws.pcaconnectorad#KeySpec",
                "traits" : {
-                  "smithy.api#documentation" : "<p>Defines the purpose of the private key. Set it to \"KEY_EXCHANGE\" or \"SIGNATURE\"\n         value.</p>",
+                  "smithy.api#documentation" : "<p>Defines the purpose of the private key. Set it to \"KEY_EXCHANGE\" or \"SIGNATURE\" value.</p>",
                   "smithy.api#required" : {}
                }
             },
             "KeyUsageProperty" : {
                "target" : "com.amazonaws.pcaconnectorad#KeyUsageProperty",
                "traits" : {
-                  "smithy.api#documentation" : "<p>The key usage property defines the purpose of the private key contained in the\n         certificate. You can specify specific purposes using property flags or all by using\n         property type ALL.</p>",
+                  "smithy.api#documentation" : "<p>The key usage property defines the purpose of the private key contained in the certificate. You can specify specific purposes using property flags or all by using property type ALL.</p>",
                   "smithy.api#required" : {}
                }
             },
@@ -4289,14 +4460,14 @@
             "KeySpec" : {
                "target" : "com.amazonaws.pcaconnectorad#KeySpec",
                "traits" : {
-                  "smithy.api#documentation" : "<p>Defines the purpose of the private key. Set it to \"KEY_EXCHANGE\" or \"SIGNATURE\"\n         value.</p>",
+                  "smithy.api#documentation" : "<p>Defines the purpose of the private key. Set it to \"KEY_EXCHANGE\" or \"SIGNATURE\" value.</p>",
                   "smithy.api#required" : {}
                }
             },
             "KeyUsageProperty" : {
                "target" : "com.amazonaws.pcaconnectorad#KeyUsageProperty",
                "traits" : {
-                  "smithy.api#documentation" : "<p>The key usage property defines the purpose of the private key contained in the\n         certificate. You can specify specific purposes using property flags or all by using\n         property type ALL.</p>"
+                  "smithy.api#documentation" : "<p>The key usage property defines the purpose of the private key contained in the certificate. You can specify specific purposes using property flags or all by using property type ALL.</p>"
                }
             },
             "MinimalKeyLength" : {
@@ -4338,7 +4509,7 @@
             }
          },
          "traits" : {
-            "smithy.api#documentation" : "<p>Private key flags for v2 templates specify the client compatibility, if the private key\n         can be exported, and if user input is required when using a private key.</p>"
+            "smithy.api#documentation" : "<p>Private key flags for v2 templates specify the client compatibility, if the private key can be exported, and if user input is required when using a private key.</p>"
          },
          "type" : "structure"
       },
@@ -4360,7 +4531,7 @@
             "RequireAlternateSignatureAlgorithm" : {
                "target" : "smithy.api#Boolean",
                "traits" : {
-                  "smithy.api#documentation" : "<p>Reguires the PKCS #1 v2.1 signature format for certificates. You should verify that your\n         CA, objects, and applications can accept this signature format.</p>"
+                  "smithy.api#documentation" : "<p>Reguires the PKCS #1 v2.1 signature format for certificates. You should verify that your CA, objects, and applications can accept this signature format.</p>"
                }
             },
             "StrongKeyProtectionRequired" : {
@@ -4371,7 +4542,7 @@
             }
          },
          "traits" : {
-            "smithy.api#documentation" : "<p>Private key flags for v3 templates specify the client compatibility, if the private key\n         can be exported, if user input is required when using a private key, and if an alternate\n         signature algorithm should be used.</p>"
+            "smithy.api#documentation" : "<p>Private key flags for v3 templates specify the client compatibility, if the private key can be exported, if user input is required when using a private key, and if an alternate signature algorithm should be used.</p>"
          },
          "type" : "structure"
       },
@@ -4393,7 +4564,7 @@
             "RequireAlternateSignatureAlgorithm" : {
                "target" : "smithy.api#Boolean",
                "traits" : {
-                  "smithy.api#documentation" : "<p>Requires the PKCS #1 v2.1 signature format for certificates. You should verify that your\n         CA, objects, and applications can accept this signature format.</p>"
+                  "smithy.api#documentation" : "<p>Requires the PKCS #1 v2.1 signature format for certificates. You should verify that your CA, objects, and applications can accept this signature format.</p>"
                }
             },
             "RequireSameKeyRenewal" : {
@@ -4411,12 +4582,12 @@
             "UseLegacyProvider" : {
                "target" : "smithy.api#Boolean",
                "traits" : {
-                  "smithy.api#documentation" : "<p>Specifies the cryptographic service provider category used to generate private keys. Set\n         to TRUE to use Legacy Cryptographic Service Providers and FALSE to use Key Storage\n         Providers.</p>"
+                  "smithy.api#documentation" : "<p>Specifies the cryptographic service provider category used to generate private keys. Set to TRUE to use Legacy Cryptographic Service Providers and FALSE to use Key Storage Providers.</p>"
                }
             }
          },
          "traits" : {
-            "smithy.api#documentation" : "<p>Private key flags for v4 templates specify the client compatibility, if the private key\n         can be exported, if user input is required when using a private key, if an alternate\n         signature algorithm should be used, and if certificates are renewed using the same private\n         key.</p>"
+            "smithy.api#documentation" : "<p>Private key flags for v4 templates specify the client compatibility, if the private key can be exported, if user input is required when using a private key, if an alternate signature algorithm should be used, and if certificates are renewed using the same private key.</p>"
          },
          "type" : "structure"
       },
@@ -4444,7 +4615,7 @@
             }
          },
          "traits" : {
-            "smithy.api#documentation" : "<p>The operation tried to access a nonexistent resource. The resource might not be\n         specified correctly, or its status might not be ACTIVE.</p>",
+            "smithy.api#documentation" : "<p>The operation tried to access a nonexistent resource. The resource might not be specified correctly, or its status might not be ACTIVE.</p>",
             "smithy.api#error" : "client",
             "smithy.api#httpError" : 404
          },
@@ -4502,7 +4673,7 @@
             "StatusReason" : {
                "target" : "com.amazonaws.pcaconnectorad#ServicePrincipalNameStatusReason",
                "traits" : {
-                  "smithy.api#documentation" : "<p>Additional information for the status of a service principal name if the status is\n         failed.</p>"
+                  "smithy.api#documentation" : "<p>Additional information for the status of a service principal name if the status is failed.</p>"
                }
             },
             "UpdatedAt" : {
@@ -4589,6 +4760,12 @@
                   "smithy.api#enumValue" : "DIRECTORY_ACCESS_DENIED"
                }
             },
+            "DIRECTORY_NOT_ACTIVE" : {
+               "target" : "smithy.api#Unit",
+               "traits" : {
+                  "smithy.api#enumValue" : "DIRECTORY_NOT_ACTIVE"
+               }
+            },
             "DIRECTORY_NOT_REACHABLE" : {
                "target" : "smithy.api#Unit",
                "traits" : {
@@ -4651,7 +4828,7 @@
             "StatusReason" : {
                "target" : "com.amazonaws.pcaconnectorad#ServicePrincipalNameStatusReason",
                "traits" : {
-                  "smithy.api#documentation" : "<p>Additional information for the status of a service principal name if the status is\n         failed.</p>"
+                  "smithy.api#documentation" : "<p>Additional information for the status of a service principal name if the status is failed.</p>"
                }
             },
             "UpdatedAt" : {
@@ -4774,7 +4951,7 @@
             }
          },
          "traits" : {
-            "smithy.api#documentation" : "<p>Information to include in the subject name and alternate subject name of the\n         certificate. The subject name can be common name, directory path, DNS as common name, or\n         left blank. You can optionally include email to the subject name for user templates. If you\n         leave the subject name blank then you must set a subject alternate name. The subject\n         alternate name (SAN) can include globally unique identifier (GUID), DNS, domain DNS, email,\n         service principal name (SPN), and user principal name (UPN). You can leave the SAN blank.\n         If you leave the SAN blank, then you must set a subject name.</p>"
+            "smithy.api#documentation" : "<p>Information to include in the subject name and alternate subject name of the certificate. The subject name can be common name, directory path, DNS as common name, or left blank. You can optionally include email to the subject name for user templates. If you leave the subject name blank then you must set a subject alternate name. The subject alternate name (SAN) can include globally unique identifier (GUID), DNS, domain DNS, email, service principal name (SPN), and user principal name (UPN). You can leave the SAN blank. If you leave the SAN blank, then you must set a subject name.</p>"
          },
          "type" : "structure"
       },
@@ -4842,7 +5019,7 @@
             }
          },
          "traits" : {
-            "smithy.api#documentation" : "<p>Information to include in the subject name and alternate subject name of the\n         certificate. The subject name can be common name, directory path, DNS as common name, or\n         left blank. You can optionally include email to the subject name for user templates. If you\n         leave the subject name blank then you must set a subject alternate name. The subject\n         alternate name (SAN) can include globally unique identifier (GUID), DNS, domain DNS, email,\n         service principal name (SPN), and user principal name (UPN). You can leave the SAN blank.\n         If you leave the SAN blank, then you must set a subject name.</p>"
+            "smithy.api#documentation" : "<p>Information to include in the subject name and alternate subject name of the certificate. The subject name can be common name, directory path, DNS as common name, or left blank. You can optionally include email to the subject name for user templates. If you leave the subject name blank then you must set a subject alternate name. The subject alternate name (SAN) can include globally unique identifier (GUID), DNS, domain DNS, email, service principal name (SPN), and user principal name (UPN). You can leave the SAN blank. If you leave the SAN blank, then you must set a subject name.</p>"
          },
          "type" : "structure"
       },
@@ -4910,7 +5087,7 @@
             }
          },
          "traits" : {
-            "smithy.api#documentation" : "<p>Information to include in the subject name and alternate subject name of the\n         certificate. The subject name can be common name, directory path, DNS as common name, or\n         left blank. You can optionally include email to the subject name for user templates. If you\n         leave the subject name blank then you must set a subject alternate name. The subject\n         alternate name (SAN) can include globally unique identifier (GUID), DNS, domain DNS, email,\n         service principal name (SPN), and user principal name (UPN). You can leave the SAN blank.\n         If you leave the SAN blank, then you must set a subject name.</p>"
+            "smithy.api#documentation" : "<p>Information to include in the subject name and alternate subject name of the certificate. The subject name can be common name, directory path, DNS as common name, or left blank. You can optionally include email to the subject name for user templates. If you leave the subject name blank then you must set a subject alternate name. The subject alternate name (SAN) can include globally unique identifier (GUID), DNS, domain DNS, email, service principal name (SPN), and user principal name (UPN). You can leave the SAN blank. If you leave the SAN blank, then you must set a subject name.</p>"
          },
          "type" : "structure"
       },
@@ -5009,7 +5186,7 @@
             "Definition" : {
                "target" : "com.amazonaws.pcaconnectorad#TemplateDefinition",
                "traits" : {
-                  "smithy.api#documentation" : "<p>Template configuration to define the information included in certificates. Define\n         certificate validity and renewal periods, certificate request handling and enrollment\n         options, key usage extensions, application policies, and cryptography settings.</p>"
+                  "smithy.api#documentation" : "<p>Template configuration to define the information included in certificates. Define certificate validity and renewal periods, certificate request handling and enrollment options, key usage extensions, application policies, and cryptography settings.</p>"
                }
             },
             "Name" : {
@@ -5027,13 +5204,13 @@
             "PolicySchema" : {
                "target" : "smithy.api#Integer",
                "traits" : {
-                  "smithy.api#documentation" : "<p>The template schema version. Template schema versions can be v2, v3, or v4. The template\n         configuration options change based on the template schema version.</p>"
+                  "smithy.api#documentation" : "<p>The template schema version. Template schema versions can be v2, v3, or v4. The template configuration options change based on the template schema version.</p>"
                }
             },
             "Revision" : {
                "target" : "com.amazonaws.pcaconnectorad#TemplateRevision",
                "traits" : {
-                  "smithy.api#documentation" : "<p>The version of the template. Template updates will increment the minor revision.\n         Re-enrolling all certificate holders will increment the major revision.</p>"
+                  "smithy.api#documentation" : "<p>The version of the template. Template updates will increment the minor revision. Re-enrolling all certificate holders will increment the major revision.</p>"
                }
             },
             "Status" : {
@@ -5050,7 +5227,7 @@
             }
          },
          "traits" : {
-            "smithy.api#documentation" : "<p>An Active Directory compatible certificate template. Connectors issue certificates against these\n         templates based on the requestor's Active Directory group membership. </p>"
+            "smithy.api#documentation" : "<p>An Active Directory compatible certificate template. Connectors issue certificates against these templates based on the requestor's Active Directory group membership. </p>"
          },
          "type" : "structure"
       },
@@ -5069,24 +5246,24 @@
             "TemplateV2" : {
                "target" : "com.amazonaws.pcaconnectorad#TemplateV2",
                "traits" : {
-                  "smithy.api#documentation" : "<p>Template configuration to define the information included in certificates. Define\n         certificate validity and renewal periods, certificate request handling and enrollment\n         options, key usage extensions, application policies, and cryptography settings.</p>"
+                  "smithy.api#documentation" : "<p>Template configuration to define the information included in certificates. Define certificate validity and renewal periods, certificate request handling and enrollment options, key usage extensions, application policies, and cryptography settings.</p>"
                }
             },
             "TemplateV3" : {
                "target" : "com.amazonaws.pcaconnectorad#TemplateV3",
                "traits" : {
-                  "smithy.api#documentation" : "<p>Template configuration to define the information included in certificates. Define\n         certificate validity and renewal periods, certificate request handling and enrollment\n         options, key usage extensions, application policies, and cryptography settings.</p>"
+                  "smithy.api#documentation" : "<p>Template configuration to define the information included in certificates. Define certificate validity and renewal periods, certificate request handling and enrollment options, key usage extensions, application policies, and cryptography settings.</p>"
                }
             },
             "TemplateV4" : {
                "target" : "com.amazonaws.pcaconnectorad#TemplateV4",
                "traits" : {
-                  "smithy.api#documentation" : "<p>Template configuration to define the information included in certificates. Define\n         certificate validity and renewal periods, certificate request handling and enrollment\n         options, key usage extensions, application policies, and cryptography settings.</p>"
+                  "smithy.api#documentation" : "<p>Template configuration to define the information included in certificates. Define certificate validity and renewal periods, certificate request handling and enrollment options, key usage extensions, application policies, and cryptography settings.</p>"
                }
             }
          },
          "traits" : {
-            "smithy.api#documentation" : "<p>Template configuration to define the information included in certificates. Define\n         certificate validity and renewal periods, certificate request handling and enrollment\n         options, key usage extensions, application policies, and cryptography settings.</p>"
+            "smithy.api#documentation" : "<p>Template configuration to define the information included in certificates. Define certificate validity and renewal periods, certificate request handling and enrollment options, key usage extensions, application policies, and cryptography settings.</p>"
          },
          "type" : "union"
       },
@@ -5183,20 +5360,20 @@
             "MajorRevision" : {
                "target" : "smithy.api#Integer",
                "traits" : {
-                  "smithy.api#documentation" : "<p>The revision version of the template. Re-enrolling all certificate holders will\n         increment the major revision.</p>",
+                  "smithy.api#documentation" : "<p>The revision version of the template. Re-enrolling all certificate holders will increment the major revision.</p>",
                   "smithy.api#required" : {}
                }
             },
             "MinorRevision" : {
                "target" : "smithy.api#Integer",
                "traits" : {
-                  "smithy.api#documentation" : "<p>The revision version of the template. Re-enrolling all certificate holders will\n         increment the major revision.</p>",
+                  "smithy.api#documentation" : "<p>The revision version of the template. Re-enrolling all certificate holders will increment the major revision.</p>",
                   "smithy.api#required" : {}
                }
             }
          },
          "traits" : {
-            "smithy.api#documentation" : "<p>The revision version of the template. Template updates will increment the minor\n         revision. Re-enrolling all certificate holders will increment the major revision.</p>"
+            "smithy.api#documentation" : "<p>The revision version of the template. Template updates will increment the minor revision. Re-enrolling all certificate holders will increment the major revision.</p>"
          },
          "type" : "structure"
       },
@@ -5240,7 +5417,7 @@
             "Definition" : {
                "target" : "com.amazonaws.pcaconnectorad#TemplateDefinition",
                "traits" : {
-                  "smithy.api#documentation" : "<p>Template configuration to define the information included in certificates. Define\n         certificate validity and renewal periods, certificate request handling and enrollment\n         options, key usage extensions, application policies, and cryptography settings.</p>"
+                  "smithy.api#documentation" : "<p>Template configuration to define the information included in certificates. Define certificate validity and renewal periods, certificate request handling and enrollment options, key usage extensions, application policies, and cryptography settings.</p>"
                }
             },
             "Name" : {
@@ -5258,13 +5435,13 @@
             "PolicySchema" : {
                "target" : "smithy.api#Integer",
                "traits" : {
-                  "smithy.api#documentation" : "<p>The template schema version. Template schema versions can be v2, v3, or v4. The template\n         configuration options change based on the template schema version.</p>"
+                  "smithy.api#documentation" : "<p>The template schema version. Template schema versions can be v2, v3, or v4. The template configuration options change based on the template schema version.</p>"
                }
             },
             "Revision" : {
                "target" : "com.amazonaws.pcaconnectorad#TemplateRevision",
                "traits" : {
-                  "smithy.api#documentation" : "<p>The revision version of the template. Template updates will increment the minor\n         revision. Re-enrolling all certificate holders will increment the major revision.</p>"
+                  "smithy.api#documentation" : "<p>The revision version of the template. Template updates will increment the minor revision. Re-enrolling all certificate holders will increment the major revision.</p>"
                }
             },
             "Status" : {
@@ -5281,7 +5458,7 @@
             }
          },
          "traits" : {
-            "smithy.api#documentation" : "<p>An Active Directory compatible certificate template. Connectors issue certificates against these\n         templates based on the requestor's Active Directory group membership.</p>"
+            "smithy.api#documentation" : "<p>An Active Directory compatible certificate template. Connectors issue certificates against these templates based on the requestor's Active Directory group membership.</p>"
          },
          "type" : "structure"
       },
@@ -5297,42 +5474,42 @@
             "EnrollmentFlags" : {
                "target" : "com.amazonaws.pcaconnectorad#EnrollmentFlagsV2",
                "traits" : {
-                  "smithy.api#documentation" : "<p>Enrollment flags describe the enrollment settings for certificates such as using the\n         existing private key and deleting expired or revoked certificates.</p>",
+                  "smithy.api#documentation" : "<p>Enrollment flags describe the enrollment settings for certificates such as using the existing private key and deleting expired or revoked certificates.</p>",
                   "smithy.api#required" : {}
                }
             },
             "Extensions" : {
                "target" : "com.amazonaws.pcaconnectorad#ExtensionsV2",
                "traits" : {
-                  "smithy.api#documentation" : "<p>Extensions describe the key usage extensions and application policies for a\n         template.</p>",
+                  "smithy.api#documentation" : "<p>Extensions describe the key usage extensions and application policies for a template.</p>",
                   "smithy.api#required" : {}
                }
             },
             "GeneralFlags" : {
                "target" : "com.amazonaws.pcaconnectorad#GeneralFlagsV2",
                "traits" : {
-                  "smithy.api#documentation" : "<p>General flags describe whether the template is used for computers or users and if the\n         template can be used with autoenrollment.</p>",
+                  "smithy.api#documentation" : "<p>General flags describe whether the template is used for computers or users and if the template can be used with autoenrollment.</p>",
                   "smithy.api#required" : {}
                }
             },
             "PrivateKeyAttributes" : {
                "target" : "com.amazonaws.pcaconnectorad#PrivateKeyAttributesV2",
                "traits" : {
-                  "smithy.api#documentation" : "<p>Private key attributes allow you to specify the minimal key length, key spec, and\n         cryptographic providers for the private key of a certificate for v2 templates. V2 templates\n         allow you to use Legacy Cryptographic Service Providers.</p>",
+                  "smithy.api#documentation" : "<p>Private key attributes allow you to specify the minimal key length, key spec, and cryptographic providers for the private key of a certificate for v2 templates. V2 templates allow you to use Legacy Cryptographic Service Providers.</p>",
                   "smithy.api#required" : {}
                }
             },
             "PrivateKeyFlags" : {
                "target" : "com.amazonaws.pcaconnectorad#PrivateKeyFlagsV2",
                "traits" : {
-                  "smithy.api#documentation" : "<p>Private key flags for v2 templates specify the client compatibility, if the private key\n         can be exported, and if user input is required when using a private key. </p>",
+                  "smithy.api#documentation" : "<p>Private key flags for v2 templates specify the client compatibility, if the private key can be exported, and if user input is required when using a private key. </p>",
                   "smithy.api#required" : {}
                }
             },
             "SubjectNameFlags" : {
                "target" : "com.amazonaws.pcaconnectorad#SubjectNameFlagsV2",
                "traits" : {
-                  "smithy.api#documentation" : "<p>Subject name flags describe the subject name and subject alternate name that is included\n         in a certificate.</p>",
+                  "smithy.api#documentation" : "<p>Subject name flags describe the subject name and subject alternate name that is included in a certificate.</p>",
                   "smithy.api#required" : {}
                }
             },
@@ -5360,21 +5537,21 @@
             "EnrollmentFlags" : {
                "target" : "com.amazonaws.pcaconnectorad#EnrollmentFlagsV3",
                "traits" : {
-                  "smithy.api#documentation" : "<p>Enrollment flags describe the enrollment settings for certificates such as using the\n         existing private key and deleting expired or revoked certificates.</p>",
+                  "smithy.api#documentation" : "<p>Enrollment flags describe the enrollment settings for certificates such as using the existing private key and deleting expired or revoked certificates.</p>",
                   "smithy.api#required" : {}
                }
             },
             "Extensions" : {
                "target" : "com.amazonaws.pcaconnectorad#ExtensionsV3",
                "traits" : {
-                  "smithy.api#documentation" : "<p>Extensions describe the key usage extensions and application policies for a\n         template.</p>",
+                  "smithy.api#documentation" : "<p>Extensions describe the key usage extensions and application policies for a template.</p>",
                   "smithy.api#required" : {}
                }
             },
             "GeneralFlags" : {
                "target" : "com.amazonaws.pcaconnectorad#GeneralFlagsV3",
                "traits" : {
-                  "smithy.api#documentation" : "<p>General flags describe whether the template is used for computers or users and if the\n         template can be used with autoenrollment.</p>",
+                  "smithy.api#documentation" : "<p>General flags describe whether the template is used for computers or users and if the template can be used with autoenrollment.</p>",
                   "smithy.api#required" : {}
                }
             },
@@ -5388,21 +5565,21 @@
             "PrivateKeyAttributes" : {
                "target" : "com.amazonaws.pcaconnectorad#PrivateKeyAttributesV3",
                "traits" : {
-                  "smithy.api#documentation" : "<p>Private key attributes allow you to specify the algorithm, minimal key length, key spec,\n         key usage, and cryptographic providers for the private key of a certificate for v3\n         templates. V3 templates allow you to use Key Storage Providers.</p>",
+                  "smithy.api#documentation" : "<p>Private key attributes allow you to specify the algorithm, minimal key length, key spec, key usage, and cryptographic providers for the private key of a certificate for v3 templates. V3 templates allow you to use Key Storage Providers.</p>",
                   "smithy.api#required" : {}
                }
             },
             "PrivateKeyFlags" : {
                "target" : "com.amazonaws.pcaconnectorad#PrivateKeyFlagsV3",
                "traits" : {
-                  "smithy.api#documentation" : "<p>Private key flags for v3 templates specify the client compatibility, if the private key\n         can be exported, if user input is required when using a private key, and if an alternate\n         signature algorithm should be used.</p>",
+                  "smithy.api#documentation" : "<p>Private key flags for v3 templates specify the client compatibility, if the private key can be exported, if user input is required when using a private key, and if an alternate signature algorithm should be used.</p>",
                   "smithy.api#required" : {}
                }
             },
             "SubjectNameFlags" : {
                "target" : "com.amazonaws.pcaconnectorad#SubjectNameFlagsV3",
                "traits" : {
-                  "smithy.api#documentation" : "<p>Subject name flags describe the subject name and subject alternate name that is included\n         in a certificate.</p>",
+                  "smithy.api#documentation" : "<p>Subject name flags describe the subject name and subject alternate name that is included in a certificate.</p>",
                   "smithy.api#required" : {}
                }
             },
@@ -5430,48 +5607,48 @@
             "EnrollmentFlags" : {
                "target" : "com.amazonaws.pcaconnectorad#EnrollmentFlagsV4",
                "traits" : {
-                  "smithy.api#documentation" : "<p>Enrollment flags describe the enrollment settings for certificates using the existing\n         private key and deleting expired or revoked certificates.</p>",
+                  "smithy.api#documentation" : "<p>Enrollment flags describe the enrollment settings for certificates using the existing private key and deleting expired or revoked certificates.</p>",
                   "smithy.api#required" : {}
                }
             },
             "Extensions" : {
                "target" : "com.amazonaws.pcaconnectorad#ExtensionsV4",
                "traits" : {
-                  "smithy.api#documentation" : "<p>Extensions describe the key usage extensions and application policies for a\n         template.</p>",
+                  "smithy.api#documentation" : "<p>Extensions describe the key usage extensions and application policies for a template.</p>",
                   "smithy.api#required" : {}
                }
             },
             "GeneralFlags" : {
                "target" : "com.amazonaws.pcaconnectorad#GeneralFlagsV4",
                "traits" : {
-                  "smithy.api#documentation" : "<p>General flags describe whether the template is used for computers or users and if the\n         template can be used with autoenrollment.</p>",
+                  "smithy.api#documentation" : "<p>General flags describe whether the template is used for computers or users and if the template can be used with autoenrollment.</p>",
                   "smithy.api#required" : {}
                }
             },
             "HashAlgorithm" : {
                "target" : "com.amazonaws.pcaconnectorad#HashAlgorithm",
                "traits" : {
-                  "smithy.api#documentation" : "<p>Specifies the hash algorithm used to hash the private key. Hash algorithm can only be\n         specified when using Key Storage Providers.</p>"
+                  "smithy.api#documentation" : "<p>Specifies the hash algorithm used to hash the private key. Hash algorithm can only be specified when using Key Storage Providers.</p>"
                }
             },
             "PrivateKeyAttributes" : {
                "target" : "com.amazonaws.pcaconnectorad#PrivateKeyAttributesV4",
                "traits" : {
-                  "smithy.api#documentation" : "<p>Private key attributes allow you to specify the minimal key length, key spec, key usage,\n         and cryptographic providers for the private key of a certificate for v4 templates. V4\n         templates allow you to use either Key Storage Providers or Legacy Cryptographic Service\n         Providers. You specify the cryptography provider category in private key flags.</p>",
+                  "smithy.api#documentation" : "<p>Private key attributes allow you to specify the minimal key length, key spec, key usage, and cryptographic providers for the private key of a certificate for v4 templates. V4 templates allow you to use either Key Storage Providers or Legacy Cryptographic Service Providers. You specify the cryptography provider category in private key flags.</p>",
                   "smithy.api#required" : {}
                }
             },
             "PrivateKeyFlags" : {
                "target" : "com.amazonaws.pcaconnectorad#PrivateKeyFlagsV4",
                "traits" : {
-                  "smithy.api#documentation" : "<p>Private key flags for v4 templates specify the client compatibility, if the private key\n         can be exported, if user input is required when using a private key, if an alternate\n         signature algorithm should be used, and if certificates are renewed using the same private\n         key.</p>",
+                  "smithy.api#documentation" : "<p>Private key flags for v4 templates specify the client compatibility, if the private key can be exported, if user input is required when using a private key, if an alternate signature algorithm should be used, and if certificates are renewed using the same private key.</p>",
                   "smithy.api#required" : {}
                }
             },
             "SubjectNameFlags" : {
                "target" : "com.amazonaws.pcaconnectorad#SubjectNameFlagsV4",
                "traits" : {
-                  "smithy.api#documentation" : "<p>Subject name flags describe the subject name and subject alternate name that is included\n         in a certificate.</p>",
+                  "smithy.api#documentation" : "<p>Subject name flags describe the subject name and subject alternate name that is included in a certificate.</p>",
                   "smithy.api#required" : {}
                }
             },
@@ -5483,7 +5660,7 @@
             }
          },
          "traits" : {
-            "smithy.api#documentation" : "<p>v4 template schema that can use either Legacy Cryptographic Providers or Key Storage\n         Providers.</p>"
+            "smithy.api#documentation" : "<p>v4 template schema that can use either Legacy Cryptographic Providers or Key Storage Providers.</p>"
          },
          "type" : "structure"
       },
@@ -5566,7 +5743,7 @@
             "TagKeys" : {
                "target" : "com.amazonaws.pcaconnectorad#TagKeyList",
                "traits" : {
-                  "smithy.api#documentation" : "<p>Specifies a list of tag keys that you want to remove from the specified\n         resources.</p>",
+                  "smithy.api#documentation" : "<p>Specifies a list of tag keys that you want to remove from the specified resources.</p>",
                   "smithy.api#httpQuery" : "tagKeys",
                   "smithy.api#required" : {}
                }
@@ -5656,7 +5833,7 @@
             "AccessRights" : {
                "target" : "com.amazonaws.pcaconnectorad#AccessRights",
                "traits" : {
-                  "smithy.api#documentation" : "<p>Allow or deny permissions for an Active Directory group to enroll or autoenroll certificates for a\n         template.</p>"
+                  "smithy.api#documentation" : "<p>Allow or deny permissions for an Active Directory group to enroll or autoenroll certificates for a template.</p>"
                }
             },
             "GroupDisplayName" : {
@@ -5668,7 +5845,7 @@
             "GroupSecurityIdentifier" : {
                "target" : "com.amazonaws.pcaconnectorad#GroupSecurityIdentifier",
                "traits" : {
-                  "smithy.api#documentation" : "<p>Security identifier (SID) of the group object from Active Directory. The SID starts with\n         \"S-\".</p>",
+                  "smithy.api#documentation" : "<p>Security identifier (SID) of the group object from Active Directory. The SID starts with \"S-\".</p>",
                   "smithy.api#httpLabel" : {},
                   "smithy.api#required" : {}
                }
@@ -5692,13 +5869,13 @@
             "Definition" : {
                "target" : "com.amazonaws.pcaconnectorad#TemplateDefinition",
                "traits" : {
-                  "smithy.api#documentation" : "<p>Template configuration to define the information included in certificates. Define\n         certificate validity and renewal periods, certificate request handling and enrollment\n         options, key usage extensions, application policies, and cryptography settings.</p>"
+                  "smithy.api#documentation" : "<p>Template configuration to define the information included in certificates. Define certificate validity and renewal periods, certificate request handling and enrollment options, key usage extensions, application policies, and cryptography settings.</p>"
                }
             },
             "ReenrollAllCertificateHolders" : {
                "target" : "smithy.api#Boolean",
                "traits" : {
-                  "smithy.api#documentation" : "<p>This setting allows the major version of a template to be increased automatically. All\n         members of Active Directory groups that are allowed to enroll with a template will receive a new\n         certificate issued using that template.</p>"
+                  "smithy.api#documentation" : "<p>This setting allows the major version of a template to be increased automatically. All members of Active Directory groups that are allowed to enroll with a template will receive a new certificate issued using that template.</p>"
                }
             },
             "TemplateArn" : {
@@ -5726,12 +5903,12 @@
             "Reason" : {
                "target" : "com.amazonaws.pcaconnectorad#ValidationExceptionReason",
                "traits" : {
-                  "smithy.api#documentation" : "<p>The reason for the validation error. This won't be return for every\n         validation exception.</p>"
+                  "smithy.api#documentation" : "<p>The reason for the validation error. This won't be return for every validation exception.</p>"
                }
             }
          },
          "traits" : {
-            "smithy.api#documentation" : "<p>An input validation error occurred. For example, invalid characters in a template name,\n         or if a pagination token is invalid. </p>",
+            "smithy.api#documentation" : "<p>An input validation error occurred. For example, invalid characters in a template name, or if a pagination token is invalid. </p>",
             "smithy.api#error" : "client",
             "smithy.api#httpError" : 400
          },
@@ -5818,7 +5995,7 @@
             }
          },
          "traits" : {
-            "smithy.api#documentation" : "<p>Information describing the end of the validity period of the certificate. This parameter\n         sets the “Not After” date for the certificate. Certificate validity is the period of time\n         during which a certificate is valid. Validity can be expressed as an explicit date and time\n         when the certificate expires, or as a span of time after issuance, stated in hours, days,\n         months, or years. For more information, see Validity in RFC 5280. This value is unaffected\n         when ValidityNotBefore is also specified. For example, if Validity is set to 20 days in the\n         future, the certificate will expire 20 days from issuance time regardless of the\n         ValidityNotBefore value. </p>"
+            "smithy.api#documentation" : "<p>Information describing the end of the validity period of the certificate. This parameter sets the “Not After” date for the certificate. Certificate validity is the period of time during which a certificate is valid. Validity can be expressed as an explicit date and time when the certificate expires, or as a span of time after issuance, stated in hours, days, months, or years. For more information, see Validity in RFC 5280. This value is unaffected when ValidityNotBefore is also specified. For example, if Validity is set to 20 days in the future, the certificate will expire 20 days from issuance time regardless of the ValidityNotBefore value. </p>"
          },
          "type" : "structure"
       },
@@ -5868,7 +6045,7 @@
             "SecurityGroupIds" : {
                "target" : "com.amazonaws.pcaconnectorad#SecurityGroupIdList",
                "traits" : {
-                  "smithy.api#documentation" : "<p>The security groups used with the connector. You can use a maximum of 4 security groups\n         with a connector.</p>",
+                  "smithy.api#documentation" : "<p>The security groups used with the connector. You can use a maximum of 4 security groups with a connector.</p>",
                   "smithy.api#required" : {}
                }
             }
