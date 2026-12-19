@@ -31,6 +31,10 @@
       },
       "com.amazonaws.ssmsap#AppRegistryArn" : {
          "traits" : {
+            "smithy.api#deprecated" : {
+               "message" : "Use the application ID or application ARN instead.",
+               "since" : "2026-12-09"
+            },
             "smithy.api#pattern" : "^arn:aws:servicecatalog:[a-z0-9:\\/-]+$"
          },
          "type" : "string"
@@ -40,7 +44,11 @@
             "AppRegistryArn" : {
                "target" : "com.amazonaws.ssmsap#AppRegistryArn",
                "traits" : {
-                  "smithy.api#documentation" : "<p>The Amazon Resource Name (ARN) of the Application Registry.</p>"
+                  "smithy.api#deprecated" : {
+                     "message" : "Use Id or Arn instead.",
+                     "since" : "2026-12-09"
+                  },
+                  "smithy.api#documentation" : "<p>The Amazon Resource Name (ARN) of the AWS Service Catalog AppRegistry application. This member is deprecated. Use Id or Arn instead.</p>"
                }
             },
             "Arn" : {
@@ -1437,7 +1445,11 @@
             "AppRegistryArn" : {
                "target" : "com.amazonaws.ssmsap#AppRegistryArn",
                "traits" : {
-                  "smithy.api#documentation" : "<p>The Amazon Resource Name (ARN) of the application registry.</p>"
+                  "smithy.api#deprecated" : {
+                     "message" : "Use ApplicationId or ApplicationArn instead.",
+                     "since" : "2026-12-09"
+                  },
+                  "smithy.api#documentation" : "<p>The Amazon Resource Name (ARN) of the AWS Service Catalog AppRegistry application. This member is deprecated. Use ApplicationId or ApplicationArn instead.</p>"
                }
             },
             "ApplicationArn" : {
@@ -4680,7 +4692,7 @@
       },
       "com.amazonaws.ssmsap#TagKey" : {
          "traits" : {
-            "smithy.api#pattern" : "^(?!aws:)[a-zA-Z+-=._:/]+$"
+            "smithy.api#pattern" : "^[a-zA-Z+-=._:/]+$"
          },
          "type" : "string"
       },

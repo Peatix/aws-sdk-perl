@@ -141,6 +141,12 @@
                "traits" : {
                   "smithy.api#enumValue" : "PRINTING_TO_LOCAL_DEVICE"
                }
+            },
+            "SMART_CARD_REDIRECTION" : {
+               "target" : "smithy.api#Unit",
+               "traits" : {
+                  "smithy.api#enumValue" : "SMART_CARD_REDIRECTION"
+               }
             }
          },
          "type" : "enum"
@@ -217,10 +223,22 @@
       },
       "com.amazonaws.appstream#AgentAccessConfig" : {
          "members" : {
+            "KmsKeyArn" : {
+               "target" : "com.amazonaws.appstream#KmsKeyArn",
+               "traits" : {
+                  "smithy.api#documentation" : "<p>The Amazon Resource Name (ARN) of the customer managed symmetric encryption KMS key that encrypts Replay Session artifacts while WorkSpaces Applications processes them. The key must be in the same Region as the stack, and ReplaySessionEnabled must be true.</p>"
+               }
+            },
+            "ReplaySessionEnabled" : {
+               "target" : "com.amazonaws.appstream#BooleanObject",
+               "traits" : {
+                  "smithy.api#documentation" : "<p>Indicates whether Replay Session is enabled for agent sessions. WorkSpaces Applications delivers a video combining session screenshots, a transcript, and a report for each session. Requires the COMPUTER_VISION agent action.</p>"
+               }
+            },
             "S3BucketArn" : {
                "target" : "com.amazonaws.appstream#S3BucketArn",
                "traits" : {
-                  "smithy.api#documentation" : "<p>The Amazon Resource Name (ARN) of the Amazon S3 bucket where agent screenshots are stored. Required when ScreenshotsUploadEnabled is true.</p>"
+                  "smithy.api#documentation" : "<p>The Amazon Resource Name (ARN) of the Amazon S3 bucket where agent screenshots and Replay Session artifacts are stored. Required when ScreenshotsUploadEnabled or ReplaySessionEnabled is true.</p>"
                }
             },
             "ScreenImageFormat" : {
@@ -249,7 +267,7 @@
                "target" : "com.amazonaws.appstream#AgentAccessSettingList",
                "traits" : {
                   "smithy.api#clientOptional" : {},
-                  "smithy.api#documentation" : "<p>The list of agent access settings that define permissions for each agent action. You must specify at least one setting.</p>",
+                  "smithy.api#documentation" : "<p>The list of agent access settings that define permissions for each agent action. You must specify at least one setting, and at least one agent action must be enabled.</p>",
                   "smithy.api#required" : {}
                }
             },
@@ -267,10 +285,22 @@
       },
       "com.amazonaws.appstream#AgentAccessConfigForUpdate" : {
          "members" : {
+            "KmsKeyArn" : {
+               "target" : "com.amazonaws.appstream#KmsKeyArn",
+               "traits" : {
+                  "smithy.api#documentation" : "<p>The Amazon Resource Name (ARN) of the customer managed symmetric encryption KMS key that encrypts Replay Session artifacts while WorkSpaces Applications processes them. To remove the key, use AttributesToDelete with the AGENT_ACCESS_CONFIG_KMS_KEY_ARN value.</p>"
+               }
+            },
+            "ReplaySessionEnabled" : {
+               "target" : "com.amazonaws.appstream#BooleanObject",
+               "traits" : {
+                  "smithy.api#documentation" : "<p>Indicates whether Replay Session is enabled for agent sessions. Setting this attribute to false also removes the KmsKeyArn value from the stack.</p>"
+               }
+            },
             "S3BucketArn" : {
                "target" : "com.amazonaws.appstream#S3BucketArn",
                "traits" : {
-                  "smithy.api#documentation" : "<p>The Amazon Resource Name (ARN) of the Amazon S3 bucket where agent screenshots are stored.</p>"
+                  "smithy.api#documentation" : "<p>The Amazon Resource Name (ARN) of the Amazon S3 bucket where agent screenshots and Replay Session artifacts are stored.</p>"
                }
             },
             "ScreenImageFormat" : {
@@ -294,7 +324,7 @@
             "Settings" : {
                "target" : "com.amazonaws.appstream#AgentAccessSettingList",
                "traits" : {
-                  "smithy.api#documentation" : "<p>The list of agent access settings that define permissions for each agent action.</p>"
+                  "smithy.api#documentation" : "<p>The list of agent access settings that define permissions for each agent action. The merged settings must have at least one agent action enabled.</p>"
                }
             },
             "UserControlMode" : {
@@ -387,7 +417,7 @@
             }
          },
          "traits" : {
-            "smithy.api#documentation" : "The image type is the type of AppStream image resource."
+            "smithy.api#documentation" : "<p>The image type is the type of AppStream image resource.</p>"
          },
          "type" : "enum"
       },
@@ -474,6 +504,12 @@
             "smithy.api#documentation" : "<p>Describes an app block.</p>\n         <p>App blocks are a WorkSpaces Applications resource that stores the details about the\n           virtual hard disk in an S3 bucket. It also stores the setup script with details about\n           how to mount the virtual hard disk. The virtual hard disk includes the application\n           binaries and other files necessary to launch your applications. Multiple applications\n           can be assigned to a single app block.</p>\n         <p>This is only supported for Elastic fleets.</p>"
          },
          "type" : "structure"
+      },
+      "com.amazonaws.appstream#AppBlockArn" : {
+         "traits" : {
+            "smithy.api#pattern" : "^arn:aws(?:\\-cn|\\-iso\\-b|\\-iso|\\-us\\-gov)?:[A-Za-z0-9][A-Za-z0-9_/.-]{0,62}:[A-Za-z0-9_/.-]{0,63}:[A-Za-z0-9_/.-]{0,63}:app-block/[A-Za-z0-9][A-Za-z0-9_.-]{0,100}$"
+         },
+         "type" : "string"
       },
       "com.amazonaws.appstream#AppBlockBuilder" : {
          "members" : {
@@ -588,7 +624,7 @@
       "com.amazonaws.appstream#AppBlockBuilderAppBlockAssociation" : {
          "members" : {
             "AppBlockArn" : {
-               "target" : "com.amazonaws.appstream#Arn",
+               "target" : "com.amazonaws.appstream#AppBlockArn",
                "traits" : {
                   "smithy.api#clientOptional" : {},
                   "smithy.api#documentation" : "<p>The ARN of the app block.</p>",
@@ -802,7 +838,7 @@
       "com.amazonaws.appstream#Application" : {
          "members" : {
             "AppBlockArn" : {
-               "target" : "com.amazonaws.appstream#Arn",
+               "target" : "com.amazonaws.appstream#AppBlockArn",
                "traits" : {
                   "smithy.api#documentation" : "<p>The app block ARN of the application.</p>"
                }
@@ -1124,7 +1160,7 @@
       "com.amazonaws.appstream#AssociateAppBlockBuilderAppBlockRequest" : {
          "members" : {
             "AppBlockArn" : {
-               "target" : "com.amazonaws.appstream#Arn",
+               "target" : "com.amazonaws.appstream#AppBlockArn",
                "traits" : {
                   "smithy.api#clientOptional" : {},
                   "smithy.api#documentation" : "<p>The ARN of the app block.</p>",
@@ -1742,7 +1778,16 @@
                "target" : "com.amazonaws.appstream#InvalidAccountStatusException"
             },
             {
+               "target" : "com.amazonaws.appstream#InvalidParameterCombinationException"
+            },
+            {
                "target" : "com.amazonaws.appstream#LimitExceededException"
+            },
+            {
+               "target" : "com.amazonaws.appstream#OperationNotPermittedException"
+            },
+            {
+               "target" : "com.amazonaws.appstream#RequestLimitExceededException"
             },
             {
                "target" : "com.amazonaws.appstream#ResourceAlreadyExistsException"
@@ -1904,7 +1949,7 @@
             "DisableIMDSV1" : {
                "target" : "com.amazonaws.appstream#BooleanObject",
                "traits" : {
-                  "smithy.api#documentation" : "<p>Set to true to disable Instance Metadata Service Version 1 (IMDSv1) and enforce IMDSv2. Set to false to enable both IMDSv1 and IMDSv2.</p>"
+                  "smithy.api#documentation" : "<p>Set to true to disable Instance Metadata Service Version 1 (IMDSv1) and enforce IMDSv2. Set to false to enable both IMDSv1 and IMDSv2.</p>\n         <note>\n            <p>Starting July 8, 2026, app block builders default to IMDSv2 only when this parameter is not explicitly set. To retain IMDSv1 access, explicitly set this parameter to false.</p>\n         </note>"
                }
             },
             "DisplayName" : {
@@ -1972,7 +2017,10 @@
       "com.amazonaws.appstream#CreateAppBlockBuilderResult" : {
          "members" : {
             "AppBlockBuilder" : {
-               "target" : "com.amazonaws.appstream#AppBlockBuilder"
+               "target" : "com.amazonaws.appstream#AppBlockBuilder",
+               "traits" : {
+                  "smithy.api#documentation" : "<p>The app block builder.</p>"
+               }
             }
          },
          "traits" : {
@@ -2031,7 +2079,7 @@
                }
             },
             "StreamingURL" : {
-               "target" : "com.amazonaws.appstream#String",
+               "target" : "com.amazonaws.appstream#StreamingUrl",
                "traits" : {
                   "smithy.api#documentation" : "<p>The URL to start the streaming session.</p>"
                }
@@ -2148,7 +2196,7 @@
       "com.amazonaws.appstream#CreateApplicationRequest" : {
          "members" : {
             "AppBlockArn" : {
-               "target" : "com.amazonaws.appstream#Arn",
+               "target" : "com.amazonaws.appstream#AppBlockArn",
                "traits" : {
                   "smithy.api#clientOptional" : {},
                   "smithy.api#documentation" : "<p>The app block ARN to which the application should be associated</p>",
@@ -2234,7 +2282,10 @@
       "com.amazonaws.appstream#CreateApplicationResult" : {
          "members" : {
             "Application" : {
-               "target" : "com.amazonaws.appstream#Application"
+               "target" : "com.amazonaws.appstream#Application",
+               "traits" : {
+                  "smithy.api#documentation" : "<p>The application.</p>"
+               }
             }
          },
          "traits" : {
@@ -2246,6 +2297,9 @@
          "errors" : [
             {
                "target" : "com.amazonaws.appstream#InvalidAccountStatusException"
+            },
+            {
+               "target" : "com.amazonaws.appstream#InvalidParameterCombinationException"
             },
             {
                "target" : "com.amazonaws.appstream#InvalidRoleException"
@@ -2419,6 +2473,9 @@
                "target" : "com.amazonaws.appstream#InvalidAccountStatusException"
             },
             {
+               "target" : "com.amazonaws.appstream#InvalidParameterCombinationException"
+            },
+            {
                "target" : "com.amazonaws.appstream#InvalidRoleException"
             },
             {
@@ -2426,6 +2483,9 @@
             },
             {
                "target" : "com.amazonaws.appstream#OperationNotPermittedException"
+            },
+            {
+               "target" : "com.amazonaws.appstream#RequestLimitExceededException"
             },
             {
                "target" : "com.amazonaws.appstream#ResourceNotAvailableException"
@@ -2567,13 +2627,13 @@
             "DisableIMDSV1" : {
                "target" : "com.amazonaws.appstream#BooleanObject",
                "traits" : {
-                  "smithy.api#documentation" : "<p>Set to true to disable Instance Metadata Service Version 1 (IMDSv1) and enforce IMDSv2. Set to false to enable both IMDSv1 and IMDSv2.</p>\n         <note>\n            <p>Before disabling IMDSv1, ensure your WorkSpaces Applications images are running the agent version or managed image update released on or after January 16, 2024 to support IMDSv2 enforcement.</p>\n         </note>"
+                  "smithy.api#documentation" : "<p>Set to true to disable Instance Metadata Service Version 1 (IMDSv1) and enforce IMDSv2. Set to false to enable both IMDSv1 and IMDSv2.</p>\n         <note>\n            <p>Starting July 8, 2026, resources default to IMDSv2 only when this parameter is not explicitly set, if the fleet uses a compatible image or is an elastic fleet. A compatible image uses a base image or managed image update released on or after January 16, 2024. Elastic fleets always use compatible base images. To retain IMDSv1 access, explicitly set this parameter to false.</p>\n         </note>"
                }
             },
             "DisconnectTimeoutInSeconds" : {
                "target" : "com.amazonaws.appstream#Integer",
                "traits" : {
-                  "smithy.api#documentation" : "<p>The amount of time that a streaming session remains active after users disconnect. If users try to reconnect to the streaming session after a disconnection or network interruption within this time interval, they are connected to their previous session. Otherwise, they are connected to a new session with a new streaming instance. </p>\n         <p>Specify a value between 60 and 36000.</p>"
+                  "smithy.api#documentation" : "<p>The amount of time that a streaming session remains active after users disconnect. If users try to reconnect to the streaming session after a disconnection or network interruption within this time interval, they are connected to their previous session. Otherwise, they are connected to a new session with a new streaming instance. </p>\n         <p>Specify a value between 60 and 432000.</p>"
                }
             },
             "DisplayName" : {
@@ -2628,7 +2688,7 @@
                "target" : "com.amazonaws.appstream#String",
                "traits" : {
                   "smithy.api#clientOptional" : {},
-                  "smithy.api#documentation" : "<p>The instance type to use when launching fleet instances. The following instance types are available:</p>\n         <ul>\n            <li>\n               <p>stream.standard.small</p>\n            </li>\n            <li>\n               <p>stream.standard.medium</p>\n            </li>\n            <li>\n               <p>stream.standard.large</p>\n            </li>\n            <li>\n               <p>stream.standard.xlarge</p>\n            </li>\n            <li>\n               <p>stream.standard.2xlarge</p>\n            </li>\n            <li>\n               <p>stream.compute.large</p>\n            </li>\n            <li>\n               <p>stream.compute.xlarge</p>\n            </li>\n            <li>\n               <p>stream.compute.2xlarge</p>\n            </li>\n            <li>\n               <p>stream.compute.4xlarge</p>\n            </li>\n            <li>\n               <p>stream.compute.8xlarge</p>\n            </li>\n            <li>\n               <p>stream.memory.large</p>\n            </li>\n            <li>\n               <p>stream.memory.xlarge</p>\n            </li>\n            <li>\n               <p>stream.memory.2xlarge</p>\n            </li>\n            <li>\n               <p>stream.memory.4xlarge</p>\n            </li>\n            <li>\n               <p>stream.memory.8xlarge</p>\n            </li>\n            <li>\n               <p>stream.memory.z1d.large</p>\n            </li>\n            <li>\n               <p>stream.memory.z1d.xlarge</p>\n            </li>\n            <li>\n               <p>stream.memory.z1d.2xlarge</p>\n            </li>\n            <li>\n               <p>stream.memory.z1d.3xlarge</p>\n            </li>\n            <li>\n               <p>stream.memory.z1d.6xlarge</p>\n            </li>\n            <li>\n               <p>stream.memory.z1d.12xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g4dn.xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g4dn.2xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g4dn.4xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g4dn.8xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g4dn.12xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g4dn.16xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g5.xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g5.2xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g5.4xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g5.8xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g5.12xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g5.16xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g5.24xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g6.xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g6.2xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g6.4xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g6.8xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g6.16xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g6.12xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g6.24xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.gr6.4xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.gr6.8xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g6f.large</p>\n            </li>\n            <li>\n               <p>stream.graphics.g6f.xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g6f.2xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g6f.4xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.gr6f.4xlarge</p>\n            </li>\n         </ul>\n         <p>The following instance types are available for Elastic fleets:</p>\n         <ul>\n            <li>\n               <p>stream.standard.small</p>\n            </li>\n            <li>\n               <p>stream.standard.medium</p>\n            </li>\n            <li>\n               <p>stream.standard.large</p>\n            </li>\n            <li>\n               <p>stream.standard.xlarge</p>\n            </li>\n            <li>\n               <p>stream.standard.2xlarge</p>\n            </li>\n         </ul>",
+                  "smithy.api#documentation" : "<p>The instance type to use when launching fleet instances. The following instance types are available:</p>\n         <ul>\n            <li>\n               <p>stream.standard.small</p>\n            </li>\n            <li>\n               <p>stream.standard.medium</p>\n            </li>\n            <li>\n               <p>stream.standard.large</p>\n            </li>\n            <li>\n               <p>stream.standard.xlarge</p>\n            </li>\n            <li>\n               <p>stream.standard.2xlarge</p>\n            </li>\n            <li>\n               <p>stream.compute.large</p>\n            </li>\n            <li>\n               <p>stream.compute.xlarge</p>\n            </li>\n            <li>\n               <p>stream.compute.2xlarge</p>\n            </li>\n            <li>\n               <p>stream.compute.4xlarge</p>\n            </li>\n            <li>\n               <p>stream.compute.8xlarge</p>\n            </li>\n            <li>\n               <p>stream.memory.large</p>\n            </li>\n            <li>\n               <p>stream.memory.xlarge</p>\n            </li>\n            <li>\n               <p>stream.memory.2xlarge</p>\n            </li>\n            <li>\n               <p>stream.memory.4xlarge</p>\n            </li>\n            <li>\n               <p>stream.memory.8xlarge</p>\n            </li>\n            <li>\n               <p>stream.memory.z1d.large</p>\n            </li>\n            <li>\n               <p>stream.memory.z1d.xlarge</p>\n            </li>\n            <li>\n               <p>stream.memory.z1d.2xlarge</p>\n            </li>\n            <li>\n               <p>stream.memory.z1d.3xlarge</p>\n            </li>\n            <li>\n               <p>stream.memory.z1d.6xlarge</p>\n            </li>\n            <li>\n               <p>stream.memory.z1d.12xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g4dn.xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g4dn.2xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g4dn.4xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g4dn.8xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g4dn.12xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g4dn.16xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g5.xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g5.2xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g5.4xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g5.8xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g5.12xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g5.16xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g5.24xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g6.xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g6.2xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g6.4xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g6.8xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g6.16xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g6.12xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g6.24xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.gr6.4xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.gr6.8xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g6f.large</p>\n            </li>\n            <li>\n               <p>stream.graphics.g6f.xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g6f.2xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g6f.4xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.gr6f.4xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g7.2xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g7.4xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g7.8xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g7.12xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g7.24xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g7.48xlarge</p>\n            </li>\n         </ul>\n         <p>The following instance types are available for Elastic fleets:</p>\n         <ul>\n            <li>\n               <p>stream.standard.small</p>\n            </li>\n            <li>\n               <p>stream.standard.medium</p>\n            </li>\n            <li>\n               <p>stream.standard.large</p>\n            </li>\n            <li>\n               <p>stream.standard.xlarge</p>\n            </li>\n            <li>\n               <p>stream.standard.2xlarge</p>\n            </li>\n         </ul>",
                   "smithy.api#required" : {}
                }
             },
@@ -2775,6 +2835,12 @@
                   "smithy.api#documentation" : "<p>The list of interface VPC endpoint (interface endpoint) objects. Administrators can connect to the image builder only through the specified endpoints.</p>"
                }
             },
+            "AgentAccessConfig" : {
+               "target" : "com.amazonaws.appstream#ImageBuilderAgentAccessConfig",
+               "traits" : {
+                  "smithy.api#documentation" : "<p>The configuration for agent access on the image builder. If specified, agent access is enabled for the image builder.</p>"
+               }
+            },
             "AppstreamAgentVersion" : {
                "target" : "com.amazonaws.appstream#AppstreamAgentVersion",
                "traits" : {
@@ -2790,7 +2856,7 @@
             "DisableIMDSV1" : {
                "target" : "com.amazonaws.appstream#BooleanObject",
                "traits" : {
-                  "smithy.api#documentation" : "<p>Set to true to disable Instance Metadata Service Version 1 (IMDSv1) and enforce IMDSv2. Set to false to enable both IMDSv1 and IMDSv2.</p>\n         <note>\n            <p>Before disabling IMDSv1, ensure your WorkSpaces Applications images are running the agent version or managed image update released on or after January 16, 2024 to support IMDSv2 enforcement.</p>\n         </note>"
+                  "smithy.api#documentation" : "<p>Set to true to disable Instance Metadata Service Version 1 (IMDSv1) and enforce IMDSv2. Set to false to enable both IMDSv1 and IMDSv2.</p>\n         <note>\n            <p>Starting July 8, 2026, resources created with compatible images default to IMDSv2 only when this parameter is not explicitly set. A compatible image uses a base image or managed image update released on or after January 16, 2024. To retain IMDSv1 access, explicitly set this parameter to false.</p>\n         </note>"
                }
             },
             "DisplayName" : {
@@ -2833,7 +2899,7 @@
                "target" : "com.amazonaws.appstream#String",
                "traits" : {
                   "smithy.api#clientOptional" : {},
-                  "smithy.api#documentation" : "<p>The instance type to use when launching the image builder. The following instance types are available:</p>\n         <ul>\n            <li>\n               <p>stream.standard.small</p>\n            </li>\n            <li>\n               <p>stream.standard.medium</p>\n            </li>\n            <li>\n               <p>stream.standard.large</p>\n            </li>\n            <li>\n               <p>stream.compute.large</p>\n            </li>\n            <li>\n               <p>stream.compute.xlarge</p>\n            </li>\n            <li>\n               <p>stream.compute.2xlarge</p>\n            </li>\n            <li>\n               <p>stream.compute.4xlarge</p>\n            </li>\n            <li>\n               <p>stream.compute.8xlarge</p>\n            </li>\n            <li>\n               <p>stream.memory.large</p>\n            </li>\n            <li>\n               <p>stream.memory.xlarge</p>\n            </li>\n            <li>\n               <p>stream.memory.2xlarge</p>\n            </li>\n            <li>\n               <p>stream.memory.4xlarge</p>\n            </li>\n            <li>\n               <p>stream.memory.8xlarge</p>\n            </li>\n            <li>\n               <p>stream.memory.z1d.large</p>\n            </li>\n            <li>\n               <p>stream.memory.z1d.xlarge</p>\n            </li>\n            <li>\n               <p>stream.memory.z1d.2xlarge</p>\n            </li>\n            <li>\n               <p>stream.memory.z1d.3xlarge</p>\n            </li>\n            <li>\n               <p>stream.memory.z1d.6xlarge</p>\n            </li>\n            <li>\n               <p>stream.memory.z1d.12xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g4dn.xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g4dn.2xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g4dn.4xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g4dn.8xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g4dn.12xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g4dn.16xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g5.xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g5.2xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g5.4xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g5.8xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g5.16xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g5.12xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g5.24xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g6.xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g6.2xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g6.4xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g6.8xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g6.16xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g6.12xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g6.24xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.gr6.4xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.gr6.8xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g6f.large</p>\n            </li>\n            <li>\n               <p>stream.graphics.g6f.xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g6f.2xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g6f.4xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.gr6f.4xlarge</p>\n            </li>\n         </ul>",
+                  "smithy.api#documentation" : "<p>The instance type to use when launching the image builder. The following instance types are available:</p>\n         <ul>\n            <li>\n               <p>stream.standard.small</p>\n            </li>\n            <li>\n               <p>stream.standard.medium</p>\n            </li>\n            <li>\n               <p>stream.standard.large</p>\n            </li>\n            <li>\n               <p>stream.compute.large</p>\n            </li>\n            <li>\n               <p>stream.compute.xlarge</p>\n            </li>\n            <li>\n               <p>stream.compute.2xlarge</p>\n            </li>\n            <li>\n               <p>stream.compute.4xlarge</p>\n            </li>\n            <li>\n               <p>stream.compute.8xlarge</p>\n            </li>\n            <li>\n               <p>stream.memory.large</p>\n            </li>\n            <li>\n               <p>stream.memory.xlarge</p>\n            </li>\n            <li>\n               <p>stream.memory.2xlarge</p>\n            </li>\n            <li>\n               <p>stream.memory.4xlarge</p>\n            </li>\n            <li>\n               <p>stream.memory.8xlarge</p>\n            </li>\n            <li>\n               <p>stream.memory.z1d.large</p>\n            </li>\n            <li>\n               <p>stream.memory.z1d.xlarge</p>\n            </li>\n            <li>\n               <p>stream.memory.z1d.2xlarge</p>\n            </li>\n            <li>\n               <p>stream.memory.z1d.3xlarge</p>\n            </li>\n            <li>\n               <p>stream.memory.z1d.6xlarge</p>\n            </li>\n            <li>\n               <p>stream.memory.z1d.12xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g4dn.xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g4dn.2xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g4dn.4xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g4dn.8xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g4dn.12xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g4dn.16xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g5.xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g5.2xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g5.4xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g5.8xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g5.16xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g5.12xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g5.24xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g6.xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g6.2xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g6.4xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g6.8xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g6.16xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g6.12xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g6.24xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.gr6.4xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.gr6.8xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g6f.large</p>\n            </li>\n            <li>\n               <p>stream.graphics.g6f.xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g6f.2xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g6f.4xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.gr6f.4xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g7.2xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g7.4xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g7.8xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g7.12xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g7.24xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g7.48xlarge</p>\n            </li>\n         </ul>",
                   "smithy.api#required" : {}
                }
             },
@@ -2901,6 +2967,9 @@
                "target" : "com.amazonaws.appstream#OperationNotPermittedException"
             },
             {
+               "target" : "com.amazonaws.appstream#ResourceNotAvailableException"
+            },
+            {
                "target" : "com.amazonaws.appstream#ResourceNotFoundException"
             }
          ],
@@ -2946,7 +3015,7 @@
                }
             },
             "StreamingURL" : {
-               "target" : "com.amazonaws.appstream#String",
+               "target" : "com.amazonaws.appstream#StreamingUrl",
                "traits" : {
                   "smithy.api#documentation" : "<p>The URL to start the WorkSpaces Applications streaming session.</p>"
                }
@@ -2981,7 +3050,13 @@
                "target" : "com.amazonaws.appstream#OperationNotPermittedException"
             },
             {
+               "target" : "com.amazonaws.appstream#RequestLimitExceededException"
+            },
+            {
                "target" : "com.amazonaws.appstream#ResourceAlreadyExistsException"
+            },
+            {
+               "target" : "com.amazonaws.appstream#ResourceNotAvailableException"
             },
             {
                "target" : "com.amazonaws.appstream#ResourceNotFoundException"
@@ -3077,7 +3152,10 @@
       "com.amazonaws.appstream#CreateImportedImageResult" : {
          "members" : {
             "Image" : {
-               "target" : "com.amazonaws.appstream#Image"
+               "target" : "com.amazonaws.appstream#Image",
+               "traits" : {
+                  "smithy.api#documentation" : "<p>Information about the image.</p>"
+               }
             }
          },
          "traits" : {
@@ -3144,7 +3222,10 @@
                }
             },
             "ContentRedirection" : {
-               "target" : "com.amazonaws.appstream#ContentRedirection"
+               "target" : "com.amazonaws.appstream#ContentRedirection",
+               "traits" : {
+                  "smithy.api#documentation" : "<p>Configuration for bidirectional URL redirection between the streaming session and the local client. Use HostToClient to redirect URLs from the remote desktop to the local browser.</p>"
+               }
             },
             "Description" : {
                "target" : "com.amazonaws.appstream#Description",
@@ -3178,10 +3259,22 @@
                   "smithy.api#required" : {}
                }
             },
+            "NetworkOptimizerConfiguration" : {
+               "target" : "com.amazonaws.appstream#NetworkOptimizerConfiguration",
+               "traits" : {
+                  "smithy.api#documentation" : "<p>The network optimization configuration for the stack. If you omit this parameter, the AWS default applies. The AWS default is currently disabled.</p>"
+               }
+            },
             "RedirectURL" : {
                "target" : "com.amazonaws.appstream#RedirectURL",
                "traits" : {
                   "smithy.api#documentation" : "<p>The URL that users are redirected to after their streaming session ends.</p>"
+               }
+            },
+            "StorageConnectorAuthentication" : {
+               "target" : "com.amazonaws.appstream#StorageConnectorAuthentication",
+               "traits" : {
+                  "smithy.api#documentation" : "<p>Specifies whether users' cloud storage authentication persists across streaming sessions. When you specify FORCE_REAUTHENTICATION, WorkSpaces Applications removes the stored authentication for the stack's OneDrive and Google Drive connectors when a user's session ends. The user links their cloud storage again on their next session. The default is REUSE_CREDENTIALS.</p>"
                }
             },
             "StorageConnectors" : {
@@ -3206,6 +3299,12 @@
                "target" : "com.amazonaws.appstream#UserSettingList",
                "traits" : {
                   "smithy.api#documentation" : "<p>The actions that are enabled or disabled for users during their streaming sessions. By default, these actions are enabled. </p>"
+               }
+            },
+            "WebAuthnRedirection" : {
+               "target" : "com.amazonaws.appstream#WebAuthnRedirection",
+               "traits" : {
+                  "smithy.api#documentation" : "<p>Configuration for WebAuthn redirection between the streaming session and the user's local device. Use ProcessCompatibilityList to specify which processes can use WebAuthn redirection on Windows fleets.</p>"
                }
             }
          },
@@ -3313,7 +3412,7 @@
                }
             },
             "StreamingURL" : {
-               "target" : "com.amazonaws.appstream#String",
+               "target" : "com.amazonaws.appstream#StreamingUrl",
                "traits" : {
                   "smithy.api#documentation" : "<p>The URL to start the WorkSpaces Applications streaming session.</p>"
                }
@@ -3436,13 +3535,22 @@
                "target" : "com.amazonaws.appstream#InvalidAccountStatusException"
             },
             {
+               "target" : "com.amazonaws.appstream#InvalidParameterCombinationException"
+            },
+            {
                "target" : "com.amazonaws.appstream#LimitExceededException"
             },
             {
                "target" : "com.amazonaws.appstream#OperationNotPermittedException"
             },
             {
+               "target" : "com.amazonaws.appstream#RequestLimitExceededException"
+            },
+            {
                "target" : "com.amazonaws.appstream#ResourceAlreadyExistsException"
+            },
+            {
+               "target" : "com.amazonaws.appstream#ResourceNotAvailableException"
             },
             {
                "target" : "com.amazonaws.appstream#ResourceNotFoundException"
@@ -3516,7 +3624,10 @@
                }
             },
             "image" : {
-               "target" : "com.amazonaws.appstream#Image"
+               "target" : "com.amazonaws.appstream#Image",
+               "traits" : {
+                  "smithy.api#documentation" : "<p>Information about the image.</p>"
+               }
             }
          },
          "traits" : {
@@ -4307,7 +4418,7 @@
       "com.amazonaws.appstream#DescribeAppBlockBuilderAppBlockAssociationsRequest" : {
          "members" : {
             "AppBlockArn" : {
-               "target" : "com.amazonaws.appstream#Arn",
+               "target" : "com.amazonaws.appstream#AppBlockArn",
                "traits" : {
                   "smithy.api#documentation" : "<p>The ARN of the app block.</p>"
                }
@@ -4984,7 +5095,7 @@
             "target" : "com.amazonaws.appstream#DescribeImageBuildersResult"
          },
          "traits" : {
-            "smithy.api#documentation" : "<p>Retrieves a list that describes one or more specified image builders, if the image builder names are provided. Otherwise, all image builders in the account are described.</p>"
+            "smithy.api#documentation" : "<p>Retrieves a list that describes one or more specified image builders, if the image builder names are provided. Otherwise, all image builders in the account are described.</p>\n         <p>The description of each image builder includes its agent access configuration, if agent access is enabled.</p>"
          },
          "type" : "operation"
       },
@@ -5843,7 +5954,7 @@
       "com.amazonaws.appstream#DisassociateAppBlockBuilderAppBlockRequest" : {
          "members" : {
             "AppBlockArn" : {
-               "target" : "com.amazonaws.appstream#Arn",
+               "target" : "com.amazonaws.appstream#AppBlockArn",
                "traits" : {
                   "smithy.api#clientOptional" : {},
                   "smithy.api#documentation" : "<p>The ARN of the app block.</p>",
@@ -6245,7 +6356,7 @@
          },
          "traits" : {
             "smithy.api#length" : {
-               "max" : 20,
+               "max" : 3000,
                "min" : 1
             }
          },
@@ -6727,7 +6838,7 @@
             "DisconnectTimeoutInSeconds" : {
                "target" : "com.amazonaws.appstream#Integer",
                "traits" : {
-                  "smithy.api#documentation" : "<p>The amount of time that a streaming session remains active after users disconnect. If they try to reconnect to the streaming session after a disconnection or network interruption within this time interval, they are connected to their previous session. Otherwise, they are connected to a new session with a new streaming instance.</p>\n         <p>Specify a value between 60 and 36000.</p>"
+                  "smithy.api#documentation" : "<p>The amount of time that a streaming session remains active after users disconnect. If they try to reconnect to the streaming session after a disconnection or network interruption within this time interval, they are connected to their previous session. Otherwise, they are connected to a new session with a new streaming instance.</p>\n         <p>Specify a value between 60 and 432000.</p>"
                }
             },
             "DisplayName" : {
@@ -6788,7 +6899,7 @@
                "target" : "com.amazonaws.appstream#String",
                "traits" : {
                   "smithy.api#clientOptional" : {},
-                  "smithy.api#documentation" : "<p>The instance type to use when launching fleet instances. The following instance types are available:</p>\n         <ul>\n            <li>\n               <p>stream.standard.small</p>\n            </li>\n            <li>\n               <p>stream.standard.medium</p>\n            </li>\n            <li>\n               <p>stream.standard.large</p>\n            </li>\n            <li>\n               <p>stream.compute.large</p>\n            </li>\n            <li>\n               <p>stream.compute.xlarge</p>\n            </li>\n            <li>\n               <p>stream.compute.2xlarge</p>\n            </li>\n            <li>\n               <p>stream.compute.4xlarge</p>\n            </li>\n            <li>\n               <p>stream.compute.8xlarge</p>\n            </li>\n            <li>\n               <p>stream.memory.large</p>\n            </li>\n            <li>\n               <p>stream.memory.xlarge</p>\n            </li>\n            <li>\n               <p>stream.memory.2xlarge</p>\n            </li>\n            <li>\n               <p>stream.memory.4xlarge</p>\n            </li>\n            <li>\n               <p>stream.memory.8xlarge</p>\n            </li>\n            <li>\n               <p>stream.memory.z1d.large</p>\n            </li>\n            <li>\n               <p>stream.memory.z1d.xlarge</p>\n            </li>\n            <li>\n               <p>stream.memory.z1d.2xlarge</p>\n            </li>\n            <li>\n               <p>stream.memory.z1d.3xlarge</p>\n            </li>\n            <li>\n               <p>stream.memory.z1d.6xlarge</p>\n            </li>\n            <li>\n               <p>stream.memory.z1d.12xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g4dn.xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g4dn.2xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g4dn.4xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g4dn.8xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g4dn.12xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g4dn.16xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g5.xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g5.2xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g5.4xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g5.8xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g5.16xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g5.12xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g5.24xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g6.xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g6.2xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g6.4xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g6.8xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g6.16xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g6.12xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g6.24xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.gr6.4xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.gr6.8xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g6f.large</p>\n            </li>\n            <li>\n               <p>stream.graphics.g6f.xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g6f.2xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g6f.4xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.gr6f.4xlarge</p>\n            </li>\n         </ul>",
+                  "smithy.api#documentation" : "<p>The instance type to use when launching fleet instances. The following instance types are available:</p>\n         <ul>\n            <li>\n               <p>stream.standard.small</p>\n            </li>\n            <li>\n               <p>stream.standard.medium</p>\n            </li>\n            <li>\n               <p>stream.standard.large</p>\n            </li>\n            <li>\n               <p>stream.compute.large</p>\n            </li>\n            <li>\n               <p>stream.compute.xlarge</p>\n            </li>\n            <li>\n               <p>stream.compute.2xlarge</p>\n            </li>\n            <li>\n               <p>stream.compute.4xlarge</p>\n            </li>\n            <li>\n               <p>stream.compute.8xlarge</p>\n            </li>\n            <li>\n               <p>stream.memory.large</p>\n            </li>\n            <li>\n               <p>stream.memory.xlarge</p>\n            </li>\n            <li>\n               <p>stream.memory.2xlarge</p>\n            </li>\n            <li>\n               <p>stream.memory.4xlarge</p>\n            </li>\n            <li>\n               <p>stream.memory.8xlarge</p>\n            </li>\n            <li>\n               <p>stream.memory.z1d.large</p>\n            </li>\n            <li>\n               <p>stream.memory.z1d.xlarge</p>\n            </li>\n            <li>\n               <p>stream.memory.z1d.2xlarge</p>\n            </li>\n            <li>\n               <p>stream.memory.z1d.3xlarge</p>\n            </li>\n            <li>\n               <p>stream.memory.z1d.6xlarge</p>\n            </li>\n            <li>\n               <p>stream.memory.z1d.12xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g4dn.xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g4dn.2xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g4dn.4xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g4dn.8xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g4dn.12xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g4dn.16xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g5.xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g5.2xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g5.4xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g5.8xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g5.16xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g5.12xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g5.24xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g6.xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g6.2xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g6.4xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g6.8xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g6.16xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g6.12xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g6.24xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.gr6.4xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.gr6.8xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g6f.large</p>\n            </li>\n            <li>\n               <p>stream.graphics.g6f.xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g6f.2xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g6f.4xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.gr6f.4xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g7.2xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g7.4xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g7.8xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g7.12xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g7.24xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g7.48xlarge</p>\n            </li>\n         </ul>",
                   "smithy.api#required" : {}
                }
             },
@@ -6807,7 +6918,7 @@
             "MaxUserDurationInSeconds" : {
                "target" : "com.amazonaws.appstream#Integer",
                "traits" : {
-                  "smithy.api#documentation" : "<p>The maximum amount of time that a streaming session can remain active, in seconds. If users are still connected to a streaming instance five minutes before this limit is reached, they are prompted to save any open documents before being disconnected. After this time elapses, the instance is terminated and replaced by a new instance. </p>\n         <p>Specify a value between 600 and 360000.</p>"
+                  "smithy.api#documentation" : "<p>The maximum amount of time that a streaming session can remain active, in seconds. If users are still connected to a streaming instance five minutes before this limit is reached, they are prompted to save any open documents before being disconnected. After this time elapses, the instance is terminated and replaced by a new instance. </p>\n         <p>Specify a value between 600 and 432000.</p>"
                }
             },
             "Name" : {
@@ -7087,6 +7198,12 @@
                   "smithy.api#enumValue" : "IMAGE_NOT_FOUND"
                }
             },
+            "INSUFFICIENT_CAPACITY_ERROR_FLEET_AZ" : {
+               "target" : "smithy.api#Unit",
+               "traits" : {
+                  "smithy.api#enumValue" : "INSUFFICIENT_CAPACITY_ERROR_FLEET_AZ"
+               }
+            },
             "INTERNAL_SERVICE_ERROR" : {
                "target" : "smithy.api#Unit",
                "traits" : {
@@ -7109,6 +7226,12 @@
                "target" : "smithy.api#Unit",
                "traits" : {
                   "smithy.api#enumValue" : "NETWORK_INTERFACE_LIMIT_EXCEEDED"
+               }
+            },
+            "ON_DEMAND_FLEET_SESSION_RESERVATION_ERROR" : {
+               "target" : "smithy.api#Unit",
+               "traits" : {
+                  "smithy.api#enumValue" : "ON_DEMAND_FLEET_SESSION_RESERVATION_ERROR"
                }
             },
             "SECURITY_GROUPS_NOT_FOUND" : {
@@ -7339,6 +7462,12 @@
                   "smithy.api#documentation" : "<p>Indicates whether the image is shared with another account ID.</p>"
                }
             },
+            "ImageSoftwareMetadata" : {
+               "target" : "com.amazonaws.appstream#ImageSoftwareMetadata",
+               "traits" : {
+                  "smithy.api#documentation" : "<p>The software metadata associated with the image.</p>"
+               }
+            },
             "ImageType" : {
                "target" : "com.amazonaws.appstream#ImageType",
                "traits" : {
@@ -7377,6 +7506,12 @@
                   "smithy.api#documentation" : "<p>The release date of the public base image. \n            For private images, this date is the release date of the base image from which the image was created.</p>"
                }
             },
+            "RootVolumeConfig" : {
+               "target" : "com.amazonaws.appstream#VolumeConfig",
+               "traits" : {
+                  "smithy.api#documentation" : "<p>The configuration of the root volume for the image, including the storage size in GB.</p>"
+               }
+            },
             "State" : {
                "target" : "com.amazonaws.appstream#ImageState",
                "traits" : {
@@ -7413,6 +7548,12 @@
                "target" : "com.amazonaws.appstream#AccessEndpointList",
                "traits" : {
                   "smithy.api#documentation" : "<p>The list of virtual private cloud (VPC) interface endpoint objects. Administrators can connect to the image builder only through the specified endpoints.</p>"
+               }
+            },
+            "AgentAccessConfig" : {
+               "target" : "com.amazonaws.appstream#ImageBuilderAgentAccessConfig",
+               "traits" : {
+                  "smithy.api#documentation" : "<p>The agent access configuration of the image builder, if agent access is enabled.</p>"
                }
             },
             "AppstreamAgentVersion" : {
@@ -7484,7 +7625,7 @@
             "InstanceType" : {
                "target" : "com.amazonaws.appstream#String",
                "traits" : {
-                  "smithy.api#documentation" : "<p>The instance type for the image builder. The following instance types are available:</p>\n         <ul>\n            <li>\n               <p>stream.standard.small</p>\n            </li>\n            <li>\n               <p>stream.standard.medium</p>\n            </li>\n            <li>\n               <p>stream.standard.large</p>\n            </li>\n            <li>\n               <p>stream.compute.large</p>\n            </li>\n            <li>\n               <p>stream.compute.xlarge</p>\n            </li>\n            <li>\n               <p>stream.compute.2xlarge</p>\n            </li>\n            <li>\n               <p>stream.compute.4xlarge</p>\n            </li>\n            <li>\n               <p>stream.compute.8xlarge</p>\n            </li>\n            <li>\n               <p>stream.memory.large</p>\n            </li>\n            <li>\n               <p>stream.memory.xlarge</p>\n            </li>\n            <li>\n               <p>stream.memory.2xlarge</p>\n            </li>\n            <li>\n               <p>stream.memory.4xlarge</p>\n            </li>\n            <li>\n               <p>stream.memory.8xlarge</p>\n            </li>\n            <li>\n               <p>stream.memory.z1d.large</p>\n            </li>\n            <li>\n               <p>stream.memory.z1d.xlarge</p>\n            </li>\n            <li>\n               <p>stream.memory.z1d.2xlarge</p>\n            </li>\n            <li>\n               <p>stream.memory.z1d.3xlarge</p>\n            </li>\n            <li>\n               <p>stream.memory.z1d.6xlarge</p>\n            </li>\n            <li>\n               <p>stream.memory.z1d.12xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g4dn.xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g4dn.2xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g4dn.4xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g4dn.8xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g4dn.12xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g4dn.16xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g5.xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g5.2xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g5.4xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g5.8xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g5.16xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g5.12xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g5.24xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g6.xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g6.2xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g6.4xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g6.8xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g6.16xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g6.12xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g6.24xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.gr6.4xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.gr6.8xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g6f.large</p>\n            </li>\n            <li>\n               <p>stream.graphics.g6f.xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g6f.2xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g6f.4xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.gr6f.4xlarge</p>\n            </li>\n         </ul>"
+                  "smithy.api#documentation" : "<p>The instance type for the image builder. The following instance types are available:</p>\n         <ul>\n            <li>\n               <p>stream.standard.small</p>\n            </li>\n            <li>\n               <p>stream.standard.medium</p>\n            </li>\n            <li>\n               <p>stream.standard.large</p>\n            </li>\n            <li>\n               <p>stream.compute.large</p>\n            </li>\n            <li>\n               <p>stream.compute.xlarge</p>\n            </li>\n            <li>\n               <p>stream.compute.2xlarge</p>\n            </li>\n            <li>\n               <p>stream.compute.4xlarge</p>\n            </li>\n            <li>\n               <p>stream.compute.8xlarge</p>\n            </li>\n            <li>\n               <p>stream.memory.large</p>\n            </li>\n            <li>\n               <p>stream.memory.xlarge</p>\n            </li>\n            <li>\n               <p>stream.memory.2xlarge</p>\n            </li>\n            <li>\n               <p>stream.memory.4xlarge</p>\n            </li>\n            <li>\n               <p>stream.memory.8xlarge</p>\n            </li>\n            <li>\n               <p>stream.memory.z1d.large</p>\n            </li>\n            <li>\n               <p>stream.memory.z1d.xlarge</p>\n            </li>\n            <li>\n               <p>stream.memory.z1d.2xlarge</p>\n            </li>\n            <li>\n               <p>stream.memory.z1d.3xlarge</p>\n            </li>\n            <li>\n               <p>stream.memory.z1d.6xlarge</p>\n            </li>\n            <li>\n               <p>stream.memory.z1d.12xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g4dn.xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g4dn.2xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g4dn.4xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g4dn.8xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g4dn.12xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g4dn.16xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g5.xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g5.2xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g5.4xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g5.8xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g5.16xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g5.12xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g5.24xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g6.xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g6.2xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g6.4xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g6.8xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g6.16xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g6.12xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g6.24xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.gr6.4xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.gr6.8xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g6f.large</p>\n            </li>\n            <li>\n               <p>stream.graphics.g6f.xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g6f.2xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g6f.4xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.gr6f.4xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g7.2xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g7.4xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g7.8xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g7.12xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g7.24xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g7.48xlarge</p>\n            </li>\n         </ul>"
                }
             },
             "LatestAppstreamAgentVersion" : {
@@ -7502,7 +7643,10 @@
                }
             },
             "NetworkAccessConfiguration" : {
-               "target" : "com.amazonaws.appstream#NetworkAccessConfiguration"
+               "target" : "com.amazonaws.appstream#NetworkAccessConfiguration",
+               "traits" : {
+                  "smithy.api#documentation" : "<p>The network details for the image builder.</p>"
+               }
             },
             "Platform" : {
                "target" : "com.amazonaws.appstream#PlatformType",
@@ -7539,6 +7683,127 @@
             "smithy.api#documentation" : "<p>Describes a virtual machine that is used to create an image. </p>"
          },
          "type" : "structure"
+      },
+      "com.amazonaws.appstream#ImageBuilderAgentAccessConfig" : {
+         "members" : {
+            "S3BucketArn" : {
+               "target" : "com.amazonaws.appstream#S3BucketArn",
+               "traits" : {
+                  "smithy.api#documentation" : "<p>The Amazon Resource Name (ARN) of the Amazon S3 bucket where agent screenshots are stored. Required when ScreenshotsUploadEnabled is true.</p>"
+               }
+            },
+            "ScreenImageFormat" : {
+               "target" : "com.amazonaws.appstream#ScreenImageFormat",
+               "traits" : {
+                  "smithy.api#clientOptional" : {},
+                  "smithy.api#documentation" : "<p>The image format for agent screen captures.</p>\n         <ul>\n            <li>\n               <p>PNG - PNG format.</p>\n            </li>\n            <li>\n               <p>JPEG - JPEG format.</p>\n            </li>\n         </ul>",
+                  "smithy.api#required" : {}
+               }
+            },
+            "ScreenResolution" : {
+               "target" : "com.amazonaws.appstream#ScreenResolution",
+               "traits" : {
+                  "smithy.api#clientOptional" : {},
+                  "smithy.api#documentation" : "<p>The screen resolution for the agent streaming environment.</p>\n         <ul>\n            <li>\n               <p>W_1280xH_720 - 1280 x 720 pixels.</p>\n            </li>\n         </ul>",
+                  "smithy.api#required" : {}
+               }
+            },
+            "ScreenshotsUploadEnabled" : {
+               "target" : "com.amazonaws.appstream#BooleanObject",
+               "traits" : {
+                  "smithy.api#documentation" : "<p>Specifies whether screenshot uploads to Amazon S3 are enabled for agent sessions.</p>"
+               }
+            },
+            "Settings" : {
+               "target" : "com.amazonaws.appstream#AgentAccessSettingList",
+               "traits" : {
+                  "smithy.api#clientOptional" : {},
+                  "smithy.api#documentation" : "<p>The list of agent access settings that define permissions for each agent action. You must specify at least one setting, and at least one agent action must be enabled.</p>",
+                  "smithy.api#required" : {}
+               }
+            },
+            "UserControlMode" : {
+               "target" : "com.amazonaws.appstream#UserControlMode",
+               "traits" : {
+                  "smithy.api#documentation" : "<p>The user control mode for agent sessions. This setting determines how users can interact with agent sessions.</p>\n         <ul>\n            <li>\n               <p>VIEW_ONLY - Users can view and observe agent actions as they happen.</p>\n            </li>\n            <li>\n               <p>VIEW_STOP - Users can view agent actions and stop the agent if needed.</p>\n            </li>\n            <li>\n               <p>DISABLED - Users cannot view or stop the agent session.</p>\n            </li>\n         </ul>"
+               }
+            }
+         },
+         "traits" : {
+            "smithy.api#documentation" : "<p>The configuration for agent access on an image builder. Agent access enables AI agents to interact with desktop applications during streaming sessions to the image builder.</p>"
+         },
+         "type" : "structure"
+      },
+      "com.amazonaws.appstream#ImageBuilderAgentAccessConfigForUpdate" : {
+         "members" : {
+            "S3BucketArn" : {
+               "target" : "com.amazonaws.appstream#S3BucketArn",
+               "traits" : {
+                  "smithy.api#documentation" : "<p>The Amazon Resource Name (ARN) of the Amazon S3 bucket where agent screenshots are stored. If ScreenshotsUploadEnabled is false after the merge, the stored bucket ARN is removed.</p>"
+               }
+            },
+            "ScreenImageFormat" : {
+               "target" : "com.amazonaws.appstream#ScreenImageFormat",
+               "traits" : {
+                  "smithy.api#documentation" : "<p>The image format for agent screen captures.</p>\n         <ul>\n            <li>\n               <p>PNG - PNG format.</p>\n            </li>\n            <li>\n               <p>JPEG - JPEG format.</p>\n            </li>\n         </ul>"
+               }
+            },
+            "ScreenResolution" : {
+               "target" : "com.amazonaws.appstream#ScreenResolution",
+               "traits" : {
+                  "smithy.api#documentation" : "<p>The screen resolution for the agent streaming environment.</p>\n         <ul>\n            <li>\n               <p>W_1280xH_720 - 1280 x 720 pixels.</p>\n            </li>\n         </ul>"
+               }
+            },
+            "ScreenshotsUploadEnabled" : {
+               "target" : "com.amazonaws.appstream#BooleanObject",
+               "traits" : {
+                  "smithy.api#documentation" : "<p>Specifies whether screenshot uploads to Amazon S3 are enabled for agent sessions.</p>"
+               }
+            },
+            "Settings" : {
+               "target" : "com.amazonaws.appstream#AgentAccessSettingList",
+               "traits" : {
+                  "smithy.api#documentation" : "<p>The list of agent access settings that define permissions for each agent action. These settings are merged with the stored settings by agent action. A setting that you specify replaces the stored setting for the same agent action. The merged settings must have at least one agent action enabled.</p>"
+               }
+            },
+            "UserControlMode" : {
+               "target" : "com.amazonaws.appstream#UserControlMode",
+               "traits" : {
+                  "smithy.api#documentation" : "<p>The user control mode for agent sessions. This setting determines how users can interact with agent sessions.</p>\n         <ul>\n            <li>\n               <p>VIEW_ONLY - Users can view and observe agent actions as they happen.</p>\n            </li>\n            <li>\n               <p>VIEW_STOP - Users can view agent actions and stop the agent if needed.</p>\n            </li>\n            <li>\n               <p>DISABLED - Users cannot view or stop the agent session.</p>\n            </li>\n         </ul>"
+               }
+            }
+         },
+         "traits" : {
+            "smithy.api#documentation" : "<p>The configuration for updating agent access on an image builder. This type supports partial updates, so you only need to specify the fields you want to change. Fields that you omit keep their stored values.</p>"
+         },
+         "type" : "structure"
+      },
+      "com.amazonaws.appstream#ImageBuilderAttribute" : {
+         "members" : {
+            "AGENT_ACCESS_CONFIG" : {
+               "target" : "smithy.api#Unit",
+               "traits" : {
+                  "smithy.api#enumValue" : "AGENT_ACCESS_CONFIG"
+               }
+            }
+         },
+         "traits" : {
+            "smithy.api#documentation" : "<p>An image builder attribute that you can delete by using the AttributesToDelete parameter of UpdateImageBuilder.</p>\n         <ul>\n            <li>\n               <p>AGENT_ACCESS_CONFIG - Removes the stored agent access configuration from the image builder.</p>\n            </li>\n         </ul>"
+         },
+         "type" : "enum"
+      },
+      "com.amazonaws.appstream#ImageBuilderAttributes" : {
+         "member" : {
+            "target" : "com.amazonaws.appstream#ImageBuilderAttribute"
+         },
+         "traits" : {
+            "smithy.api#documentation" : "<p>The image builder attributes.</p>",
+            "smithy.api#length" : {
+               "max" : 2,
+               "min" : 0
+            }
+         },
+         "type" : "list"
       },
       "com.amazonaws.appstream#ImageBuilderList" : {
          "member" : {
@@ -7735,6 +8000,20 @@
          },
          "type" : "enum"
       },
+      "com.amazonaws.appstream#ImageSoftwareMetadata" : {
+         "members" : {
+            "nvidiaGridDriverVersion" : {
+               "target" : "com.amazonaws.appstream#NvidiaGridDriverVersion",
+               "traits" : {
+                  "smithy.api#documentation" : "<p>The version of the NVIDIA GRID driver installed on the image. This field is empty if no NVIDIA GRID driver is installed.</p>"
+               }
+            }
+         },
+         "traits" : {
+            "smithy.api#documentation" : "<p>Describes the software metadata for an image, such as the installed NVIDIA GRID driver version.</p>"
+         },
+         "type" : "structure"
+      },
       "com.amazonaws.appstream#ImageState" : {
          "members" : {
             "AVAILABLE" : {
@@ -7865,7 +8144,7 @@
             }
          },
          "traits" : {
-            "smithy.api#documentation" : "The image type is the type of AppStream image resource."
+            "smithy.api#documentation" : "<p>The image type is the type of AppStream image resource.</p>"
          },
          "type" : "enum"
       },
@@ -7955,6 +8234,12 @@
             "smithy.api#httpError" : 400
          },
          "type" : "structure"
+      },
+      "com.amazonaws.appstream#KmsKeyArn" : {
+         "traits" : {
+            "smithy.api#pattern" : "^arn:aws(?:\\-cn|\\-iso\\-b|\\-iso|\\-us\\-gov)?:kms:[a-z0-9\\-]+:\\d{12}:key/[A-Za-z0-9\\-]+$"
+         },
+         "type" : "string"
       },
       "com.amazonaws.appstream#LastReportGenerationExecutionError" : {
          "members" : {
@@ -8390,6 +8675,52 @@
          },
          "type" : "structure"
       },
+      "com.amazonaws.appstream#NetworkOptimizerConfiguration" : {
+         "members" : {
+            "Status" : {
+               "target" : "com.amazonaws.appstream#NetworkOptimizerStatus",
+               "traits" : {
+                  "smithy.api#clientOptional" : {},
+                  "smithy.api#documentation" : "<p>Specifies whether network optimization is enabled for the stack. ENABLED corresponds to Always on in the console, and DISABLED corresponds to Always off.</p>",
+                  "smithy.api#required" : {}
+               }
+            }
+         },
+         "traits" : {
+            "smithy.api#documentation" : "<p>Describes the network optimization configuration for a stack. When network optimization is enabled, WorkSpaces Applications automatically routes streaming traffic over the AWS global network if the connection can benefit. Traffic may be routed through other AWS Regions, including commercial and opt-in Regions.</p>\n         <p>If you don't specify a network optimization configuration for a stack, the AWS default applies. The AWS default is currently disabled.</p>"
+         },
+         "type" : "structure"
+      },
+      "com.amazonaws.appstream#NetworkOptimizerStatus" : {
+         "members" : {
+            "DISABLED" : {
+               "target" : "smithy.api#Unit",
+               "traits" : {
+                  "smithy.api#enumValue" : "DISABLED"
+               }
+            },
+            "ENABLED" : {
+               "target" : "smithy.api#Unit",
+               "traits" : {
+                  "smithy.api#enumValue" : "ENABLED"
+               }
+            }
+         },
+         "traits" : {
+            "smithy.api#documentation" : "<p>The status of network optimization for a stack. Valid values are ENABLED (Always on in the console) and DISABLED (Always off in the console). To use the AWS default, don't specify a network optimization configuration.</p>"
+         },
+         "type" : "enum"
+      },
+      "com.amazonaws.appstream#NvidiaGridDriverVersion" : {
+         "traits" : {
+            "smithy.api#length" : {
+               "max" : 32,
+               "min" : 1
+            },
+            "smithy.api#pattern" : "^[0-9]+(\\.[0-9]+){1,2}$"
+         },
+         "type" : "string"
+      },
       "com.amazonaws.appstream#OperationNotPermittedException" : {
          "members" : {
             "Message" : {
@@ -8711,6 +9042,9 @@
             },
             {
                "target" : "com.amazonaws.appstream#UpdateFleet"
+            },
+            {
+               "target" : "com.amazonaws.appstream#UpdateImageBuilder"
             },
             {
                "target" : "com.amazonaws.appstream#UpdateImagePermissions"
@@ -9822,6 +10156,12 @@
                   "smithy.api#enumValue" : "WINDOWS"
                }
             },
+            "WINDOWS_11" : {
+               "target" : "smithy.api#Unit",
+               "traits" : {
+                  "smithy.api#enumValue" : "WINDOWS_11"
+               }
+            },
             "WINDOWS_SERVER_2016" : {
                "target" : "smithy.api#Unit",
                "traits" : {
@@ -9878,6 +10218,30 @@
          },
          "type" : "enum"
       },
+      "com.amazonaws.appstream#ProcessCompatibilityList" : {
+         "member" : {
+            "target" : "com.amazonaws.appstream#ProcessImageName"
+         },
+         "traits" : {
+            "smithy.api#documentation" : "<p>The list of process executable names on the remote host for which you enable WebAuthn redirection. Matching is case-insensitive, and duplicates are not allowed.</p>\n         <p>If you omit this field on a Windows fleet, WorkSpaces Applications uses a built-in default list of common browser and sign-in processes. If you specify a list, your list replaces the default list rather than adding to it. Include any default entries that your workloads still need.</p>\n         <p>WorkSpaces Applications does not support this field on Linux fleets.</p>",
+            "smithy.api#length" : {
+               "max" : 100,
+               "min" : 1
+            }
+         },
+         "type" : "list"
+      },
+      "com.amazonaws.appstream#ProcessImageName" : {
+         "traits" : {
+            "smithy.api#documentation" : "<p>The file name of a process executable on the remote host for which you want to redirect WebAuthn requests. For example, chrome.exe.</p>",
+            "smithy.api#length" : {
+               "max" : 260,
+               "min" : 1
+            },
+            "smithy.api#pattern" : "^[\\p{L}0-9_](?:[\\p{L}0-9._ ()+-]*[\\p{L}0-9._()+-])?(?<!\\.[eE][xX][eE])\\.[eE][xX][eE]$"
+         },
+         "type" : "string"
+      },
       "com.amazonaws.appstream#RedirectURL" : {
          "traits" : {
             "smithy.api#length" : {
@@ -9903,7 +10267,7 @@
             }
          },
          "traits" : {
-            "smithy.api#documentation" : "<p>WorkSpaces Applications can’t process the request right now because the Describe calls from your AWS account are being throttled by Amazon EC2. Try again later.</p>",
+            "smithy.api#documentation" : "<p>WorkSpaces Applications can't process the request right now because this operation is being throttled. Try again later.</p>",
             "smithy.api#error" : "client",
             "smithy.api#httpError" : 400
          },
@@ -10503,6 +10867,12 @@
                   "smithy.api#required" : {}
                }
             },
+            "NetworkOptimizerConfiguration" : {
+               "target" : "com.amazonaws.appstream#NetworkOptimizerConfiguration",
+               "traits" : {
+                  "smithy.api#documentation" : "<p>The network optimization configuration of the stack. This value is returned only if network optimization is configured for the stack. If it isn't returned, the AWS default applies.</p>"
+               }
+            },
             "RedirectURL" : {
                "target" : "com.amazonaws.appstream#RedirectURL",
                "traits" : {
@@ -10513,6 +10883,12 @@
                "target" : "com.amazonaws.appstream#StackErrors",
                "traits" : {
                   "smithy.api#documentation" : "<p>The errors for the stack.</p>"
+               }
+            },
+            "StorageConnectorAuthentication" : {
+               "target" : "com.amazonaws.appstream#StorageConnectorAuthentication",
+               "traits" : {
+                  "smithy.api#documentation" : "<p>Indicates whether users' cloud storage authentication persists across streaming sessions. When this attribute is FORCE_REAUTHENTICATION, WorkSpaces Applications removes the stored authentication for the stack's OneDrive and Google Drive connectors when a user's session ends. The user links their cloud storage again on their next session. The default is REUSE_CREDENTIALS.</p>"
                }
             },
             "StorageConnectors" : {
@@ -10531,6 +10907,12 @@
                "target" : "com.amazonaws.appstream#UserSettingList",
                "traits" : {
                   "smithy.api#documentation" : "<p>The actions that are enabled or disabled for users during their streaming sessions. By default these actions are enabled.</p>"
+               }
+            },
+            "WebAuthnRedirection" : {
+               "target" : "com.amazonaws.appstream#WebAuthnRedirection",
+               "traits" : {
+                  "smithy.api#documentation" : "<p>Configuration for WebAuthn redirection between the streaming session and the user's local device. Use ProcessCompatibilityList to specify which processes can use WebAuthn redirection on Windows fleets.</p>"
                }
             }
          },
@@ -10551,6 +10933,12 @@
                "target" : "smithy.api#Unit",
                "traits" : {
                   "smithy.api#enumValue" : "AGENT_ACCESS_CONFIG"
+               }
+            },
+            "AGENT_ACCESS_CONFIG_KMS_KEY_ARN" : {
+               "target" : "smithy.api#Unit",
+               "traits" : {
+                  "smithy.api#enumValue" : "AGENT_ACCESS_CONFIG_KMS_KEY_ARN"
                }
             },
             "CONTENT_REDIRECTION" : {
@@ -10577,6 +10965,12 @@
                   "smithy.api#enumValue" : "IAM_ROLE_ARN"
                }
             },
+            "NETWORK_OPTIMIZER_CONFIGURATION" : {
+               "target" : "smithy.api#Unit",
+               "traits" : {
+                  "smithy.api#enumValue" : "NETWORK_OPTIMIZER_CONFIGURATION"
+               }
+            },
             "REDIRECT_URL" : {
                "target" : "smithy.api#Unit",
                "traits" : {
@@ -10587,6 +10981,12 @@
                "target" : "smithy.api#Unit",
                "traits" : {
                   "smithy.api#enumValue" : "STORAGE_CONNECTORS"
+               }
+            },
+            "STORAGE_CONNECTOR_AUTHENTICATION" : {
+               "target" : "smithy.api#Unit",
+               "traits" : {
+                  "smithy.api#enumValue" : "STORAGE_CONNECTOR_AUTHENTICATION"
                }
             },
             "STORAGE_CONNECTOR_GOOGLE_DRIVE" : {
@@ -10624,10 +11024,16 @@
                "traits" : {
                   "smithy.api#enumValue" : "USER_SETTINGS"
                }
+            },
+            "WEB_AUTHN_REDIRECTION" : {
+               "target" : "smithy.api#Unit",
+               "traits" : {
+                  "smithy.api#enumValue" : "WEB_AUTHN_REDIRECTION"
+               }
             }
          },
          "traits" : {
-            "smithy.api#documentation" : "<p>The stack attributes to delete.</p>\n         <ul>\n            <li>\n               <p>STORAGE_CONNECTORS</p>\n            </li>\n            <li>\n               <p>STORAGE_CONNECTOR_HOMEFOLDERS</p>\n            </li>\n            <li>\n               <p>STORAGE_CONNECTOR_GOOGLE_DRIVE</p>\n            </li>\n            <li>\n               <p>STORAGE_CONNECTOR_ONE_DRIVE</p>\n            </li>\n            <li>\n               <p>REDIRECT_URL</p>\n            </li>\n            <li>\n               <p>FEEDBACK_URL</p>\n            </li>\n            <li>\n               <p>THEME_NAME</p>\n            </li>\n            <li>\n               <p>USER_SETTINGS</p>\n            </li>\n            <li>\n               <p>EMBED_HOST_DOMAINS</p>\n            </li>\n            <li>\n               <p>IAM_ROLE_ARN</p>\n            </li>\n            <li>\n               <p>ACCESS_ENDPOINTS</p>\n            </li>\n            <li>\n               <p>STREAMING_EXPERIENCE_SETTINGS</p>\n            </li>\n            <li>\n               <p>AGENT_ACCESS_CONFIG</p>\n            </li>\n         </ul>"
+            "smithy.api#documentation" : "<p>The stack attributes to delete.</p>\n         <ul>\n            <li>\n               <p>STORAGE_CONNECTORS</p>\n            </li>\n            <li>\n               <p>STORAGE_CONNECTOR_HOMEFOLDERS</p>\n            </li>\n            <li>\n               <p>STORAGE_CONNECTOR_GOOGLE_DRIVE</p>\n            </li>\n            <li>\n               <p>STORAGE_CONNECTOR_ONE_DRIVE</p>\n            </li>\n            <li>\n               <p>REDIRECT_URL</p>\n            </li>\n            <li>\n               <p>FEEDBACK_URL</p>\n            </li>\n            <li>\n               <p>THEME_NAME</p>\n            </li>\n            <li>\n               <p>USER_SETTINGS</p>\n            </li>\n            <li>\n               <p>EMBED_HOST_DOMAINS</p>\n            </li>\n            <li>\n               <p>IAM_ROLE_ARN</p>\n            </li>\n            <li>\n               <p>ACCESS_ENDPOINTS</p>\n            </li>\n            <li>\n               <p>STREAMING_EXPERIENCE_SETTINGS</p>\n            </li>\n            <li>\n               <p>AGENT_ACCESS_CONFIG</p>\n            </li>\n            <li>\n               <p>AGENT_ACCESS_CONFIG_KMS_KEY_ARN</p>\n            </li>\n            <li>\n               <p>STORAGE_CONNECTOR_AUTHENTICATION</p>\n            </li>\n            <li>\n               <p>WEB_AUTHN_REDIRECTION</p>\n            </li>\n            <li>\n               <p>NETWORK_OPTIMIZER_CONFIGURATION</p>\n            </li>\n         </ul>"
          },
          "type" : "enum"
       },
@@ -10746,7 +11152,10 @@
       "com.amazonaws.appstream#StartAppBlockBuilderResult" : {
          "members" : {
             "AppBlockBuilder" : {
-               "target" : "com.amazonaws.appstream#AppBlockBuilder"
+               "target" : "com.amazonaws.appstream#AppBlockBuilder",
+               "traits" : {
+                  "smithy.api#documentation" : "<p>The app block builder.</p>"
+               }
             }
          },
          "traits" : {
@@ -10825,6 +11234,15 @@
             },
             {
                "target" : "com.amazonaws.appstream#InvalidAccountStatusException"
+            },
+            {
+               "target" : "com.amazonaws.appstream#LimitExceededException"
+            },
+            {
+               "target" : "com.amazonaws.appstream#OperationNotPermittedException"
+            },
+            {
+               "target" : "com.amazonaws.appstream#RequestLimitExceededException"
             },
             {
                "target" : "com.amazonaws.appstream#ResourceNotAvailableException"
@@ -10974,7 +11392,10 @@
       "com.amazonaws.appstream#StopAppBlockBuilderResult" : {
          "members" : {
             "AppBlockBuilder" : {
-               "target" : "com.amazonaws.appstream#AppBlockBuilder"
+               "target" : "com.amazonaws.appstream#AppBlockBuilder",
+               "traits" : {
+                  "smithy.api#documentation" : "<p>The app block builder.</p>"
+               }
             }
          },
          "traits" : {
@@ -11112,6 +11533,26 @@
          },
          "type" : "structure"
       },
+      "com.amazonaws.appstream#StorageConnectorAuthentication" : {
+         "members" : {
+            "FORCE_REAUTHENTICATION" : {
+               "target" : "smithy.api#Unit",
+               "traits" : {
+                  "smithy.api#enumValue" : "FORCE_REAUTHENTICATION"
+               }
+            },
+            "REUSE_CREDENTIALS" : {
+               "target" : "smithy.api#Unit",
+               "traits" : {
+                  "smithy.api#enumValue" : "REUSE_CREDENTIALS"
+               }
+            }
+         },
+         "traits" : {
+            "smithy.api#documentation" : "<p>Specifies whether users' cloud storage authentication persists across streaming sessions.</p>"
+         },
+         "type" : "enum"
+      },
       "com.amazonaws.appstream#StorageConnectorList" : {
          "member" : {
             "target" : "com.amazonaws.appstream#StorageConnector"
@@ -11177,6 +11618,12 @@
             "smithy.api#documentation" : "<p>The streaming protocol you want your stack to prefer. This can be UDP or TCP. Currently, UDP is only supported in the Windows native client.</p>"
          },
          "type" : "structure"
+      },
+      "com.amazonaws.appstream#StreamingUrl" : {
+         "traits" : {
+            "smithy.api#sensitive" : {}
+         },
+         "type" : "string"
       },
       "com.amazonaws.appstream#StreamingUrlUserId" : {
          "traits" : {
@@ -11666,7 +12113,10 @@
       "com.amazonaws.appstream#UpdateAppBlockBuilderResult" : {
          "members" : {
             "AppBlockBuilder" : {
-               "target" : "com.amazonaws.appstream#AppBlockBuilder"
+               "target" : "com.amazonaws.appstream#AppBlockBuilder",
+               "traits" : {
+                  "smithy.api#documentation" : "<p>The app block builder.</p>"
+               }
             }
          },
          "traits" : {
@@ -11700,7 +12150,7 @@
       "com.amazonaws.appstream#UpdateApplicationRequest" : {
          "members" : {
             "AppBlockArn" : {
-               "target" : "com.amazonaws.appstream#Arn",
+               "target" : "com.amazonaws.appstream#AppBlockArn",
                "traits" : {
                   "smithy.api#documentation" : "<p>The ARN of the app block.</p>"
                }
@@ -11764,7 +12214,10 @@
       "com.amazonaws.appstream#UpdateApplicationResult" : {
          "members" : {
             "Application" : {
-               "target" : "com.amazonaws.appstream#Application"
+               "target" : "com.amazonaws.appstream#Application",
+               "traits" : {
+                  "smithy.api#documentation" : "<p>The application.</p>"
+               }
             }
          },
          "traits" : {
@@ -11779,6 +12232,9 @@
             },
             {
                "target" : "com.amazonaws.appstream#IncompatibleImageException"
+            },
+            {
+               "target" : "com.amazonaws.appstream#InvalidParameterCombinationException"
             },
             {
                "target" : "com.amazonaws.appstream#InvalidRoleException"
@@ -11977,7 +12433,7 @@
             "target" : "com.amazonaws.appstream#UpdateFleetResult"
          },
          "traits" : {
-            "smithy.api#documentation" : "<p>Updates the specified fleet.</p>\n         <p>If the fleet is in the <code>STOPPED</code> state, you can update any attribute except\n            the fleet name.</p>\n         <p>If the fleet is in the <code>RUNNING</code> state, you can update the following based\n            on the fleet type:</p>\n         <ul>\n            <li>\n               <p>Always-On and On-Demand fleet types</p>\n               <p>You can update the  <code>DisplayName</code>, <code>ComputeCapacity</code>,\n                        <code>ImageARN</code>, <code>ImageName</code>,\n                        <code>IdleDisconnectTimeoutInSeconds</code>, and\n                        <code>DisconnectTimeoutInSeconds</code> attributes.</p>\n            </li>\n            <li>\n               <p>Elastic fleet type</p>\n               <p>You can update the  <code>DisplayName</code>,\n                        <code>IdleDisconnectTimeoutInSeconds</code>,\n                    <code>DisconnectTimeoutInSeconds</code>, <code>MaxConcurrentSessions</code>, <code>SessionScriptS3Location</code>\n                    and <code>UsbDeviceFilterStrings</code> attributes.</p>\n            </li>\n         </ul>\n         <p>If the fleet is in the <code>STARTING</code> or <code>STOPPED</code> state, you can't update it.</p>"
+            "smithy.api#documentation" : "<p>Updates the specified fleet.</p>\n         <p>If the fleet is in the <code>STOPPED</code> state, you can update any attribute except\n            the fleet name.</p>\n         <p>If the fleet is in the <code>RUNNING</code> state, you can update the following based\n            on the fleet type:</p>\n         <ul>\n            <li>\n               <p>Always-On and On-Demand fleet types</p>\n               <p>You can update the  <code>DisplayName</code>, <code>ComputeCapacity</code>,\n                        <code>ImageARN</code>, <code>ImageName</code>,\n                        <code>IdleDisconnectTimeoutInSeconds</code>, and\n                        <code>RootVolumeConfig</code>, and\n                        <code>DisconnectTimeoutInSeconds</code> attributes.</p>\n            </li>\n            <li>\n               <p>Elastic fleet type</p>\n               <p>You can update the  <code>DisplayName</code>,\n                        <code>IdleDisconnectTimeoutInSeconds</code>,\n                    <code>DisconnectTimeoutInSeconds</code>, <code>MaxConcurrentSessions</code>, <code>SessionScriptS3Location</code>\n                    and <code>UsbDeviceFilterStrings</code> attributes.</p>\n            </li>\n         </ul>\n         <p>If the fleet is in the <code>STARTING</code> or <code>STOPPED</code> state, you can't update it.</p>"
          },
          "type" : "operation"
       },
@@ -12017,7 +12473,7 @@
             "DisconnectTimeoutInSeconds" : {
                "target" : "com.amazonaws.appstream#Integer",
                "traits" : {
-                  "smithy.api#documentation" : "<p>The amount of time that a streaming session remains active after users disconnect. If users try to reconnect to the streaming session after a disconnection or network interruption within this time interval, they are connected to their previous session. Otherwise, they are connected to a new session with a new streaming instance. </p>\n         <p>Specify a value between 60 and 36000.</p>"
+                  "smithy.api#documentation" : "<p>The amount of time that a streaming session remains active after users disconnect. If users try to reconnect to the streaming session after a disconnection or network interruption within this time interval, they are connected to their previous session. Otherwise, they are connected to a new session with a new streaming instance. </p>\n         <p>Specify a value between 60 and 432000.</p>"
                }
             },
             "DisplayName" : {
@@ -12065,7 +12521,7 @@
             "InstanceType" : {
                "target" : "com.amazonaws.appstream#String",
                "traits" : {
-                  "smithy.api#documentation" : "<p>The instance type to use when launching fleet instances. The following instance types are available:</p>\n         <ul>\n            <li>\n               <p>stream.standard.small</p>\n            </li>\n            <li>\n               <p>stream.standard.medium</p>\n            </li>\n            <li>\n               <p>stream.standard.large</p>\n            </li>\n            <li>\n               <p>stream.standard.xlarge</p>\n            </li>\n            <li>\n               <p>stream.standard.2xlarge</p>\n            </li>\n            <li>\n               <p>stream.compute.large</p>\n            </li>\n            <li>\n               <p>stream.compute.xlarge</p>\n            </li>\n            <li>\n               <p>stream.compute.2xlarge</p>\n            </li>\n            <li>\n               <p>stream.compute.4xlarge</p>\n            </li>\n            <li>\n               <p>stream.compute.8xlarge</p>\n            </li>\n            <li>\n               <p>stream.memory.large</p>\n            </li>\n            <li>\n               <p>stream.memory.xlarge</p>\n            </li>\n            <li>\n               <p>stream.memory.2xlarge</p>\n            </li>\n            <li>\n               <p>stream.memory.4xlarge</p>\n            </li>\n            <li>\n               <p>stream.memory.8xlarge</p>\n            </li>\n            <li>\n               <p>stream.memory.z1d.large</p>\n            </li>\n            <li>\n               <p>stream.memory.z1d.xlarge</p>\n            </li>\n            <li>\n               <p>stream.memory.z1d.2xlarge</p>\n            </li>\n            <li>\n               <p>stream.memory.z1d.3xlarge</p>\n            </li>\n            <li>\n               <p>stream.memory.z1d.6xlarge</p>\n            </li>\n            <li>\n               <p>stream.memory.z1d.12xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g4dn.xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g4dn.2xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g4dn.4xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g4dn.8xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g4dn.12xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g4dn.16xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g5.xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g5.2xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g5.4xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g5.8xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g5.16xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g5.12xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g5.24xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g6.xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g6.2xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g6.4xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g6.8xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g6.16xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g6.12xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g6.24xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.gr6.4xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.gr6.8xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g6f.large</p>\n            </li>\n            <li>\n               <p>stream.graphics.g6f.xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g6f.2xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g6f.4xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.gr6f.4xlarge</p>\n            </li>\n         </ul>\n         <p>The following instance types are available for Elastic fleets:</p>\n         <ul>\n            <li>\n               <p>stream.standard.small</p>\n            </li>\n            <li>\n               <p>stream.standard.medium</p>\n            </li>\n            <li>\n               <p>stream.standard.large</p>\n            </li>\n            <li>\n               <p>stream.standard.xlarge</p>\n            </li>\n            <li>\n               <p>stream.standard.2xlarge</p>\n            </li>\n         </ul>"
+                  "smithy.api#documentation" : "<p>The instance type to use when launching fleet instances. The following instance types are available:</p>\n         <ul>\n            <li>\n               <p>stream.standard.small</p>\n            </li>\n            <li>\n               <p>stream.standard.medium</p>\n            </li>\n            <li>\n               <p>stream.standard.large</p>\n            </li>\n            <li>\n               <p>stream.standard.xlarge</p>\n            </li>\n            <li>\n               <p>stream.standard.2xlarge</p>\n            </li>\n            <li>\n               <p>stream.compute.large</p>\n            </li>\n            <li>\n               <p>stream.compute.xlarge</p>\n            </li>\n            <li>\n               <p>stream.compute.2xlarge</p>\n            </li>\n            <li>\n               <p>stream.compute.4xlarge</p>\n            </li>\n            <li>\n               <p>stream.compute.8xlarge</p>\n            </li>\n            <li>\n               <p>stream.memory.large</p>\n            </li>\n            <li>\n               <p>stream.memory.xlarge</p>\n            </li>\n            <li>\n               <p>stream.memory.2xlarge</p>\n            </li>\n            <li>\n               <p>stream.memory.4xlarge</p>\n            </li>\n            <li>\n               <p>stream.memory.8xlarge</p>\n            </li>\n            <li>\n               <p>stream.memory.z1d.large</p>\n            </li>\n            <li>\n               <p>stream.memory.z1d.xlarge</p>\n            </li>\n            <li>\n               <p>stream.memory.z1d.2xlarge</p>\n            </li>\n            <li>\n               <p>stream.memory.z1d.3xlarge</p>\n            </li>\n            <li>\n               <p>stream.memory.z1d.6xlarge</p>\n            </li>\n            <li>\n               <p>stream.memory.z1d.12xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g4dn.xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g4dn.2xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g4dn.4xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g4dn.8xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g4dn.12xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g4dn.16xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g5.xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g5.2xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g5.4xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g5.8xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g5.16xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g5.12xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g5.24xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g6.xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g6.2xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g6.4xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g6.8xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g6.16xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g6.12xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g6.24xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.gr6.4xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.gr6.8xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g6f.large</p>\n            </li>\n            <li>\n               <p>stream.graphics.g6f.xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g6f.2xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g6f.4xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.gr6f.4xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g7.2xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g7.4xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g7.8xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g7.12xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g7.24xlarge</p>\n            </li>\n            <li>\n               <p>stream.graphics.g7.48xlarge</p>\n            </li>\n         </ul>\n         <p>The following instance types are available for Elastic fleets:</p>\n         <ul>\n            <li>\n               <p>stream.standard.small</p>\n            </li>\n            <li>\n               <p>stream.standard.medium</p>\n            </li>\n            <li>\n               <p>stream.standard.large</p>\n            </li>\n            <li>\n               <p>stream.standard.xlarge</p>\n            </li>\n            <li>\n               <p>stream.standard.2xlarge</p>\n            </li>\n         </ul>"
                }
             },
             "MaxConcurrentSessions" : {
@@ -12140,6 +12596,95 @@
                "target" : "com.amazonaws.appstream#Fleet",
                "traits" : {
                   "smithy.api#documentation" : "<p>Information about the fleet.</p>"
+               }
+            }
+         },
+         "traits" : {
+            "smithy.api#output" : {}
+         },
+         "type" : "structure"
+      },
+      "com.amazonaws.appstream#UpdateImageBuilder" : {
+         "errors" : [
+            {
+               "target" : "com.amazonaws.appstream#ConcurrentModificationException"
+            },
+            {
+               "target" : "com.amazonaws.appstream#IncompatibleImageException"
+            },
+            {
+               "target" : "com.amazonaws.appstream#InvalidAccountStatusException"
+            },
+            {
+               "target" : "com.amazonaws.appstream#InvalidParameterCombinationException"
+            },
+            {
+               "target" : "com.amazonaws.appstream#OperationNotPermittedException"
+            },
+            {
+               "target" : "com.amazonaws.appstream#RequestLimitExceededException"
+            },
+            {
+               "target" : "com.amazonaws.appstream#ResourceNotFoundException"
+            }
+         ],
+         "input" : {
+            "target" : "com.amazonaws.appstream#UpdateImageBuilderRequest"
+         },
+         "output" : {
+            "target" : "com.amazonaws.appstream#UpdateImageBuilderResult"
+         },
+         "traits" : {
+            "smithy.api#documentation" : "<p>Updates the specified fields for the specified image builder. The image builder must be in the STOPPED state.</p>"
+         },
+         "type" : "operation"
+      },
+      "com.amazonaws.appstream#UpdateImageBuilderRequest" : {
+         "members" : {
+            "AgentAccessConfig" : {
+               "target" : "com.amazonaws.appstream#ImageBuilderAgentAccessConfigForUpdate",
+               "traits" : {
+                  "smithy.api#documentation" : "<p>The configuration for agent access on the image builder. Specify this to update agent access settings. To remove agent access, use AttributesToDelete with the AGENT_ACCESS_CONFIG value.</p>"
+               }
+            },
+            "AttributesToDelete" : {
+               "target" : "com.amazonaws.appstream#ImageBuilderAttributes",
+               "traits" : {
+                  "smithy.api#documentation" : "<p>The image builder attributes to delete.</p>"
+               }
+            },
+            "Description" : {
+               "target" : "com.amazonaws.appstream#Description",
+               "traits" : {
+                  "smithy.api#documentation" : "<p>The description to display.</p>"
+               }
+            },
+            "DisplayName" : {
+               "target" : "com.amazonaws.appstream#DisplayName",
+               "traits" : {
+                  "smithy.api#documentation" : "<p>The image builder name to display.</p>"
+               }
+            },
+            "Name" : {
+               "target" : "com.amazonaws.appstream#Name",
+               "traits" : {
+                  "smithy.api#clientOptional" : {},
+                  "smithy.api#documentation" : "<p>The name of the image builder.</p>",
+                  "smithy.api#required" : {}
+               }
+            }
+         },
+         "traits" : {
+            "smithy.api#input" : {}
+         },
+         "type" : "structure"
+      },
+      "com.amazonaws.appstream#UpdateImageBuilderResult" : {
+         "members" : {
+            "ImageBuilder" : {
+               "target" : "com.amazonaws.appstream#ImageBuilder",
+               "traits" : {
+                  "smithy.api#documentation" : "<p>Information about the image builder.</p>"
                }
             }
          },
@@ -12278,7 +12823,10 @@
                }
             },
             "ContentRedirection" : {
-               "target" : "com.amazonaws.appstream#ContentRedirection"
+               "target" : "com.amazonaws.appstream#ContentRedirection",
+               "traits" : {
+                  "smithy.api#documentation" : "<p>Configuration for bidirectional URL redirection between the streaming session and the local client. Use HostToClient to redirect URLs from the remote desktop to the local browser.</p>"
+               }
             },
             "DeleteStorageConnectors" : {
                "target" : "com.amazonaws.appstream#Boolean",
@@ -12319,10 +12867,22 @@
                   "smithy.api#required" : {}
                }
             },
+            "NetworkOptimizerConfiguration" : {
+               "target" : "com.amazonaws.appstream#NetworkOptimizerConfiguration",
+               "traits" : {
+                  "smithy.api#documentation" : "<p>The network optimization configuration for the stack. If you omit this parameter, the current configuration is unchanged. To return the stack to the AWS default, use AttributesToDelete with the NETWORK_OPTIMIZER_CONFIGURATION value.</p>"
+               }
+            },
             "RedirectURL" : {
                "target" : "com.amazonaws.appstream#RedirectURL",
                "traits" : {
                   "smithy.api#documentation" : "<p>The URL that users are redirected to after their streaming session ends.</p>"
+               }
+            },
+            "StorageConnectorAuthentication" : {
+               "target" : "com.amazonaws.appstream#StorageConnectorAuthentication",
+               "traits" : {
+                  "smithy.api#documentation" : "<p>Specifies whether users' cloud storage authentication persists across streaming sessions. When you specify FORCE_REAUTHENTICATION, WorkSpaces Applications removes the stored authentication for the stack's OneDrive and Google Drive connectors when a user's session ends. The user links their cloud storage again on their next session. To clear this attribute, add STORAGE_CONNECTOR_AUTHENTICATION to AttributesToDelete.</p>"
                }
             },
             "StorageConnectors" : {
@@ -12341,6 +12901,12 @@
                "target" : "com.amazonaws.appstream#UserSettingList",
                "traits" : {
                   "smithy.api#documentation" : "<p>The actions that are enabled or disabled for users during their streaming sessions. By default, these actions are enabled.</p>"
+               }
+            },
+            "WebAuthnRedirection" : {
+               "target" : "com.amazonaws.appstream#WebAuthnRedirection",
+               "traits" : {
+                  "smithy.api#documentation" : "<p>Configuration for WebAuthn redirection between the streaming session and the user's local device. Use ProcessCompatibilityList to specify which processes can use WebAuthn redirection on Windows fleets. To remove WebAuthn redirection, use AttributesToDelete with the WEB_AUTHN_REDIRECTION value.</p>"
                }
             }
          },
@@ -12469,12 +13035,12 @@
       },
       "com.amazonaws.appstream#UrlPattern" : {
          "traits" : {
-            "smithy.api#documentation" : "<p>A glob pattern using wildcards (* for zero or more characters, ? for exactly one character) to match URLs for redirection rules. Patterns do not include a protocol prefix; HTTPS is enforced automatically. Valid examples: *, *.example.com, github.com/myorg/*, api?.example.com Invalid examples: https://example.com (no protocol), empty string</p>",
+            "smithy.api#documentation" : "<p>A glob pattern using wildcards (* for zero or more characters, ? for exactly one character) to match URLs for redirection rules. The pattern must begin with a supported scheme prefix — http://, https://, ftp://, sftp://, or mailto: — and cannot contain whitespace, commas, semicolons, or angle brackets; maximum length 2048 characters. Valid examples: https://*.example.com, sftp://files.example.com/*, mailto:*@example.com. Invalid examples: *.example.com (no scheme), https://exam ple.com (contains whitespace), empty string.</p>",
             "smithy.api#length" : {
                "max" : 2048,
                "min" : 1
             },
-            "smithy.api#pattern" : "^(\\*|https?://[^\\s,;]+)$"
+            "smithy.api#pattern" : "^((https?|ftp|sftp)://|mailto:)[^\\s,;<>]+$"
          },
          "type" : "string"
       },
@@ -12722,7 +13288,7 @@
                "target" : "com.amazonaws.appstream#Action",
                "traits" : {
                   "smithy.api#clientOptional" : {},
-                  "smithy.api#documentation" : "<p>The action that is enabled or disabled.</p>",
+                  "smithy.api#documentation" : "<p>The action you want to enable or disable. Choose from the following:</p>\n         <dl>\n            <dt>AUTO_TIME_ZONE_REDIRECTION</dt>\n            <dd>\n               <p>Controls whether the streaming session's time zone matches the time zone of your local device.</p>\n            </dd>\n            <dt>CLIPBOARD_COPY_FROM_LOCAL_DEVICE</dt>\n            <dd>\n               <p>Controls whether you can copy data from your local device and paste it into the streaming session.</p>\n            </dd>\n            <dt>CLIPBOARD_COPY_TO_LOCAL_DEVICE</dt>\n            <dd>\n               <p>Controls whether you can copy data from the streaming session and paste it to your local device.</p>\n            </dd>\n            <dt>DOMAIN_PASSWORD_SIGNIN</dt>\n            <dd>\n               <p>Controls whether you can sign in to a domain-joined streaming session by using your password.</p>\n            </dd>\n            <dt>DOMAIN_SMART_CARD_SIGNIN</dt>\n            <dd>\n               <p>Controls whether you can sign in to a domain-joined streaming session by using a smart card.</p>\n            </dd>\n            <dt>FILE_DOWNLOAD</dt>\n            <dd>\n               <p>Controls whether you can download files from the streaming session to your local device.</p>\n            </dd>\n            <dt>FILE_UPLOAD</dt>\n            <dd>\n               <p>Controls whether you can upload files from your local device to the streaming session.</p>\n            </dd>\n            <dt>PRINTING_TO_LOCAL_DEVICE</dt>\n            <dd>\n               <p>Controls whether you can print from the streaming session to a printer on your local device.</p>\n            </dd>\n            <dt>SMART_CARD_REDIRECTION</dt>\n            <dd>\n               <p>Controls whether smart cards connected to your local device are redirected into the streaming session. Applications in the session can access the local smart card for use cases such as authentication, digital signing, and email encryption.</p>\n            </dd>\n         </dl>\n         <note>\n            <p>Smart card redirection was on by default for existing streaming sessions that use a Windows single-session fleet. To preserve that behavior, <code>SMART_CARD_REDIRECTION</code> is <code>ENABLED</code> by default on existing stacks associated with Windows single-session fleets. To turn it off, call <code>UpdateStack</code> with <code>SMART_CARD_REDIRECTION</code> set to <code>DISABLED</code>, and use an image that includes the latest WorkSpaces Applications agent version.</p>\n         </note>",
                   "smithy.api#required" : {}
                }
             },
@@ -12736,7 +13302,7 @@
                "target" : "com.amazonaws.appstream#Permission",
                "traits" : {
                   "smithy.api#clientOptional" : {},
-                  "smithy.api#documentation" : "<p>Indicates whether the action is enabled or disabled.</p>",
+                  "smithy.api#documentation" : "<p>Specifies whether to turn the action on or off.</p>",
                   "smithy.api#required" : {}
                }
             }
@@ -12936,8 +13502,31 @@
          },
          "type" : "structure"
       },
+      "com.amazonaws.appstream#WebAuthnRedirection" : {
+         "members" : {
+            "Enabled" : {
+               "target" : "com.amazonaws.appstream#BooleanObject",
+               "traits" : {
+                  "smithy.api#clientOptional" : {},
+                  "smithy.api#documentation" : "<p>Specifies whether WebAuthn redirection is enabled for the stack.</p>",
+                  "smithy.api#required" : {}
+               }
+            },
+            "ProcessCompatibilityList" : {
+               "target" : "com.amazonaws.appstream#ProcessCompatibilityList",
+               "traits" : {
+                  "smithy.api#documentation" : "<p>The list of process executable names for which you enable WebAuthn redirection. For example, chrome.exe.</p>"
+               }
+            }
+         },
+         "traits" : {
+            "smithy.api#documentation" : "<p>Describes the WebAuthn redirection configuration for a stack. With WebAuthn redirection, your users can complete passkey and security-key authentication from a streaming session by using an authenticator attached to their local device.</p>"
+         },
+         "type" : "structure"
+      },
       "com.amazonaws.appstream#WorkspaceImageId" : {
          "traits" : {
+            "smithy.api#documentation" : "<p>WorkspaceImageId type with validation pattern</p>",
             "smithy.api#length" : {
                "max" : 67,
                "min" : 12
