@@ -185,7 +185,7 @@
                "max" : 255,
                "min" : 0
             },
-            "smithy.api#pattern" : "^(us(-gov)?|ap|ca|cn|eu|eusc|sa|af|me|mx|il)-([a-z]{2}-)?(central|north|(north(?:east|west))|south|south(?:east|west)|east|west)-[0-9][a-z]$"
+            "smithy.api#pattern" : "^(us(-gov)?|ap|ca|cn|eu|eusc|sa|af|me|mx|il)-([a-z]{2}-)?(central|north|(north(?:east|west))|south|south(?:east|west)|east|west)-[0-9](-[a-z]{3}-[0-9]+)?[a-z]$"
          },
          "type" : "string"
       },
@@ -2981,8 +2981,8 @@
       "com.amazonaws.drs#EbsVolumeID" : {
          "traits" : {
             "smithy.api#length" : {
-               "max" : 19,
-               "min" : 10
+               "max" : 21,
+               "min" : 12
             },
             "smithy.api#pattern" : "^vol-([0-9a-fA-F]{8}|[0-9a-fA-F]{17})$"
          },
@@ -6930,6 +6930,20 @@
          },
          "type" : "integer"
       },
+      "com.amazonaws.drs#MultiAzEnabledType" : {
+         "traits" : {
+            "smithy.api#enum" : [
+               {
+                  "name" : "MULTI_AZ_ENABLED_VOLUME",
+                  "value" : "MULTI_AZ_ENABLED_VOLUME"
+               }
+            ],
+            "smithy.api#tags" : [
+               "ebs-maz"
+            ]
+         },
+         "type" : "string"
+      },
       "com.amazonaws.drs#NetworkInterface" : {
          "members" : {
             "ips" : {
@@ -9278,6 +9292,10 @@
                   "value" : "IO1"
                },
                {
+                  "name" : "IO2",
+                  "value" : "IO2"
+               },
+               {
                   "name" : "SC1",
                   "value" : "SC1"
                },
@@ -10037,6 +10055,15 @@
       },
       "com.amazonaws.drs#SourceProperties" : {
          "members" : {
+            "architecture" : {
+               "target" : "com.amazonaws.drs#SourceServerArchitecture",
+               "traits" : {
+                  "smithy.api#documentation" : "<p>The architecture of the Source Server.</p>",
+                  "smithy.api#tags" : [
+                     "graviton"
+                  ]
+               }
+            },
             "cpus" : {
                "target" : "com.amazonaws.drs#Cpus",
                "traits" : {
@@ -10130,6 +10157,15 @@
                   "smithy.api#documentation" : "<p>The lifecycle information of this Source Server.</p>"
                }
             },
+            "multiAzEnabledType" : {
+               "target" : "com.amazonaws.drs#MultiAzEnabledType",
+               "traits" : {
+                  "smithy.api#documentation" : "<p>Specifies whether Multi-AZ is enabled for the source server.</p>",
+                  "smithy.api#tags" : [
+                     "ebs-maz"
+                  ]
+               }
+            },
             "recoveryInstanceId" : {
                "target" : "com.amazonaws.drs#RecoveryInstanceID",
                "traits" : {
@@ -10201,6 +10237,24 @@
                "min" : 20
             },
             "smithy.api#pattern" : "^arn:(?:[0-9a-zA-Z_-]+:){3}([0-9]{12,}):source-server/(s-[0-9a-zA-Z]{17})$"
+         },
+         "type" : "string"
+      },
+      "com.amazonaws.drs#SourceServerArchitecture" : {
+         "traits" : {
+            "smithy.api#enum" : [
+               {
+                  "name" : "X86_64",
+                  "value" : "x86_64"
+               },
+               {
+                  "name" : "ARM64",
+                  "value" : "arm64"
+               }
+            ],
+            "smithy.api#tags" : [
+               "graviton"
+            ]
          },
          "type" : "string"
       },
@@ -11093,7 +11147,7 @@
       },
       "com.amazonaws.drs#StrictDRSARN" : {
          "traits" : {
-            "smithy.api#documentation" : "Strict ARN type for Recovery Plan resources.\nOnly allows safe characters in the resource portion — rejects HTML/script\ninjection characters (<, >, \", ', etc.) per AWS API input validation standards.\nResource portion allows: [A-Za-z0-9_/.-] which covers all DRS recovery plan\nresource identifiers (plan-xxx, st-xxx, exec-xxx, step-xxx).",
+            "smithy.api#documentation" : "Strict ARN type for Recovery Plan resources.\nOnly allows safe characters in the resource portion — rejects HTML/script\ninjection characters (&lt;, &gt;, \", ', etc.) per AWS API input validation standards.\nResource portion allows: [A-Za-z0-9_/.-] which covers all DRS recovery plan\nresource identifiers (plan-xxx, st-xxx, exec-xxx, step-xxx).",
             "smithy.api#length" : {
                "max" : 2048,
                "min" : 20
