@@ -393,7 +393,7 @@
             "status" : {
                "target" : "com.amazonaws.s3files#LifeCycleState",
                "traits" : {
-                  "smithy.api#documentation" : "<p>The lifecycle state of the file system. Valid values are: <code>AVAILABLE</code> (the file system is available for use), <code>CREATING</code> (the file system is being created), <code>DELETING</code> (the file system is being deleted), <code>DELETED</code> (the file system has been deleted), <code>ERROR</code> (the file system is in an error state), or <code>UPDATING</code> (the file system is being updated).</p>"
+                  "smithy.api#documentation" : "<p>The lifecycle state of the file system. Valid values are: <code>AVAILABLE</code> (the file system is available for use), <code>CREATING</code> (the file system is being created), <code>DELETING</code> (the file system is being deleted), <code>DELETED</code> (the file system has been deleted), <code>ERROR</code> (the file system is in an error state), <code>MISCONFIGURED</code> (the file system has a misconfiguration), or <code>UPDATING</code> (the file system is being updated).</p>"
                }
             },
             "statusMessage" : {
@@ -406,6 +406,91 @@
                "target" : "com.amazonaws.s3files#TagList",
                "traits" : {
                   "smithy.api#documentation" : "<p>The tags associated with the file system.</p>"
+               }
+            }
+         },
+         "traits" : {
+            "smithy.api#output" : {}
+         },
+         "type" : "structure"
+      },
+      "com.amazonaws.s3files#CreateMountSession" : {
+         "errors" : [
+            {
+               "target" : "com.amazonaws.s3files#ConflictException"
+            },
+            {
+               "target" : "com.amazonaws.s3files#InternalServerException"
+            },
+            {
+               "target" : "com.amazonaws.s3files#ResourceNotFoundException"
+            },
+            {
+               "target" : "com.amazonaws.s3files#ValidationException"
+            }
+         ],
+         "input" : {
+            "target" : "com.amazonaws.s3files#CreateMountSessionRequest"
+         },
+         "output" : {
+            "target" : "com.amazonaws.s3files#CreateMountSessionResponse"
+         },
+         "traits" : {
+            "smithy.api#documentation" : "<p>Creates a mount session for an S3 File System and returns a set of endpoints that you can use to mount the file system. Each endpoint includes an IP address, a port, and a mount token that a client presents when it connects to the endpoint.</p>",
+            "smithy.api#http" : {
+               "code" : 200,
+               "method" : "POST",
+               "uri" : "/file-systems/{fileSystemId}/mount-sessions"
+            }
+         },
+         "type" : "operation"
+      },
+      "com.amazonaws.s3files#CreateMountSessionRequest" : {
+         "members" : {
+            "fileSystemId" : {
+               "target" : "com.amazonaws.s3files#FileSystemId",
+               "traits" : {
+                  "smithy.api#documentation" : "<p>The ID of the S3 File System for which to create the mount session.</p>",
+                  "smithy.api#httpLabel" : {},
+                  "smithy.api#required" : {}
+               }
+            },
+            "networkOrigin" : {
+               "target" : "com.amazonaws.s3files#NetworkOrigin",
+               "traits" : {
+                  "smithy.api#documentation" : "<p>Indicates whether the client connects to the file system from within the Amazon Web Services Cloud (<code>AWS_NETWORK</code>). External network (<code>EXTERNAL_NETWORK</code>) connections are not supported.</p>"
+               }
+            },
+            "preferredAvailabilityZoneId" : {
+               "target" : "com.amazonaws.s3files#AvailabilityZoneId",
+               "traits" : {
+                  "smithy.api#documentation" : "<p>The ID of the Availability Zone (for example, <code>use1-az1</code>) in which you prefer the returned endpoints to be located. The Availability Zone must be in the same Amazon Web Services Region as the file system. This preference is best effort: if an endpoint in the preferred Availability Zone isn't available, endpoints in another Availability Zone are returned instead of failing the request. If you don't specify a value, endpoints are returned without an Availability Zone preference.</p>"
+               }
+            }
+         },
+         "traits" : {
+            "smithy.api#input" : {}
+         },
+         "type" : "structure"
+      },
+      "com.amazonaws.s3files#CreateMountSessionResponse" : {
+         "members" : {
+            "endpoints" : {
+               "target" : "com.amazonaws.s3files#MountSessionEndpoints",
+               "traits" : {
+                  "smithy.api#documentation" : "<p>The endpoints that you can use to mount the file system. Each endpoint includes an IP address, a port, and a mount token.</p>"
+               }
+            },
+            "fileSystemId" : {
+               "target" : "com.amazonaws.s3files#FileSystemId",
+               "traits" : {
+                  "smithy.api#documentation" : "<p>The ID of the S3 File System that the mount session applies to.</p>"
+               }
+            },
+            "preferredAvailabilityZoneId" : {
+               "target" : "com.amazonaws.s3files#AvailabilityZoneId",
+               "traits" : {
+                  "smithy.api#documentation" : "<p>The ID of the preferred Availability Zone that was specified in the request, if any. The Availability Zone of an individual endpoint can differ from this value.</p>"
                }
             }
          },
@@ -1604,6 +1689,15 @@
                   ]
                }
             },
+            "misconfigured" : {
+               "target" : "smithy.api#Unit",
+               "traits" : {
+                  "smithy.api#enumValue" : "misconfigured",
+                  "smithy.api#suppress" : [
+                     "EnumShape"
+                  ]
+               }
+            },
             "updating" : {
                "target" : "smithy.api#Unit",
                "traits" : {
@@ -2200,6 +2294,59 @@
          },
          "type" : "structure"
       },
+      "com.amazonaws.s3files#MountSessionEndpoint" : {
+         "members" : {
+            "availabilityZoneId" : {
+               "target" : "com.amazonaws.s3files#AvailabilityZoneId",
+               "traits" : {
+                  "smithy.api#documentation" : "<p>The ID of the Availability Zone in which the endpoint is located.</p>"
+               }
+            },
+            "ipv4Address" : {
+               "target" : "com.amazonaws.s3files#Ipv4Address",
+               "traits" : {
+                  "smithy.api#documentation" : "<p>The IPv4 address to connect to for this endpoint.</p>"
+               }
+            },
+            "ipv6Address" : {
+               "target" : "com.amazonaws.s3files#Ipv6Address",
+               "traits" : {
+                  "smithy.api#documentation" : "<p>The IPv6 address to connect to for this endpoint.</p>"
+               }
+            },
+            "issuedAt" : {
+               "target" : "smithy.api#Timestamp",
+               "traits" : {
+                  "smithy.api#documentation" : "<p>The time at which this endpoint was issued.</p>"
+               }
+            },
+            "mountToken" : {
+               "target" : "com.amazonaws.s3files#MountToken",
+               "traits" : {
+                  "smithy.api#documentation" : "<p>An opaque token that the client presents when it connects to this endpoint to mount the file system. Treat the mount token as a credential and keep it secret.</p>"
+               }
+            },
+            "port" : {
+               "target" : "smithy.api#Integer",
+               "traits" : {
+                  "smithy.api#documentation" : "<p>The port to connect to for this endpoint.</p>"
+               }
+            }
+         },
+         "traits" : {
+            "smithy.api#documentation" : "<p>Describes a single endpoint that a client can use to mount an S3 File System. An endpoint includes the network address, port, and mount token for the connection.</p>"
+         },
+         "type" : "structure"
+      },
+      "com.amazonaws.s3files#MountSessionEndpoints" : {
+         "member" : {
+            "target" : "com.amazonaws.s3files#MountSessionEndpoint"
+         },
+         "traits" : {
+            "smithy.api#documentation" : "<p>A list of endpoints that you can use to mount the S3 File System.</p>"
+         },
+         "type" : "list"
+      },
       "com.amazonaws.s3files#MountTargetId" : {
          "traits" : {
             "smithy.api#length" : {
@@ -2216,8 +2363,38 @@
          },
          "type" : "list"
       },
+      "com.amazonaws.s3files#MountToken" : {
+         "traits" : {
+            "smithy.api#documentation" : "<p>An opaque token that the client presents when it connects to an endpoint to mount the file system. Treat the mount token as a credential and keep it secret.</p>",
+            "smithy.api#length" : {
+               "max" : 4096
+            },
+            "smithy.api#sensitive" : {}
+         },
+         "type" : "string"
+      },
       "com.amazonaws.s3files#NetworkInterfaceId" : {
          "type" : "string"
+      },
+      "com.amazonaws.s3files#NetworkOrigin" : {
+         "members" : {
+            "AWS_NETWORK" : {
+               "target" : "smithy.api#Unit",
+               "traits" : {
+                  "smithy.api#enumValue" : "AWS_NETWORK"
+               }
+            },
+            "EXTERNAL_NETWORK" : {
+               "target" : "smithy.api#Unit",
+               "traits" : {
+                  "smithy.api#enumValue" : "EXTERNAL_NETWORK"
+               }
+            }
+         },
+         "traits" : {
+            "smithy.api#documentation" : "<p>Indicates whether the client connects to the file system from within the Amazon Web Services Cloud (<code>AWS_NETWORK</code>). External network (<code>EXTERNAL_NETWORK</code>) connections are not supported.</p>"
+         },
+         "type" : "enum"
       },
       "com.amazonaws.s3files#OwnerGid" : {
          "traits" : {
@@ -2501,6 +2678,9 @@
             },
             {
                "target" : "com.amazonaws.s3files#CreateFileSystem"
+            },
+            {
+               "target" : "com.amazonaws.s3files#CreateMountSession"
             },
             {
                "target" : "com.amazonaws.s3files#CreateMountTarget"
@@ -2930,6 +3110,12 @@
       "com.amazonaws.s3files#SecondaryGids" : {
          "member" : {
             "target" : "com.amazonaws.s3files#Gid"
+         },
+         "traits" : {
+            "smithy.api#length" : {
+               "max" : 16,
+               "min" : 0
+            }
          },
          "type" : "list"
       },
