@@ -686,6 +686,12 @@
                   "smithy.api#enumValue" : "DELETE_PENDING_APPROVAL"
                }
             },
+            "DELETE_PENDING_LOCKING" : {
+               "target" : "smithy.api#Unit",
+               "traits" : {
+                  "smithy.api#enumValue" : "DELETE_PENDING_LOCKING"
+               }
+            },
             "FAILED_ACTIVATION" : {
                "target" : "smithy.api#Unit",
                "traits" : {
@@ -1215,6 +1221,31 @@
          },
          "type" : "structure"
       },
+      "com.amazonaws.mpa#DeletionFailureDetail" : {
+         "members" : {
+            "ServiceName" : {
+               "target" : "com.amazonaws.mpa#String",
+               "traits" : {
+                  "smithy.api#documentation" : "<p>The name of the service that prevented the team from being deleted.</p>"
+               }
+            }
+         },
+         "traits" : {
+            "smithy.api#documentation" : "<p>Contains details about a service that prevented an approval team from being deleted.</p>"
+         },
+         "type" : "structure"
+      },
+      "com.amazonaws.mpa#DeletionFailureDetailsList" : {
+         "member" : {
+            "target" : "com.amazonaws.mpa#DeletionFailureDetail"
+         },
+         "traits" : {
+            "smithy.api#length" : {
+               "max" : 100
+            }
+         },
+         "type" : "list"
+      },
       "com.amazonaws.mpa#Description" : {
          "traits" : {
             "aws.api#data" : "usage",
@@ -1386,6 +1417,12 @@
                "target" : "com.amazonaws.mpa#IsoTimestamp",
                "traits" : {
                   "smithy.api#documentation" : "<p>Timestamp when the team was created.</p>"
+               }
+            },
+            "DeletionFailureDetails" : {
+               "target" : "com.amazonaws.mpa#DeletionFailureDetailsList",
+               "traits" : {
+                  "smithy.api#documentation" : "<p>An array of <code>DeletionFailureDetail</code> objects. Contains details about the services that prevented the team from being deleted. Returned only when the team's status code is <code>DELETE_FAILED_VALIDATION</code>.</p>"
                }
             },
             "Description" : {

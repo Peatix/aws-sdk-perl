@@ -707,7 +707,7 @@
                      "max" : 32,
                      "min" : 1
                   },
-                  "smithy.api#pattern" : "^[a-z]{2}-[a-z]+-\\d$",
+                  "smithy.api#pattern" : "^([a-z]+-){2,3}\\d+$",
                   "smithy.api#required" : {}
                }
             },
@@ -2048,6 +2048,17 @@
                         "fips" : true,
                         "region" : "cn-northwest-1"
                      }
+                  ],
+                  "aws-eusc" : [
+                     {
+                        "endpoint" : "https://cloudfront.amazonaws.eu",
+                        "region" : "eusc-de-east-1"
+                     },
+                     {
+                        "dualStack" : true,
+                        "endpoint" : "https://cloudfront.global.api.amazonwebservices.eu",
+                        "region" : "eusc-de-east-1"
+                     }
                   ]
                }
             },
@@ -2139,13 +2150,13 @@
                               {
                                  "ref" : "PartitionResult"
                               },
-                              "supportsDualStack"
+                              "name"
                            ],
                            "fn" : "getAttr"
                         },
-                        true
+                        "aws-eusc"
                      ],
-                     "fn" : "booleanEquals"
+                     "fn" : "stringEquals"
                   },
                   {
                      "argv" : [
@@ -2161,10 +2172,25 @@
                         true
                      ],
                      "fn" : "booleanEquals"
+                  },
+                  {
+                     "argv" : [
+                        {
+                           "argv" : [
+                              {
+                                 "ref" : "PartitionResult"
+                              },
+                              "supportsDualStack"
+                           ],
+                           "fn" : "getAttr"
+                        },
+                        true
+                     ],
+                     "fn" : "booleanEquals"
                   }
                ],
-               "nodeCount" : 17,
-               "nodes" : "/////wAAAAH/////AAAAAAAAABAAAAADAAAAAQAAAAQF9eEPAAAAAgAAAAUF9eEPAAAAAwAAAAoAAAAGAAAABAAAAAgAAAAHAAAABgX14QYF9eEOAAAABQX14QQAAAAJAAAABwX14QwF9eENAAAABAAAAA0AAAALAAAABgX14QcAAAAMAAAACAX14QoF9eELAAAABQX14QUAAAAOAAAABwAAAA8F9eEJAAAACAX14QgF9eEJAAAAAwX14QEAAAARAAAABAX14QIF9eED",
+               "nodeCount" : 19,
+               "nodes" : "/////wAAAAH/////AAAAAAAAABIAAAADAAAAAQAAAAQF9eERAAAAAgAAAAUF9eERAAAAAwAAAAwAAAAGAAAABAAAAAkAAAAHAAAABgX14QYAAAAIAAAABwX14QgF9eEQAAAABQX14QQAAAAKAAAABwX14QkAAAALAAAACQX14Q4F9eEPAAAABAAAAA8AAAANAAAABgX14QcAAAAOAAAACAX14QwF9eENAAAABQX14QUAAAAQAAAACAAAABEF9eELAAAACQX14QoF9eELAAAAAwX14QEAAAATAAAABAX14QIF9eED",
                "parameters" : {
                   "Endpoint" : {
                      "builtIn" : "SDK::Endpoint",
@@ -2276,6 +2302,38 @@
                            ]
                         },
                         "url" : "https://cloudfront-fips.cn-northwest-1.amazonaws.com.cn"
+                     },
+                     "type" : "endpoint"
+                  },
+                  {
+                     "conditions" : [],
+                     "endpoint" : {
+                        "headers" : {},
+                        "properties" : {
+                           "authSchemes" : [
+                              {
+                                 "name" : "sigv4",
+                                 "signingRegion" : "eusc-de-east-1"
+                              }
+                           ]
+                        },
+                        "url" : "https://cloudfront.amazonaws.eu"
+                     },
+                     "type" : "endpoint"
+                  },
+                  {
+                     "conditions" : [],
+                     "endpoint" : {
+                        "headers" : {},
+                        "properties" : {
+                           "authSchemes" : [
+                              {
+                                 "name" : "sigv4",
+                                 "signingRegion" : "eusc-de-east-1"
+                              }
+                           ]
+                        },
+                        "url" : "https://cloudfront.global.api.amazonwebservices.eu"
                      },
                      "type" : "endpoint"
                   },
@@ -2684,6 +2742,106 @@
                                              ]
                                           },
                                           "url" : "https://cloudfront-fips.cn-northwest-1.amazonaws.com.cn"
+                                       },
+                                       "type" : "endpoint"
+                                    },
+                                    {
+                                       "conditions" : [
+                                          {
+                                             "argv" : [
+                                                {
+                                                   "argv" : [
+                                                      {
+                                                         "ref" : "PartitionResult"
+                                                      },
+                                                      "name"
+                                                   ],
+                                                   "fn" : "getAttr"
+                                                },
+                                                "aws-eusc"
+                                             ],
+                                             "fn" : "stringEquals"
+                                          },
+                                          {
+                                             "argv" : [
+                                                {
+                                                   "ref" : "UseFIPS"
+                                                },
+                                                false
+                                             ],
+                                             "fn" : "booleanEquals"
+                                          },
+                                          {
+                                             "argv" : [
+                                                {
+                                                   "ref" : "UseDualStack"
+                                                },
+                                                false
+                                             ],
+                                             "fn" : "booleanEquals"
+                                          }
+                                       ],
+                                       "endpoint" : {
+                                          "headers" : {},
+                                          "properties" : {
+                                             "authSchemes" : [
+                                                {
+                                                   "name" : "sigv4",
+                                                   "signingRegion" : "eusc-de-east-1"
+                                                }
+                                             ]
+                                          },
+                                          "url" : "https://cloudfront.amazonaws.eu"
+                                       },
+                                       "type" : "endpoint"
+                                    },
+                                    {
+                                       "conditions" : [
+                                          {
+                                             "argv" : [
+                                                {
+                                                   "argv" : [
+                                                      {
+                                                         "ref" : "PartitionResult"
+                                                      },
+                                                      "name"
+                                                   ],
+                                                   "fn" : "getAttr"
+                                                },
+                                                "aws-eusc"
+                                             ],
+                                             "fn" : "stringEquals"
+                                          },
+                                          {
+                                             "argv" : [
+                                                {
+                                                   "ref" : "UseFIPS"
+                                                },
+                                                false
+                                             ],
+                                             "fn" : "booleanEquals"
+                                          },
+                                          {
+                                             "argv" : [
+                                                {
+                                                   "ref" : "UseDualStack"
+                                                },
+                                                true
+                                             ],
+                                             "fn" : "booleanEquals"
+                                          }
+                                       ],
+                                       "endpoint" : {
+                                          "headers" : {},
+                                          "properties" : {
+                                             "authSchemes" : [
+                                                {
+                                                   "name" : "sigv4",
+                                                   "signingRegion" : "eusc-de-east-1"
+                                                }
+                                             ]
+                                          },
+                                          "url" : "https://cloudfront.global.api.amazonwebservices.eu"
                                        },
                                        "type" : "endpoint"
                                     },
@@ -3717,6 +3875,12 @@
             },
             "Tags" : {
                "target" : "com.amazonaws.cloudfront#Tags"
+            },
+            "ViewerFallback" : {
+               "target" : "com.amazonaws.cloudfront#ViewerFallback",
+               "traits" : {
+                  "smithy.api#documentation" : "<p>The distribution whose certificate CloudFront uses for viewer requests that arrive on the connection group's Anycast static IPs without Server Name Indication (SNI).</p>"
+               }
             }
          },
          "traits" : {
@@ -3811,6 +3975,12 @@
                "target" : "com.amazonaws.cloudfront#string",
                "traits" : {
                   "smithy.api#documentation" : "<p>The status of the connection group.</p>"
+               }
+            },
+            "ViewerFallback" : {
+               "target" : "com.amazonaws.cloudfront#ViewerFallback",
+               "traits" : {
+                  "smithy.api#documentation" : "<p>The distribution whose certificate CloudFront uses for viewer requests that arrive on the connection group's Anycast static IPs without Server Name Indication (SNI).</p>"
                }
             }
          },
@@ -4887,6 +5057,12 @@
             },
             "Tags" : {
                "target" : "com.amazonaws.cloudfront#Tags"
+            },
+            "ViewerFallback" : {
+               "target" : "com.amazonaws.cloudfront#ViewerFallback",
+               "traits" : {
+                  "smithy.api#documentation" : "<p>The distribution whose certificate CloudFront uses for viewer requests that arrive on the connection group's Anycast static IPs without Server Name Indication (SNI).</p>"
+               }
             }
          },
          "traits" : {
@@ -5356,6 +5532,12 @@
                   "smithy.api#documentation" : "<p>The name of the distribution tenant. Enter a friendly identifier that is unique within your Amazon Web Services account. This name can't be updated after you create the distribution tenant.</p>",
                   "smithy.api#pattern" : "^[a-zA-Z0-9][a-zA-Z0-9-.]{1,126}[a-zA-Z0-9]$",
                   "smithy.api#required" : {}
+               }
+            },
+            "OnDomainTakeover" : {
+               "target" : "com.amazonaws.cloudfront#OnDomainTakeover",
+               "traits" : {
+                  "smithy.api#documentation" : "<p>Specifies whether CloudFront moves a domain in this request to this distribution tenant when the domain is already associated with another standard distribution or distribution tenant. Valid values are:</p> <ul> <li> <p> <code>allow</code> – CloudFront moves the domain to this distribution tenant when the domain's DNS points to this distribution tenant.</p> </li> <li> <p> <code>reject</code> – CloudFront doesn't move the domain, and the request fails if the domain is associated with another resource. This is the default if you don't specify a value.</p> </li> </ul>"
                }
             },
             "Parameters" : {
@@ -7035,7 +7217,7 @@
             "UseClientCertificateOCSPEndpoint" : {
                "target" : "com.amazonaws.cloudfront#boolean",
                "traits" : {
-                  "smithy.api#documentation" : "<p>A Boolean that determines whether to use the CA certificate's OCSP endpoint to check certificate revocation status.</p>"
+                  "smithy.api#documentation" : "<p>A boolean. When true, performs real-time certificate revocation checks by querying the OCSP endpoint specified within the client certificate.</p>"
                }
             }
          },
@@ -7259,10 +7441,16 @@
                   "smithy.api#documentation" : "<p>Specifies which IP protocol CloudFront uses when connecting to your origin. If your origin uses both IPv4 and IPv6 protocols, you can choose <code>dualstack</code> to help optimize reliability.</p>"
                }
             },
+            "OriginHttpVersion" : {
+               "target" : "com.amazonaws.cloudfront#OriginHttpVersion",
+               "traits" : {
+                  "smithy.api#documentation" : "<p>The HTTP version that CloudFront uses for connections to your custom origin. Valid values are <code>http1.1</code> and <code>http2</code>. With <code>http2</code>, CloudFront negotiates HTTP/2 with the origin and falls back to HTTP/1.1 if the origin doesn't support HTTP/2. CloudFront uses HTTP/2 only over TLS 1.2 or later. If you don't specify a value, CloudFront uses HTTP/1.1.</p>"
+               }
+            },
             "OriginKeepaliveTimeout" : {
                "target" : "com.amazonaws.cloudfront#integer",
                "traits" : {
-                  "smithy.api#documentation" : "<p>Specifies how long, in seconds, CloudFront persists its connection to the origin. The minimum timeout is 1 second, the maximum is 120 seconds, and the default (if you don't specify otherwise) is 5 seconds.</p> <p>For more information, see <a href=\"https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/DownloadDistValuesOrigin.html#DownloadDistValuesOriginKeepaliveTimeout\">Keep-alive timeout (custom origins only)</a> in the <i>Amazon CloudFront Developer Guide</i>.</p>"
+                  "smithy.api#documentation" : "<p>Specifies how long, in seconds, CloudFront persists its connection to the origin. The minimum timeout is 1 second, the maximum is 300 seconds, and the default (if you don't specify otherwise) is 5 seconds.</p> <p>For more information, see <a href=\"https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/DownloadDistValuesOrigin.html#DownloadDistValuesOriginKeepaliveTimeout\">Keep-alive timeout (custom origins only)</a> in the <i>Amazon CloudFront Developer Guide</i>.</p>"
                }
             },
             "OriginMtlsConfig" : {
@@ -10223,6 +10411,12 @@
                   "smithy.api#documentation" : "<p>The domain name.</p>",
                   "smithy.api#required" : {}
                }
+            },
+            "ServeOn" : {
+               "target" : "com.amazonaws.cloudfront#ServeOn",
+               "traits" : {
+                  "smithy.api#documentation" : "<p>Specifies which requests for this domain CloudFront routes to the distribution tenant. Valid values are:</p> <ul> <li> <p> <code>any</code> – CloudFront routes requests for this domain to the distribution tenant regardless of the IP address that they arrive on. This is the default if you don't specify a value.</p> </li> <li> <p> <code>anycast-ip-list-only</code> – CloudFront routes requests for this domain to the distribution tenant only when they arrive on the Anycast static IPs of the distribution tenant's connection group. CloudFront treats requests that arrive on other IP addresses as requests for an unknown domain.</p> </li> </ul>"
+               }
             }
          },
          "traits" : {
@@ -10245,10 +10439,28 @@
                   "smithy.api#required" : {}
                }
             },
+            "ServeOn" : {
+               "target" : "com.amazonaws.cloudfront#ServeOn",
+               "traits" : {
+                  "smithy.api#documentation" : "<p>Specifies which requests for this domain CloudFront routes to the distribution tenant. Valid values are:</p> <ul> <li> <p> <code>any</code> – CloudFront routes requests for this domain to the distribution tenant regardless of the IP address that they arrive on. This is the default if you don't specify a value.</p> </li> <li> <p> <code>anycast-ip-list-only</code> – CloudFront routes requests for this domain to the distribution tenant only when they arrive on the Anycast static IPs of the distribution tenant's connection group. CloudFront treats requests that arrive on other IP addresses as requests for an unknown domain.</p> </li> </ul>"
+               }
+            },
             "Status" : {
                "target" : "com.amazonaws.cloudfront#DomainStatus",
                "traits" : {
                   "smithy.api#documentation" : "<p>Whether the domain is active or inactive.</p>"
+               }
+            },
+            "StatusReason" : {
+               "target" : "com.amazonaws.cloudfront#string",
+               "traits" : {
+                  "smithy.api#documentation" : "<p>Explains the reason for the domain's status.</p>"
+               }
+            },
+            "StatusReasonCode" : {
+               "target" : "com.amazonaws.cloudfront#StatusReasonCode",
+               "traits" : {
+                  "smithy.api#documentation" : "<p>The reason for the domain's status. CloudFront evaluates the reason when the distribution tenant is created or updated. Valid values are:</p> <ul> <li> <p> <code>https-tenant-certificate</code> – The domain is active, and a valid certificate on the distribution tenant covers it. CloudFront uses that certificate for HTTPS requests for the domain.</p> </li> <li> <p> <code>https-distribution-certificate</code> – The domain is active, and a valid certificate on the multi-tenant distribution covers it. The distribution tenant doesn't have a valid certificate that covers the domain. CloudFront uses the multi-tenant distribution's certificate for HTTPS requests for the domain.</p> </li> <li> <p> <code>http-only-expired-tenant-certificate</code> – The domain is active, but the certificate on the distribution tenant that covers it has expired, and no valid certificate on the multi-tenant distribution covers it. CloudFront serves the domain only over HTTP, and only if the cache behaviors of the multi-tenant distribution allow HTTP.</p> </li> <li> <p> <code>http-only-expired-distribution-certificate</code> – The domain is active, but the certificate on the multi-tenant distribution that covers it has expired, and no certificate on the distribution tenant covers it. CloudFront serves the domain only over HTTP, and only if the cache behaviors of the multi-tenant distribution allow HTTP.</p> </li> <li> <p> <code>http-only-no-covering-certificate</code> – The domain is active, but no certificate on the distribution tenant or the multi-tenant distribution covers it. CloudFront serves the domain only over HTTP, and only if the cache behaviors of the multi-tenant distribution allow HTTP.</p> </li> <li> <p> <code>domain-control-not-established</code> – The domain is inactive because CloudFront couldn't validate that you control it. CloudFront doesn't respond to viewer requests for the domain.</p> </li> <li> <p> <code>not-evaluated</code> – CloudFront hasn't evaluated a reason for the domain's status. For example, the distribution tenant hasn't been updated since CloudFront started to report status reasons.</p> </li> </ul>"
                }
             }
          },
@@ -10910,10 +11122,10 @@
       "com.amazonaws.cloudfront#FunctionARN" : {
          "traits" : {
             "smithy.api#length" : {
-               "max" : 108,
+               "max" : 111,
                "min" : 0
             },
-            "smithy.api#pattern" : "^arn:aws:cloudfront::[0-9]{12}:function\\/[a-zA-Z0-9-_]{1,64}$"
+            "smithy.api#pattern" : "^arn:aws(-[a-z]+)*:cloudfront::[0-9]{12}:function\\/[a-zA-Z0-9-_]{1,64}$"
          },
          "type" : "string"
       },
@@ -10997,7 +11209,7 @@
             "Comment" : {
                "target" : "com.amazonaws.cloudfront#string",
                "traits" : {
-                  "smithy.api#documentation" : "<p>A comment to describe the function.</p>",
+                  "smithy.api#documentation" : "<p>A comment to describe the function. The comment cannot be longer than 128 characters.</p>",
                   "smithy.api#required" : {}
                }
             },
@@ -14472,7 +14684,7 @@
             "Paths" : {
                "target" : "com.amazonaws.cloudfront#Paths",
                "traits" : {
-                  "smithy.api#documentation" : "<p>A complex type that contains information about the objects that you want to invalidate. For more information, see <a href=\"https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Invalidation.html#invalidation-specifying-objects\">Specifying the Objects to Invalidate</a> in the <i>Amazon CloudFront Developer Guide</i>.</p>",
+                  "smithy.api#documentation" : "<p>A complex type that contains information about the objects that you want to invalidate using paths and tags. For more information, see <a href=\"https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Invalidation.html#invalidation-specifying-objects\">Specifying the Objects to Invalidate</a> in the <i>Amazon CloudFront Developer Guide</i>.</p>",
                   "smithy.api#required" : {}
                }
             }
@@ -14992,10 +15204,10 @@
       "com.amazonaws.cloudfront#KeyValueStoreARN" : {
          "traits" : {
             "smithy.api#length" : {
-               "max" : 85,
+               "max" : 90,
                "min" : 0
             },
-            "smithy.api#pattern" : "^arn:aws:cloudfront::[0-9]{12}:key-value-store\\/[0-9a-fA-F-]{36}$"
+            "smithy.api#pattern" : "^arn:aws(-[a-z]+)*:cloudfront::[0-9]{12}:key-value-store\\/[0-9a-fA-F-]{36}$"
          },
          "type" : "string"
       },
@@ -18529,6 +18741,23 @@
          },
          "type" : "structure"
       },
+      "com.amazonaws.cloudfront#OnDomainTakeover" : {
+         "members" : {
+            "Allow" : {
+               "target" : "smithy.api#Unit",
+               "traits" : {
+                  "smithy.api#enumValue" : "allow"
+               }
+            },
+            "Reject" : {
+               "target" : "smithy.api#Unit",
+               "traits" : {
+                  "smithy.api#enumValue" : "reject"
+               }
+            }
+         },
+         "type" : "enum"
+      },
       "com.amazonaws.cloudfront#Origin" : {
          "members" : {
             "ConnectionAttempts" : {
@@ -18670,14 +18899,14 @@
             "SigningBehavior" : {
                "target" : "com.amazonaws.cloudfront#OriginAccessControlSigningBehaviors",
                "traits" : {
-                  "smithy.api#documentation" : "<p>Specifies which requests CloudFront signs (adds authentication information to). Specify <code>always</code> for the most common use case. For more information, see <a href=\"https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-restricting-access-to-s3.html#oac-advanced-settings\">origin access control advanced settings</a> in the <i>Amazon CloudFront Developer Guide</i>.</p> <p>This field can have one of the following values:</p> <ul> <li> <p> <code>always</code> – CloudFront signs all origin requests, overwriting the <code>Authorization</code> header from the viewer request if one exists.</p> </li> <li> <p> <code>never</code> – CloudFront doesn't sign any origin requests. This value turns off origin access control for all origins in all distributions that use this origin access control.</p> </li> <li> <p> <code>no-override</code> – If the viewer request doesn't contain the <code>Authorization</code> header, then CloudFront signs the origin request. If the viewer request contains the <code>Authorization</code> header, then CloudFront doesn't sign the origin request and instead passes along the <code>Authorization</code> header from the viewer request. <b>WARNING: To pass along the <code>Authorization</code> header from the viewer request, you <i>must</i> add the <code>Authorization</code> header to a <a href=\"https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/controlling-the-cache-key.html\">cache policy</a> for all cache behaviors that use origins associated with this origin access control.</b> </p> </li> </ul>",
+                  "smithy.api#documentation" : "<p>Specifies which requests CloudFront signs (adds authentication information to). Specify <code>always</code> for the most common use case. For more information, see <a href=\"https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-restricting-access-to-s3.html#oac-advanced-settings\">origin access control advanced settings</a> in the <i>Amazon CloudFront Developer Guide</i>.</p> <p>This field can have one of the following values:</p> <ul> <li> <p> <code>always</code> – CloudFront signs all origin requests, overwriting the <code>Authorization</code> header from the viewer request if one exists.</p> </li> <li> <p> <code>never</code> – CloudFront doesn't sign any origin requests. This value turns off origin access control for all origins in all distributions that use this origin access control.</p> </li> <li> <p> <code>no-override</code> – If the viewer request doesn't contain the <code>Authorization</code> header, then CloudFront signs the origin request. If the viewer request contains the <code>Authorization</code> header, then CloudFront doesn't sign the origin request and instead passes along the <code>Authorization</code> header from the viewer request. <b>WARNING: To pass along the <code>Authorization</code> header from the viewer request, you <i>must</i> add the <code>Authorization</code> header to a <a href=\"https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/controlling-the-cache-key.html\">cache policy</a> for all cache behaviors that use origins associated with this origin access control.</b> </p> </li> <li> <p> <code>always-amz-auth</code> – CloudFront signs all origin requests with Amazon authentication headers. If the viewer request contains the <code>Authorization</code> header, then CloudFront also forwards that header to the origin. This value is only valid with Lambda-Web origins. <b>WARNING: To forward the <code>Authorization</code> header from the viewer request, you <i>must</i> add the <code>Authorization</code> header to a <a href=\"https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/controlling-the-cache-key.html\">cache policy</a> for all cache behaviors that use origins associated with this origin access control.</b> </p> </li> </ul>",
                   "smithy.api#required" : {}
                }
             },
             "SigningProtocol" : {
                "target" : "com.amazonaws.cloudfront#OriginAccessControlSigningProtocols",
                "traits" : {
-                  "smithy.api#documentation" : "<p>The signing protocol of the origin access control, which determines how CloudFront signs (authenticates) requests. The only valid value is <code>sigv4</code>.</p>",
+                  "smithy.api#documentation" : "<p>The signing protocol of the origin access control, which determines how CloudFront signs (authenticates) requests. The only valid values are <code>sigv4</code> and <code>sigv4a</code>.</p>",
                   "smithy.api#required" : {}
                }
             }
@@ -18785,6 +19014,12 @@
                   "smithy.api#enumValue" : "always"
                }
             },
+            "always_amz_auth" : {
+               "target" : "smithy.api#Unit",
+               "traits" : {
+                  "smithy.api#enumValue" : "always-amz-auth"
+               }
+            },
             "never" : {
                "target" : "smithy.api#Unit",
                "traits" : {
@@ -18806,6 +19041,12 @@
                "target" : "smithy.api#Unit",
                "traits" : {
                   "smithy.api#enumValue" : "sigv4"
+               }
+            },
+            "sigv4a" : {
+               "target" : "smithy.api#Unit",
+               "traits" : {
+                  "smithy.api#enumValue" : "sigv4a"
                }
             }
          },
@@ -18844,14 +19085,14 @@
             "SigningBehavior" : {
                "target" : "com.amazonaws.cloudfront#OriginAccessControlSigningBehaviors",
                "traits" : {
-                  "smithy.api#documentation" : "<p>A value that specifies which requests CloudFront signs (adds authentication information to). This field can have one of the following values:</p> <ul> <li> <p> <code>never</code> – CloudFront doesn't sign any origin requests.</p> </li> <li> <p> <code>always</code> – CloudFront signs all origin requests, overwriting the <code>Authorization</code> header from the viewer request if necessary.</p> </li> <li> <p> <code>no-override</code> – If the viewer request doesn't contain the <code>Authorization</code> header, CloudFront signs the origin request. If the viewer request contains the <code>Authorization</code> header, CloudFront doesn't sign the origin request, but instead passes along the <code>Authorization</code> header that it received in the viewer request.</p> </li> </ul>",
+                  "smithy.api#documentation" : "<p>A value that specifies which requests CloudFront signs (adds authentication information to). This field can have one of the following values:</p> <ul> <li> <p> <code>never</code> – CloudFront doesn't sign any origin requests.</p> </li> <li> <p> <code>always</code> – CloudFront signs all origin requests, overwriting the <code>Authorization</code> header from the viewer request if necessary.</p> </li> <li> <p> <code>no-override</code> – If the viewer request doesn't contain the <code>Authorization</code> header, CloudFront signs the origin request. If the viewer request contains the <code>Authorization</code> header, CloudFront doesn't sign the origin request, but instead passes along the <code>Authorization</code> header that it received in the viewer request.</p> </li> <li> <p> <code>always-amz-auth</code> – CloudFront signs all origin requests with Amazon authentication headers, and forwards the viewer's <code>Authorization</code> header to the origin if one is present. This value is only valid with Lambda-Web origins.</p> </li> </ul>",
                   "smithy.api#required" : {}
                }
             },
             "SigningProtocol" : {
                "target" : "com.amazonaws.cloudfront#OriginAccessControlSigningProtocols",
                "traits" : {
-                  "smithy.api#documentation" : "<p>The signing protocol of the origin access control. The signing protocol determines how CloudFront signs (authenticates) requests. The only valid value is <code>sigv4</code>.</p>",
+                  "smithy.api#documentation" : "<p>The signing protocol of the origin access control. The signing protocol determines how CloudFront signs (authenticates) requests. The only valid values are <code>sigv4</code> and <code>sigv4a</code>.</p>",
                   "smithy.api#required" : {}
                }
             }
@@ -19053,6 +19294,26 @@
             "smithy.api#documentation" : "<p>A complex data type for the origin groups specified for a distribution.</p>"
          },
          "type" : "structure"
+      },
+      "com.amazonaws.cloudfront#OriginHttpVersion" : {
+         "members" : {
+            "Http1_1" : {
+               "target" : "smithy.api#Unit",
+               "traits" : {
+                  "smithy.api#enumValue" : "http1.1"
+               }
+            },
+            "Http2" : {
+               "target" : "smithy.api#Unit",
+               "traits" : {
+                  "smithy.api#enumValue" : "http2"
+               }
+            }
+         },
+         "traits" : {
+            "smithy.api#documentation" : "HTTP version CloudFront uses for connections to a custom or VPC origin. http2 negotiates HTTP/2 via ALPN,\nwith automatic fallback to HTTP/1.1 if the origin does not support HTTP/2. CloudFront uses HTTP/2 only over\nTLS 1.2 or later; otherwise it uses HTTP/1.1. When absent, HTTP/1.1 is used."
+         },
+         "type" : "enum"
       },
       "com.amazonaws.cloudfront#OriginList" : {
          "member" : {
@@ -19462,7 +19723,7 @@
                "max" : 32,
                "min" : 1
             },
-            "smithy.api#pattern" : "^[a-z]{2}-[a-z]+-\\d$"
+            "smithy.api#pattern" : "^([a-z]+-){2,3}\\d+$"
          },
          "type" : "string"
       },
@@ -19655,7 +19916,7 @@
             "Items" : {
                "target" : "com.amazonaws.cloudfront#PathList",
                "traits" : {
-                  "smithy.api#documentation" : "<p>A complex type that contains a list of the paths that you want to invalidate.</p>"
+                  "smithy.api#documentation" : "<p>A complex type that contains a list of the paths and tags that you want to invalidate.</p>"
                }
             },
             "Quantity" : {
@@ -19667,7 +19928,7 @@
             }
          },
          "traits" : {
-            "smithy.api#documentation" : "<p>A complex type that contains information about the objects that you want to invalidate. For more information, see <a href=\"https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Invalidation.html#invalidation-specifying-objects\">Specifying the Objects to Invalidate</a> in the <i>Amazon CloudFront Developer Guide</i>.</p>"
+            "smithy.api#documentation" : "<p>A complex type that contains information about the objects that you want to invalidate using paths and tags. For more information, see <a href=\"https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Invalidation.html#invalidation-specifying-objects\">Specifying the Objects to Invalidate</a> in the <i>Amazon CloudFront Developer Guide</i>.</p>"
          },
          "type" : "structure"
       },
@@ -20481,7 +20742,7 @@
       },
       "com.amazonaws.cloudfront#ResourceARN" : {
          "traits" : {
-            "smithy.api#pattern" : "^arn:aws(-cn)?:cloudfront::[0-9]+:"
+            "smithy.api#pattern" : "^arn:aws(-[a-z]+)*:cloudfront::[0-9]{12}:"
          },
          "type" : "string"
       },
@@ -21313,6 +21574,23 @@
          },
          "type" : "double"
       },
+      "com.amazonaws.cloudfront#ServeOn" : {
+         "members" : {
+            "Any" : {
+               "target" : "smithy.api#Unit",
+               "traits" : {
+                  "smithy.api#enumValue" : "any"
+               }
+            },
+            "AnycastIpListOnly" : {
+               "target" : "smithy.api#Unit",
+               "traits" : {
+                  "smithy.api#enumValue" : "anycast-ip-list-only"
+               }
+            }
+         },
+         "type" : "enum"
+      },
       "com.amazonaws.cloudfront#ServerCertificateId" : {
          "traits" : {
             "smithy.api#length" : {
@@ -21489,6 +21767,53 @@
             "smithy.api#documentation" : "<p>A complex data type for the status codes that you specify that, when returned by a primary origin, trigger CloudFront to failover to a second origin.</p>"
          },
          "type" : "structure"
+      },
+      "com.amazonaws.cloudfront#StatusReasonCode" : {
+         "members" : {
+            "DomainControlNotEstablished" : {
+               "target" : "smithy.api#Unit",
+               "traits" : {
+                  "smithy.api#enumValue" : "domain-control-not-established"
+               }
+            },
+            "HttpOnlyExpiredDistributionCertificate" : {
+               "target" : "smithy.api#Unit",
+               "traits" : {
+                  "smithy.api#enumValue" : "http-only-expired-distribution-certificate"
+               }
+            },
+            "HttpOnlyExpiredTenantCertificate" : {
+               "target" : "smithy.api#Unit",
+               "traits" : {
+                  "smithy.api#enumValue" : "http-only-expired-tenant-certificate"
+               }
+            },
+            "HttpOnlyNoCoveringCertificate" : {
+               "target" : "smithy.api#Unit",
+               "traits" : {
+                  "smithy.api#enumValue" : "http-only-no-covering-certificate"
+               }
+            },
+            "HttpsDistributionCertificate" : {
+               "target" : "smithy.api#Unit",
+               "traits" : {
+                  "smithy.api#enumValue" : "https-distribution-certificate"
+               }
+            },
+            "HttpsTenantCertificate" : {
+               "target" : "smithy.api#Unit",
+               "traits" : {
+                  "smithy.api#enumValue" : "https-tenant-certificate"
+               }
+            },
+            "NotEvaluated" : {
+               "target" : "smithy.api#Unit",
+               "traits" : {
+                  "smithy.api#enumValue" : "not-evaluated"
+               }
+            }
+         },
+         "type" : "enum"
       },
       "com.amazonaws.cloudfront#StreamingDistribution" : {
          "members" : {
@@ -22988,7 +23313,7 @@
             "UseClientCertificateOCSPEndpoint" : {
                "target" : "com.amazonaws.cloudfront#boolean",
                "traits" : {
-                  "smithy.api#documentation" : "<p>A Boolean that determines whether the trust store uses the CA certificate's OCSP endpoint to check certificate revocation status.</p>"
+                  "smithy.api#documentation" : "<p>A boolean. When true, performs real-time certificate revocation checks by querying the OCSP endpoint specified within the client certificate.</p>"
                }
             }
          },
@@ -23756,6 +24081,12 @@
                "traits" : {
                   "smithy.api#documentation" : "<p>Enable IPv6 for the connection group. For more information, see <a href=\"https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/distribution-web-values-specify.html#DownloadDistValuesEnableIPv6\">Enable IPv6</a> in the <i>Amazon CloudFront Developer Guide</i>.</p>"
                }
+            },
+            "ViewerFallback" : {
+               "target" : "com.amazonaws.cloudfront#ViewerFallback",
+               "traits" : {
+                  "smithy.api#documentation" : "<p>The distribution whose certificate CloudFront uses for viewer requests that arrive on the connection group's Anycast static IPs without Server Name Indication (SNI).</p>"
+               }
             }
          },
          "traits" : {
@@ -23889,6 +24220,9 @@
             },
             {
                "target" : "com.amazonaws.cloudfront#ContinuousDeploymentPolicyInUse"
+            },
+            {
+               "target" : "com.amazonaws.cloudfront#EntityLimitExceeded"
             },
             {
                "target" : "com.amazonaws.cloudfront#EntityNotFound"
@@ -24255,6 +24589,12 @@
                   "smithy.api#documentation" : "<p>An object that contains the CloudFront managed ACM certificate request.</p>"
                }
             },
+            "OnDomainTakeover" : {
+               "target" : "com.amazonaws.cloudfront#OnDomainTakeover",
+               "traits" : {
+                  "smithy.api#documentation" : "<p>Specifies whether CloudFront moves a domain in this request to this distribution tenant when the domain is already associated with another standard distribution or distribution tenant. Valid values are:</p> <ul> <li> <p> <code>allow</code> – CloudFront moves the domain to this distribution tenant when the domain's DNS points to this distribution tenant.</p> </li> <li> <p> <code>reject</code> – CloudFront doesn't move the domain, and the request fails if the domain is associated with another resource. This is the default if you don't specify a value.</p> </li> </ul>"
+               }
+            },
             "Parameters" : {
                "target" : "com.amazonaws.cloudfront#Parameters",
                "traits" : {
@@ -24554,6 +24894,9 @@
                "target" : "com.amazonaws.cloudfront#AccessDenied"
             },
             {
+               "target" : "com.amazonaws.cloudfront#EntityLimitExceeded"
+            },
+            {
                "target" : "com.amazonaws.cloudfront#EntityNotFound"
             },
             {
@@ -24561,6 +24904,9 @@
             },
             {
                "target" : "com.amazonaws.cloudfront#InvalidArgument"
+            },
+            {
+               "target" : "com.amazonaws.cloudfront#InvalidAssociation"
             },
             {
                "target" : "com.amazonaws.cloudfront#InvalidIfMatchVersion"
@@ -26098,6 +26444,20 @@
          },
          "type" : "structure"
       },
+      "com.amazonaws.cloudfront#ViewerFallback" : {
+         "members" : {
+            "DistributionId" : {
+               "target" : "com.amazonaws.cloudfront#string",
+               "traits" : {
+                  "smithy.api#documentation" : "<p>The ID of the distribution whose certificate CloudFront uses to establish TLS connections for viewer requests that don't include SNI.</p>"
+               }
+            }
+         },
+         "traits" : {
+            "smithy.api#documentation" : "<p>The distribution whose certificate CloudFront uses for viewer requests that arrive on the connection group's Anycast static IPs without Server Name Indication (SNI). You can specify one distribution per Anycast static IP list.</p>"
+         },
+         "type" : "structure"
+      },
       "com.amazonaws.cloudfront#ViewerMtlsConfig" : {
          "members" : {
             "Mode" : {
@@ -26165,6 +26525,26 @@
          },
          "type" : "enum"
       },
+      "com.amazonaws.cloudfront#VpcIpAddressType" : {
+         "members" : {
+            "DualStack" : {
+               "target" : "smithy.api#Unit",
+               "traits" : {
+                  "smithy.api#enumValue" : "dualstack"
+               }
+            },
+            "Ipv4" : {
+               "target" : "smithy.api#Unit",
+               "traits" : {
+                  "smithy.api#enumValue" : "ipv4"
+               }
+            }
+         },
+         "traits" : {
+            "smithy.api#documentation" : "IP address type supported for VPC Origins. IPv6-only is not supported for VPC Origins."
+         },
+         "type" : "enum"
+      },
       "com.amazonaws.cloudfront#VpcOrigin" : {
          "members" : {
             "AccountId" : {
@@ -26223,10 +26603,16 @@
       },
       "com.amazonaws.cloudfront#VpcOriginConfig" : {
          "members" : {
+            "OriginHttpVersion" : {
+               "target" : "com.amazonaws.cloudfront#OriginHttpVersion",
+               "traits" : {
+                  "smithy.api#documentation" : "<p>The HTTP version that CloudFront uses for connections to your VPC origin. Valid values are <code>http1.1</code> and <code>http2</code>. With <code>http2</code>, CloudFront negotiates HTTP/2 with the origin and falls back to HTTP/1.1 if the origin doesn't support HTTP/2. CloudFront uses HTTP/2 only over TLS 1.2 or later. If you don't specify a value, CloudFront uses HTTP/1.1.</p>"
+               }
+            },
             "OriginKeepaliveTimeout" : {
                "target" : "com.amazonaws.cloudfront#integer",
                "traits" : {
-                  "smithy.api#documentation" : "<p>Specifies how long, in seconds, CloudFront persists its connection to the origin. The minimum timeout is 1 second, the maximum is 120 seconds, and the default (if you don't specify otherwise) is 5 seconds.</p> <p>For more information, see <a href=\"https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/DownloadDistValuesOrigin.html#DownloadDistValuesOriginKeepaliveTimeout\">Keep-alive timeout (custom origins only)</a> in the <i>Amazon CloudFront Developer Guide</i>.</p>"
+                  "smithy.api#documentation" : "<p>Specifies how long, in seconds, CloudFront persists its connection to the origin. The minimum timeout is 1 second, the maximum is 300 seconds, and the default (if you don't specify otherwise) is 5 seconds.</p> <p>For more information, see <a href=\"https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/DownloadDistValuesOrigin.html#DownloadDistValuesOriginKeepaliveTimeout\">Keep-alive timeout (custom origins only)</a> in the <i>Amazon CloudFront Developer Guide</i>.</p>"
                }
             },
             "OriginReadTimeout" : {
@@ -26275,6 +26661,12 @@
                "traits" : {
                   "smithy.api#documentation" : "<p>The HTTPS port of the CloudFront VPC origin endpoint configuration. The default value is <code>443</code>.</p>",
                   "smithy.api#required" : {}
+               }
+            },
+            "IpAddressType" : {
+               "target" : "com.amazonaws.cloudfront#VpcIpAddressType",
+               "traits" : {
+                  "smithy.api#documentation" : "<p>The IP address type of the CloudFront VPC origin endpoint configuration. Valid values are <code>ipv4</code> and <code>dualstack</code>. IPv6-only is not supported for VPC origins.</p>"
                }
             },
             "Name" : {
@@ -26375,6 +26767,12 @@
                "traits" : {
                   "smithy.api#documentation" : "<p>The VPC origin summary ID.</p>",
                   "smithy.api#required" : {}
+               }
+            },
+            "IpAddressType" : {
+               "target" : "com.amazonaws.cloudfront#VpcIpAddressType",
+               "traits" : {
+                  "smithy.api#documentation" : "<p>The IP address type of the CloudFront VPC origin. Valid values are <code>ipv4</code> and <code>dualstack</code>. IPv6-only is not supported for VPC origins.</p>"
                }
             },
             "LastModifiedTime" : {
