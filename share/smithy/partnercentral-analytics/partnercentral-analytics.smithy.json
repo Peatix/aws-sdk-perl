@@ -1,0 +1,1747 @@
+{
+   "shapes" : {
+      "com.amazonaws.partnercentralanalytics#AccessDeniedException" : {
+         "members" : {
+            "message" : {
+               "target" : "smithy.api#String"
+            }
+         },
+         "traits" : {
+            "smithy.api#documentation" : "This exception is thrown when the client is not authorized to perform an action",
+            "smithy.api#error" : "client",
+            "smithy.api#httpError" : 403
+         },
+         "type" : "structure"
+      },
+      "com.amazonaws.partnercentralanalytics#BadRequestException" : {
+         "members" : {
+            "message" : {
+               "target" : "smithy.api#String"
+            }
+         },
+         "traits" : {
+            "smithy.api#documentation" : "This exception is thrown when the request is not formatted correctly.",
+            "smithy.api#error" : "client",
+            "smithy.api#httpError" : 400
+         },
+         "type" : "structure"
+      },
+      "com.amazonaws.partnercentralanalytics#Catalog" : {
+         "traits" : {
+            "smithy.api#documentation" : "Specifies the catalog associated with the request.",
+            "smithy.api#length" : {
+               "max" : 250,
+               "min" : 1
+            },
+            "smithy.api#pattern" : "^(AWS|Sandbox)$"
+         },
+         "type" : "string"
+      },
+      "com.amazonaws.partnercentralanalytics#ClientToken" : {
+         "traits" : {
+            "smithy.api#documentation" : "A unique, case-sensitive idempotency token.",
+            "smithy.api#length" : {
+               "max" : 128,
+               "min" : 1
+            },
+            "smithy.api#pattern" : "^[\\x21-\\x7E]+$"
+         },
+         "type" : "string"
+      },
+      "com.amazonaws.partnercentralanalytics#ConflictException" : {
+         "members" : {
+            "message" : {
+               "target" : "smithy.api#String"
+            }
+         },
+         "traits" : {
+            "smithy.api#documentation" : "An active data subscription with the same dataset, delivery method, and destination already exists for the caller.",
+            "smithy.api#error" : "client",
+            "smithy.api#httpError" : 409
+         },
+         "type" : "structure"
+      },
+      "com.amazonaws.partnercentralanalytics#CreateDataSubscription" : {
+         "errors" : [
+            {
+               "target" : "com.amazonaws.partnercentralanalytics#AccessDeniedException"
+            },
+            {
+               "target" : "com.amazonaws.partnercentralanalytics#BadRequestException"
+            },
+            {
+               "target" : "com.amazonaws.partnercentralanalytics#ConflictException"
+            },
+            {
+               "target" : "com.amazonaws.partnercentralanalytics#IdempotentParameterMismatchException"
+            },
+            {
+               "target" : "com.amazonaws.partnercentralanalytics#InternalServerException"
+            },
+            {
+               "target" : "com.amazonaws.partnercentralanalytics#KmsKeyAccessException"
+            },
+            {
+               "target" : "com.amazonaws.partnercentralanalytics#S3AccessException"
+            },
+            {
+               "target" : "com.amazonaws.partnercentralanalytics#ServiceQuotaExceededException"
+            },
+            {
+               "target" : "com.amazonaws.partnercentralanalytics#TooManyRequestsException"
+            }
+         ],
+         "input" : {
+            "target" : "com.amazonaws.partnercentralanalytics#CreateDataSubscriptionInput"
+         },
+         "output" : {
+            "target" : "com.amazonaws.partnercentralanalytics#CreateDataSubscriptionOutput"
+         },
+         "traits" : {
+            "aws.iam#conditionKeys" : [
+               "aws:RequestTag/${TagKey}",
+               "aws:TagKeys",
+               "partnercentral:Catalog"
+            ],
+            "aws.iam#iamAction" : {
+               "createsResources" : [
+                  "datasubscription"
+               ],
+               "documentation" : "Grants permission to create a data subscription that delivers a partner analytics dataset to the caller's own AWS account"
+            },
+            "smithy.api#documentation" : "Creates a data subscription that delivers a partner analytics dataset to an S3 bucket in the caller's AWS account on a schedule. The delivery destination is validated before the subscription is created: the service performs a test write to the bucket as its delivery principal using the supplied KMS key. Subscriptions are immutable; delete and recreate to change one.",
+            "smithy.api#http" : {
+               "code" : 200,
+               "method" : "POST",
+               "uri" : "/CreateDataSubscription"
+            },
+            "smithy.test#smokeTests" : [
+               {
+                  "expect" : {
+                     "failure" : {}
+                  },
+                  "id" : "CreateDataSubscriptionUnauthorized",
+                  "params" : {
+                     "catalog" : "AWS",
+                     "datasetName" : "Opportunity_V1",
+                     "deliveryMethod" : "S3",
+                     "kmsKeyArn" : "arn:aws:kms:us-east-1:021234567890:key/12345678-1234-1234-1234-123456789012",
+                     "s3Arn" : "arn:aws:s3:::example-partner-analytics-bucket"
+                  },
+                  "vendorParams" : {
+                     "region" : "us-east-1"
+                  },
+                  "vendorParamsShape" : "aws.test#AwsVendorParams"
+               }
+            ]
+         },
+         "type" : "operation"
+      },
+      "com.amazonaws.partnercentralanalytics#CreateDataSubscriptionInput" : {
+         "members" : {
+            "catalog" : {
+               "target" : "com.amazonaws.partnercentralanalytics#Catalog",
+               "traits" : {
+                  "smithy.api#documentation" : "The catalog the subscription belongs to.",
+                  "smithy.api#required" : {}
+               }
+            },
+            "clientToken" : {
+               "target" : "com.amazonaws.partnercentralanalytics#ClientToken",
+               "traits" : {
+                  "smithy.api#documentation" : "A unique, case-sensitive identifier that ensures the idempotency of the request. Reusing a token within 24 hours with the same parameters returns the original subscription; reusing it with different parameters is rejected."
+               }
+            },
+            "datasetName" : {
+               "target" : "com.amazonaws.partnercentralanalytics#DatasetName",
+               "traits" : {
+                  "smithy.api#documentation" : "The name of the dataset to subscribe to.",
+                  "smithy.api#required" : {}
+               }
+            },
+            "deliveryMethod" : {
+               "target" : "com.amazonaws.partnercentralanalytics#DeliveryMethod",
+               "traits" : {
+                  "smithy.api#documentation" : "How the dataset is delivered.",
+                  "smithy.api#required" : {}
+               }
+            },
+            "kmsKeyArn" : {
+               "target" : "com.amazonaws.partnercentralanalytics#KmsKeyArn",
+               "traits" : {
+                  "smithy.api#documentation" : "The ARN of the caller-owned KMS key used to encrypt delivered objects.",
+                  "smithy.api#required" : {}
+               }
+            },
+            "s3Arn" : {
+               "target" : "com.amazonaws.partnercentralanalytics#S3BucketArn",
+               "traits" : {
+                  "smithy.api#documentation" : "The ARN of the S3 bucket in the caller's account that receives deliveries.",
+                  "smithy.api#required" : {}
+               }
+            },
+            "tags" : {
+               "target" : "com.amazonaws.partnercentralanalytics#TagMap",
+               "traits" : {
+                  "smithy.api#documentation" : "Optional tags to apply to the subscription at creation (tag-on-create). Up to 50 tags; key length 1-128, value length 0-256; keys beginning with the reserved `aws:` prefix are rejected. The backend authorizes the tags (aws:RequestTag / aws:TagKeys) and registers them with Tagris as part of the create."
+               }
+            }
+         },
+         "traits" : {
+            "smithy.api#input" : {}
+         },
+         "type" : "structure"
+      },
+      "com.amazonaws.partnercentralanalytics#CreateDataSubscriptionOutput" : {
+         "members" : {
+            "dataSubscriptionIdentifier" : {
+               "target" : "com.amazonaws.partnercentralanalytics#DataSubscriptionIdentifier",
+               "traits" : {
+                  "smithy.api#documentation" : "The ARN of the created data subscription.",
+                  "smithy.api#required" : {}
+               }
+            }
+         },
+         "traits" : {
+            "smithy.api#output" : {}
+         },
+         "type" : "structure"
+      },
+      "com.amazonaws.partnercentralanalytics#DataSubscription" : {
+         "create" : {
+            "target" : "com.amazonaws.partnercentralanalytics#CreateDataSubscription"
+         },
+         "delete" : {
+            "target" : "com.amazonaws.partnercentralanalytics#DeleteDataSubscription"
+         },
+         "identifiers" : {
+            "dataSubscriptionIdentifier" : {
+               "target" : "com.amazonaws.partnercentralanalytics#DataSubscriptionIdentifier"
+            }
+         },
+         "list" : {
+            "target" : "com.amazonaws.partnercentralanalytics#ListDataSubscriptions"
+         },
+         "read" : {
+            "target" : "com.amazonaws.partnercentralanalytics#GetDataSubscription"
+         },
+         "traits" : {
+            "aws.api#arn" : {
+               "absolute" : true,
+               "noRegion" : true,
+               "template" : "{dataSubscriptionIdentifier}"
+            },
+            "aws.api#taggable" : {},
+            "aws.iam#conditionKeys" : [
+               "aws:ResourceTag/${TagKey}"
+            ],
+            "aws.iam#iamResource" : {
+               "name" : "datasubscription"
+            }
+         },
+         "type" : "resource"
+      },
+      "com.amazonaws.partnercentralanalytics#DataSubscriptionIdentifier" : {
+         "traits" : {
+            "aws.api#arnReference" : {
+               "resource" : "com.amazonaws.partnercentralanalytics#DataSubscription",
+               "service" : "com.amazonaws.partnercentralanalytics#PartnerCentralAnalytics",
+               "type" : "AWS::PartnerCentralAnalytics::DataSubscription"
+            },
+            "smithy.api#documentation" : "The ARN of a data subscription.",
+            "smithy.api#length" : {
+               "max" : 1023,
+               "min" : 1
+            },
+            "smithy.api#pattern" : "^arn:aws:partnercentral::[0-9]{12}:catalog\\/(AWS|Sandbox)\\/ReportingData\\/[\\w]+\\/DataSubscription\\/ds-[0-9a-z]{15}$"
+         },
+         "type" : "string"
+      },
+      "com.amazonaws.partnercentralanalytics#DataSubscriptionSummary" : {
+         "members" : {
+            "dataSubscriptionIdentifier" : {
+               "target" : "com.amazonaws.partnercentralanalytics#DataSubscriptionIdentifier",
+               "traits" : {
+                  "smithy.api#required" : {}
+               }
+            },
+            "datasetName" : {
+               "target" : "com.amazonaws.partnercentralanalytics#DatasetName",
+               "traits" : {
+                  "smithy.api#required" : {}
+               }
+            },
+            "deliveredThrough" : {
+               "target" : "smithy.api#Timestamp",
+               "traits" : {
+                  "smithy.api#documentation" : "The extract date through which data has been delivered to your bucket. Same value as deliveryCompleteness; prefer this member. Absent until the first successful delivery."
+               }
+            },
+            "deliveryState" : {
+               "target" : "com.amazonaws.partnercentralanalytics#DeliveryState",
+               "traits" : {
+                  "smithy.api#documentation" : "The delivery state of the subscription, summarizing whether data is arriving in your bucket as expected. See DeliveryState for what each value means. Absent when the service cannot determine it."
+               }
+            },
+            "deliveryStateMessage" : {
+               "target" : "com.amazonaws.partnercentralanalytics#DeliveryStateMessage",
+               "traits" : {
+                  "smithy.api#documentation" : "A message that explains the delivery state. Present when deliveryState is ACTION_NEEDED, where it describes why the last write to your bucket was refused so you can fix the bucket policy or KMS key."
+               }
+            },
+            "initialDeliveryProgress" : {
+               "target" : "com.amazonaws.partnercentralanalytics#InitialDeliveryProgress",
+               "traits" : {
+                  "smithy.api#documentation" : "How far the first fill of the dataset's history has progressed. Present only when deliveryState is INITIAL_DELIVERY."
+               }
+            },
+            "lastDeliveryTime" : {
+               "target" : "smithy.api#Timestamp",
+               "traits" : {
+                  "smithy.api#documentation" : "When the most recent delivery cycle finished. Absent until a delivery cycle has finished."
+               }
+            }
+         },
+         "traits" : {
+            "smithy.api#documentation" : "A summary of a data subscription."
+         },
+         "type" : "structure"
+      },
+      "com.amazonaws.partnercentralanalytics#DataSubscriptionSummaryList" : {
+         "member" : {
+            "target" : "com.amazonaws.partnercentralanalytics#DataSubscriptionSummary"
+         },
+         "traits" : {
+            "smithy.api#length" : {
+               "max" : 100
+            }
+         },
+         "type" : "list"
+      },
+      "com.amazonaws.partnercentralanalytics#DatasetName" : {
+         "traits" : {
+            "smithy.api#documentation" : "Specifies the name of a dataset. A bare dataset name (not an ARN); the resource ARN is composed by the runtime/authorizer.",
+            "smithy.api#length" : {
+               "max" : 256,
+               "min" : 1
+            },
+            "smithy.api#pattern" : "^[\\w]+$"
+         },
+         "type" : "string"
+      },
+      "com.amazonaws.partnercentralanalytics#DeleteDataSubscription" : {
+         "errors" : [
+            {
+               "target" : "com.amazonaws.partnercentralanalytics#AccessDeniedException"
+            },
+            {
+               "target" : "com.amazonaws.partnercentralanalytics#BadRequestException"
+            },
+            {
+               "target" : "com.amazonaws.partnercentralanalytics#InternalServerException"
+            },
+            {
+               "target" : "com.amazonaws.partnercentralanalytics#ResourceNotFoundException"
+            },
+            {
+               "target" : "com.amazonaws.partnercentralanalytics#TooManyRequestsException"
+            }
+         ],
+         "input" : {
+            "target" : "com.amazonaws.partnercentralanalytics#DeleteDataSubscriptionInput"
+         },
+         "output" : {
+            "target" : "com.amazonaws.partnercentralanalytics#DeleteDataSubscriptionOutput"
+         },
+         "traits" : {
+            "aws.iam#conditionKeys" : [
+               "partnercentral:Catalog"
+            ],
+            "aws.iam#iamAction" : {
+               "documentation" : "Grants permission to delete a data subscription owned by the caller, stopping future deliveries"
+            },
+            "smithy.api#documentation" : "Deletes a data subscription owned by the calling account. Delivery stops immediately; data already delivered stays in the caller's bucket. Deleting an already-deleted subscription succeeds.",
+            "smithy.api#http" : {
+               "code" : 200,
+               "method" : "POST",
+               "uri" : "/DeleteDataSubscription"
+            },
+            "smithy.api#idempotent" : {},
+            "smithy.test#smokeTests" : [
+               {
+                  "expect" : {
+                     "failure" : {}
+                  },
+                  "id" : "DeleteDataSubscriptionUnauthorized",
+                  "params" : {
+                     "catalog" : "AWS",
+                     "dataSubscriptionIdentifier" : "arn:aws:partnercentral::021234567890:catalog/AWS/ReportingData/Opportunity_V1/DataSubscription/ds-0123456789abcde"
+                  },
+                  "vendorParams" : {
+                     "region" : "us-east-1"
+                  },
+                  "vendorParamsShape" : "aws.test#AwsVendorParams"
+               }
+            ]
+         },
+         "type" : "operation"
+      },
+      "com.amazonaws.partnercentralanalytics#DeleteDataSubscriptionInput" : {
+         "members" : {
+            "catalog" : {
+               "target" : "com.amazonaws.partnercentralanalytics#Catalog",
+               "traits" : {
+                  "smithy.api#documentation" : "The catalog the subscription belongs to.",
+                  "smithy.api#required" : {}
+               }
+            },
+            "dataSubscriptionIdentifier" : {
+               "target" : "com.amazonaws.partnercentralanalytics#DataSubscriptionIdentifier",
+               "traits" : {
+                  "smithy.api#documentation" : "The ARN of the data subscription to delete.",
+                  "smithy.api#required" : {}
+               }
+            }
+         },
+         "traits" : {
+            "smithy.api#input" : {}
+         },
+         "type" : "structure"
+      },
+      "com.amazonaws.partnercentralanalytics#DeleteDataSubscriptionOutput" : {
+         "members" : {},
+         "traits" : {
+            "smithy.api#output" : {}
+         },
+         "type" : "structure"
+      },
+      "com.amazonaws.partnercentralanalytics#DeliveryMethod" : {
+         "members" : {
+            "S3" : {
+               "target" : "smithy.api#Unit",
+               "traits" : {
+                  "smithy.api#enumValue" : "S3"
+               }
+            }
+         },
+         "traits" : {
+            "smithy.api#documentation" : "How a dataset is delivered."
+         },
+         "type" : "enum"
+      },
+      "com.amazonaws.partnercentralanalytics#DeliveryState" : {
+         "members" : {
+            "ACTION_NEEDED" : {
+               "target" : "smithy.api#Unit",
+               "traits" : {
+                  "smithy.api#documentation" : "The last write to your bucket was refused. Fix the bucket policy or the KMS key policy; deliveryStateMessage explains the refusal.",
+                  "smithy.api#enumValue" : "ACTION_NEEDED"
+               }
+            },
+            "ACTIVE" : {
+               "target" : "smithy.api#Unit",
+               "traits" : {
+                  "smithy.api#documentation" : "Data is being delivered normally and your bucket is current.",
+                  "smithy.api#enumValue" : "ACTIVE"
+               }
+            },
+            "CANCELLED" : {
+               "target" : "smithy.api#Unit",
+               "traits" : {
+                  "smithy.api#documentation" : "The subscription was deleted and no further data is delivered.",
+                  "smithy.api#enumValue" : "CANCELLED"
+               }
+            },
+            "DELAYED" : {
+               "target" : "smithy.api#Unit",
+               "traits" : {
+                  "smithy.api#documentation" : "Delivery is more than 48 hours behind. No action is needed from you.",
+                  "smithy.api#enumValue" : "DELAYED"
+               }
+            },
+            "INITIAL_DELIVERY" : {
+               "target" : "smithy.api#Unit",
+               "traits" : {
+                  "smithy.api#documentation" : "The first fill of the dataset's history is in progress. initialDeliveryProgress reports how many days have been delivered.",
+                  "smithy.api#enumValue" : "INITIAL_DELIVERY"
+               }
+            }
+         },
+         "traits" : {
+            "smithy.api#documentation" : "The delivery state of a data subscription, from your point of view as the subscriber:\n- ACTIVE: data is being delivered normally and your bucket is current.\n- INITIAL_DELIVERY: the first fill of the dataset's history is in progress. See initialDeliveryProgress for how many days have been delivered.\n- DELAYED: delivery is more than 48 hours behind. No action is needed from you; delivery catches up on its own.\n- ACTION_NEEDED: the last write to your bucket was refused. Fix the bucket policy or the KMS key policy, then delivery resumes. See deliveryStateMessage for details.\n- CANCELLED: the subscription was deleted and no further data is delivered. Data already delivered stays in your bucket.\n"
+         },
+         "type" : "enum"
+      },
+      "com.amazonaws.partnercentralanalytics#DeliveryStateMessage" : {
+         "traits" : {
+            "smithy.api#documentation" : "A message explaining the delivery state, written for the subscriber. Never contains internal service detail.",
+            "smithy.api#length" : {
+               "max" : 2048
+            }
+         },
+         "type" : "string"
+      },
+      "com.amazonaws.partnercentralanalytics#DeliveryStatus" : {
+         "members" : {
+            "CREATED" : {
+               "target" : "smithy.api#Unit",
+               "traits" : {
+                  "smithy.api#enumValue" : "Created"
+               }
+            },
+            "CREATE_FAILED" : {
+               "target" : "smithy.api#Unit",
+               "traits" : {
+                  "smithy.api#enumValue" : "Create_Failed"
+               }
+            },
+            "DELETED" : {
+               "target" : "smithy.api#Unit",
+               "traits" : {
+                  "smithy.api#enumValue" : "Deleted"
+               }
+            },
+            "DELETE_FAILED" : {
+               "target" : "smithy.api#Unit",
+               "traits" : {
+                  "smithy.api#enumValue" : "Delete_Failed"
+               }
+            },
+            "INITIATED" : {
+               "target" : "smithy.api#Unit",
+               "traits" : {
+                  "smithy.api#enumValue" : "Initiated"
+               }
+            },
+            "PENDING" : {
+               "target" : "smithy.api#Unit",
+               "traits" : {
+                  "smithy.api#enumValue" : "Pending"
+               }
+            }
+         },
+         "traits" : {
+            "smithy.api#documentation" : "The lifecycle state of a data subscription."
+         },
+         "type" : "enum"
+      },
+      "com.amazonaws.partnercentralanalytics#DeliveryStatusMessage" : {
+         "traits" : {
+            "smithy.api#documentation" : "Additional detail about a delivery status.",
+            "smithy.api#length" : {
+               "max" : 2048
+            }
+         },
+         "type" : "string"
+      },
+      "com.amazonaws.partnercentralanalytics#GetDataSubscription" : {
+         "errors" : [
+            {
+               "target" : "com.amazonaws.partnercentralanalytics#AccessDeniedException"
+            },
+            {
+               "target" : "com.amazonaws.partnercentralanalytics#BadRequestException"
+            },
+            {
+               "target" : "com.amazonaws.partnercentralanalytics#InternalServerException"
+            },
+            {
+               "target" : "com.amazonaws.partnercentralanalytics#ResourceNotFoundException"
+            },
+            {
+               "target" : "com.amazonaws.partnercentralanalytics#TooManyRequestsException"
+            }
+         ],
+         "input" : {
+            "target" : "com.amazonaws.partnercentralanalytics#GetDataSubscriptionInput"
+         },
+         "output" : {
+            "target" : "com.amazonaws.partnercentralanalytics#GetDataSubscriptionOutput"
+         },
+         "traits" : {
+            "aws.iam#conditionKeys" : [
+               "partnercentral:Catalog"
+            ],
+            "aws.iam#iamAction" : {
+               "documentation" : "Grants permission to retrieve the details of a data subscription owned by the caller"
+            },
+            "smithy.api#documentation" : "Returns the full details of a data subscription owned by the calling account, including its delivery status and how far delivery has progressed.",
+            "smithy.api#http" : {
+               "code" : 200,
+               "method" : "POST",
+               "uri" : "/GetDataSubscription"
+            },
+            "smithy.api#readonly" : {},
+            "smithy.test#smokeTests" : [
+               {
+                  "expect" : {
+                     "failure" : {}
+                  },
+                  "id" : "GetDataSubscriptionUnauthorized",
+                  "params" : {
+                     "catalog" : "AWS",
+                     "dataSubscriptionIdentifier" : "arn:aws:partnercentral::021234567890:catalog/AWS/ReportingData/Opportunity_V1/DataSubscription/ds-0123456789abcde"
+                  },
+                  "vendorParams" : {
+                     "region" : "us-east-1"
+                  },
+                  "vendorParamsShape" : "aws.test#AwsVendorParams"
+               }
+            ]
+         },
+         "type" : "operation"
+      },
+      "com.amazonaws.partnercentralanalytics#GetDataSubscriptionInput" : {
+         "members" : {
+            "catalog" : {
+               "target" : "com.amazonaws.partnercentralanalytics#Catalog",
+               "traits" : {
+                  "smithy.api#documentation" : "The catalog the subscription belongs to.",
+                  "smithy.api#required" : {}
+               }
+            },
+            "dataSubscriptionIdentifier" : {
+               "target" : "com.amazonaws.partnercentralanalytics#DataSubscriptionIdentifier",
+               "traits" : {
+                  "smithy.api#documentation" : "The ARN of the data subscription.",
+                  "smithy.api#required" : {}
+               }
+            }
+         },
+         "traits" : {
+            "smithy.api#input" : {}
+         },
+         "type" : "structure"
+      },
+      "com.amazonaws.partnercentralanalytics#GetDataSubscriptionOutput" : {
+         "members" : {
+            "catalog" : {
+               "target" : "com.amazonaws.partnercentralanalytics#Catalog",
+               "traits" : {
+                  "smithy.api#required" : {}
+               }
+            },
+            "createTimestamp" : {
+               "target" : "smithy.api#Timestamp",
+               "traits" : {
+                  "smithy.api#documentation" : "When the subscription was created.",
+                  "smithy.api#required" : {}
+               }
+            },
+            "dataSubscriptionIdentifier" : {
+               "target" : "com.amazonaws.partnercentralanalytics#DataSubscriptionIdentifier",
+               "traits" : {
+                  "smithy.api#required" : {}
+               }
+            },
+            "datasetName" : {
+               "target" : "com.amazonaws.partnercentralanalytics#DatasetName",
+               "traits" : {
+                  "smithy.api#required" : {}
+               }
+            },
+            "deleteTimestamp" : {
+               "target" : "smithy.api#Timestamp",
+               "traits" : {
+                  "smithy.api#documentation" : "When the subscription was deleted. Present only on deleted subscriptions."
+               }
+            },
+            "deliveredThrough" : {
+               "target" : "smithy.api#Timestamp",
+               "traits" : {
+                  "smithy.api#documentation" : "The extract date through which data has been delivered to your bucket. Same value as deliveryCompleteness; prefer this member. Absent until the first successful delivery."
+               }
+            },
+            "deliveryCompleteness" : {
+               "target" : "smithy.api#Timestamp",
+               "traits" : {
+                  "smithy.api#documentation" : "The extract date through which data has been delivered. Absent until the first successful delivery."
+               }
+            },
+            "deliveryMethod" : {
+               "target" : "com.amazonaws.partnercentralanalytics#DeliveryMethod",
+               "traits" : {
+                  "smithy.api#required" : {}
+               }
+            },
+            "deliveryState" : {
+               "target" : "com.amazonaws.partnercentralanalytics#DeliveryState",
+               "traits" : {
+                  "smithy.api#documentation" : "The delivery state of the subscription, summarizing whether data is arriving in your bucket as expected. See DeliveryState for what each value means. Absent when the service cannot determine it."
+               }
+            },
+            "deliveryStateMessage" : {
+               "target" : "com.amazonaws.partnercentralanalytics#DeliveryStateMessage",
+               "traits" : {
+                  "smithy.api#documentation" : "A message that explains the delivery state. Present when deliveryState is ACTION_NEEDED, where it describes why the last write to your bucket was refused so you can fix the bucket policy or KMS key."
+               }
+            },
+            "deliveryStatus" : {
+               "target" : "com.amazonaws.partnercentralanalytics#DeliveryStatus",
+               "traits" : {
+                  "smithy.api#documentation" : "The lifecycle state of the subscription.",
+                  "smithy.api#required" : {}
+               }
+            },
+            "deliveryStatusMessage" : {
+               "target" : "com.amazonaws.partnercentralanalytics#DeliveryStatusMessage",
+               "traits" : {
+                  "smithy.api#documentation" : "Additional detail about the delivery status, when available."
+               }
+            },
+            "initialDeliveryProgress" : {
+               "target" : "com.amazonaws.partnercentralanalytics#InitialDeliveryProgress",
+               "traits" : {
+                  "smithy.api#documentation" : "How far the first fill of the dataset's history has progressed. Present only when deliveryState is INITIAL_DELIVERY."
+               }
+            },
+            "kmsKeyArn" : {
+               "target" : "com.amazonaws.partnercentralanalytics#KmsKeyArn",
+               "traits" : {
+                  "smithy.api#required" : {}
+               }
+            },
+            "lastDeliveryTime" : {
+               "target" : "smithy.api#Timestamp",
+               "traits" : {
+                  "smithy.api#documentation" : "When the most recent delivery cycle finished. Absent until a delivery cycle has finished."
+               }
+            },
+            "s3Arn" : {
+               "target" : "com.amazonaws.partnercentralanalytics#S3BucketArn",
+               "traits" : {
+                  "smithy.api#required" : {}
+               }
+            }
+         },
+         "traits" : {
+            "smithy.api#output" : {}
+         },
+         "type" : "structure"
+      },
+      "com.amazonaws.partnercentralanalytics#IdempotentParameterMismatchException" : {
+         "members" : {
+            "message" : {
+               "target" : "smithy.api#String"
+            }
+         },
+         "traits" : {
+            "smithy.api#documentation" : "The supplied clientToken was used on a prior successful request with different parameters.",
+            "smithy.api#error" : "client",
+            "smithy.api#httpError" : 409
+         },
+         "type" : "structure"
+      },
+      "com.amazonaws.partnercentralanalytics#InitialDeliveryProgress" : {
+         "members" : {
+            "daysDelivered" : {
+               "target" : "smithy.api#Integer",
+               "traits" : {
+                  "smithy.api#documentation" : "The number of days of history delivered to your bucket so far. Zero before the first day is delivered.",
+                  "smithy.api#range" : {
+                     "min" : 0
+                  }
+               }
+            },
+            "daysTotal" : {
+               "target" : "smithy.api#Integer",
+               "traits" : {
+                  "smithy.api#documentation" : "The total number of days of history the initial delivery covers, from the dataset's first available date up to the most recent complete day.",
+                  "smithy.api#range" : {
+                     "min" : 0
+                  }
+               }
+            }
+         },
+         "traits" : {
+            "smithy.api#documentation" : "Progress of the initial delivery, which is the first fill of the dataset's history. Present while deliveryState is INITIAL_DELIVERY. Delivery is complete when daysDelivered equals daysTotal."
+         },
+         "type" : "structure"
+      },
+      "com.amazonaws.partnercentralanalytics#InternalServerException" : {
+         "members" : {
+            "message" : {
+               "target" : "smithy.api#String"
+            }
+         },
+         "traits" : {
+            "smithy.api#documentation" : "Thrown when an unexpected error occurs while processing the request",
+            "smithy.api#error" : "server",
+            "smithy.api#httpError" : 500
+         },
+         "type" : "structure"
+      },
+      "com.amazonaws.partnercentralanalytics#KmsKeyAccessException" : {
+         "members" : {
+            "message" : {
+               "target" : "smithy.api#String"
+            }
+         },
+         "traits" : {
+            "smithy.api#documentation" : "The KMS key is not usable by the delivery principal for the destination bucket. Check the key policy.",
+            "smithy.api#error" : "client",
+            "smithy.api#httpError" : 400
+         },
+         "type" : "structure"
+      },
+      "com.amazonaws.partnercentralanalytics#KmsKeyArn" : {
+         "traits" : {
+            "smithy.api#documentation" : "The ARN of a KMS key.",
+            "smithy.api#length" : {
+               "max" : 2048,
+               "min" : 1
+            },
+            "smithy.api#pattern" : "^arn:aws[a-zA-Z-]*:kms:[a-z0-9-]+:[0-9]{12}:key\\/[a-zA-Z0-9-]+$"
+         },
+         "type" : "string"
+      },
+      "com.amazonaws.partnercentralanalytics#ListDataSubscriptions" : {
+         "errors" : [
+            {
+               "target" : "com.amazonaws.partnercentralanalytics#AccessDeniedException"
+            },
+            {
+               "target" : "com.amazonaws.partnercentralanalytics#BadRequestException"
+            },
+            {
+               "target" : "com.amazonaws.partnercentralanalytics#InternalServerException"
+            },
+            {
+               "target" : "com.amazonaws.partnercentralanalytics#TooManyRequestsException"
+            }
+         ],
+         "input" : {
+            "target" : "com.amazonaws.partnercentralanalytics#ListDataSubscriptionsInput"
+         },
+         "output" : {
+            "target" : "com.amazonaws.partnercentralanalytics#ListDataSubscriptionsOutput"
+         },
+         "traits" : {
+            "aws.iam#conditionKeys" : [
+               "partnercentral:Catalog"
+            ],
+            "aws.iam#iamAction" : {
+               "documentation" : "Grants permission to list the data subscriptions owned by the caller"
+            },
+            "smithy.api#documentation" : "Lists the data subscriptions owned by the calling account in the given catalog. Deleted subscriptions are not listed; use GetDataSubscription to retrieve a deleted subscription by its ARN.",
+            "smithy.api#http" : {
+               "code" : 200,
+               "method" : "POST",
+               "uri" : "/ListDataSubscriptions"
+            },
+            "smithy.api#paginated" : {
+               "inputToken" : "nextToken",
+               "items" : "dataSubscriptions",
+               "outputToken" : "nextToken",
+               "pageSize" : "maxResults"
+            },
+            "smithy.api#readonly" : {},
+            "smithy.test#smokeTests" : [
+               {
+                  "expect" : {
+                     "failure" : {}
+                  },
+                  "id" : "ListDataSubscriptionsUnauthorized",
+                  "params" : {
+                     "catalog" : "AWS"
+                  },
+                  "vendorParams" : {
+                     "region" : "us-east-1"
+                  },
+                  "vendorParamsShape" : "aws.test#AwsVendorParams"
+               }
+            ]
+         },
+         "type" : "operation"
+      },
+      "com.amazonaws.partnercentralanalytics#ListDataSubscriptionsInput" : {
+         "members" : {
+            "catalog" : {
+               "target" : "com.amazonaws.partnercentralanalytics#Catalog",
+               "traits" : {
+                  "smithy.api#documentation" : "The catalog whose subscriptions to list.",
+                  "smithy.api#required" : {}
+               }
+            },
+            "maxResults" : {
+               "target" : "smithy.api#Integer",
+               "traits" : {
+                  "smithy.api#documentation" : "The maximum number of subscriptions to return per page.",
+                  "smithy.api#range" : {
+                     "max" : 100,
+                     "min" : 1
+                  }
+               }
+            },
+            "nextToken" : {
+               "target" : "com.amazonaws.partnercentralanalytics#NextToken",
+               "traits" : {
+                  "smithy.api#documentation" : "Opaque pagination token from a previous response."
+               }
+            }
+         },
+         "traits" : {
+            "smithy.api#input" : {}
+         },
+         "type" : "structure"
+      },
+      "com.amazonaws.partnercentralanalytics#ListDataSubscriptionsOutput" : {
+         "members" : {
+            "dataSubscriptions" : {
+               "target" : "com.amazonaws.partnercentralanalytics#DataSubscriptionSummaryList",
+               "traits" : {
+                  "smithy.api#documentation" : "The data subscriptions owned by the caller, as summaries. Empty when the caller has no subscriptions. Call GetDataSubscription for the full detail of an entry.",
+                  "smithy.api#required" : {}
+               }
+            },
+            "nextToken" : {
+               "target" : "com.amazonaws.partnercentralanalytics#NextToken",
+               "traits" : {
+                  "smithy.api#documentation" : "Opaque pagination token to fetch the next page. Absent when no more results exist."
+               }
+            }
+         },
+         "traits" : {
+            "smithy.api#output" : {}
+         },
+         "type" : "structure"
+      },
+      "com.amazonaws.partnercentralanalytics#ListTagsForResource" : {
+         "errors" : [
+            {
+               "target" : "com.amazonaws.partnercentralanalytics#AccessDeniedException"
+            },
+            {
+               "target" : "com.amazonaws.partnercentralanalytics#BadRequestException"
+            },
+            {
+               "target" : "com.amazonaws.partnercentralanalytics#InternalServerException"
+            },
+            {
+               "target" : "com.amazonaws.partnercentralanalytics#ResourceNotFoundException"
+            },
+            {
+               "target" : "com.amazonaws.partnercentralanalytics#TooManyRequestsException"
+            }
+         ],
+         "input" : {
+            "target" : "com.amazonaws.partnercentralanalytics#ListTagsForResourceInput"
+         },
+         "output" : {
+            "target" : "com.amazonaws.partnercentralanalytics#ListTagsForResourceOutput"
+         },
+         "traits" : {
+            "aws.iam#conditionKeys" : [
+               "partnercentral:Catalog"
+            ],
+            "aws.iam#iamAction" : {
+               "documentation" : "Grants permission to list the tags on a data subscription owned by the caller",
+               "resources" : {
+                  "required" : {
+                     "datasubscription" : {}
+                  }
+               }
+            },
+            "smithy.api#documentation" : "Lists the tags on a data subscription owned by the calling account.",
+            "smithy.api#http" : {
+               "code" : 200,
+               "method" : "POST",
+               "uri" : "/ListTagsForResource"
+            },
+            "smithy.api#readonly" : {},
+            "smithy.test#smokeTests" : [
+               {
+                  "expect" : {
+                     "failure" : {}
+                  },
+                  "id" : "ListTagsForResourceUnauthorized",
+                  "params" : {
+                     "catalog" : "AWS",
+                     "resourceArn" : "arn:aws:partnercentral::021234567890:catalog/AWS/ReportingData/Opportunity_V1/DataSubscription/ds-0123456789abcde"
+                  },
+                  "vendorParams" : {
+                     "region" : "us-east-1"
+                  },
+                  "vendorParamsShape" : "aws.test#AwsVendorParams"
+               }
+            ]
+         },
+         "type" : "operation"
+      },
+      "com.amazonaws.partnercentralanalytics#ListTagsForResourceInput" : {
+         "members" : {
+            "catalog" : {
+               "target" : "com.amazonaws.partnercentralanalytics#Catalog",
+               "traits" : {
+                  "smithy.api#documentation" : "The catalog the subscription belongs to.",
+                  "smithy.api#required" : {}
+               }
+            },
+            "resourceArn" : {
+               "target" : "com.amazonaws.partnercentralanalytics#DataSubscriptionIdentifier",
+               "traits" : {
+                  "smithy.api#documentation" : "The ARN of the data subscription.",
+                  "smithy.api#required" : {}
+               }
+            }
+         },
+         "traits" : {
+            "smithy.api#input" : {}
+         },
+         "type" : "structure"
+      },
+      "com.amazonaws.partnercentralanalytics#ListTagsForResourceOutput" : {
+         "members" : {
+            "tags" : {
+               "target" : "com.amazonaws.partnercentralanalytics#TagMap",
+               "traits" : {
+                  "smithy.api#documentation" : "The tags on the subscription.",
+                  "smithy.api#required" : {}
+               }
+            }
+         },
+         "traits" : {
+            "smithy.api#output" : {}
+         },
+         "type" : "structure"
+      },
+      "com.amazonaws.partnercentralanalytics#NextToken" : {
+         "traits" : {
+            "smithy.api#documentation" : "Opaque pagination token.",
+            "smithy.api#length" : {
+               "max" : 2048,
+               "min" : 1
+            },
+            "smithy.api#pattern" : "^[A-Za-z0-9+/=_-]+$"
+         },
+         "type" : "string"
+      },
+      "com.amazonaws.partnercentralanalytics#PartnerCentralAnalytics" : {
+         "operations" : [
+            {
+               "target" : "com.amazonaws.partnercentralanalytics#ListTagsForResource"
+            },
+            {
+               "target" : "com.amazonaws.partnercentralanalytics#TagResource"
+            },
+            {
+               "target" : "com.amazonaws.partnercentralanalytics#UntagResource"
+            }
+         ],
+         "resources" : [
+            {
+               "target" : "com.amazonaws.partnercentralanalytics#DataSubscription"
+            }
+         ],
+         "traits" : {
+            "aws.api#service" : {
+               "arnNamespace" : "partnercentral",
+               "cloudTrailEventSource" : "partnercentral-analytics.amazonaws.com",
+               "endpointPrefix" : "partnercentral-analytics",
+               "sdkId" : "PartnerCentral Analytics"
+            },
+            "aws.api#tagEnabled" : {},
+            "aws.auth#sigv4" : {
+               "name" : "partnercentral"
+            },
+            "aws.endpoints#dualStackOnlyEndpoints" : {},
+            "aws.endpoints#standardRegionalEndpoints" : {},
+            "aws.iam#defineConditionKeys" : {
+               "aws:RequestTag/${TagKey}" : {
+                  "documentation" : "Filters access by the tags that are passed in the request",
+                  "externalDocumentation" : "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-keys.html#condition-keys-requesttag",
+                  "type" : "String"
+               },
+               "aws:ResourceTag/${TagKey}" : {
+                  "documentation" : "Filters access by the tags associated with the resource",
+                  "externalDocumentation" : "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-keys.html#condition-keys-resourcetag",
+                  "type" : "String"
+               },
+               "aws:TagKeys" : {
+                  "documentation" : "Filters access by the tag keys that are passed in the request",
+                  "externalDocumentation" : "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-keys.html#condition-keys-tagkeys",
+                  "type" : "ArrayOfString"
+               },
+               "partnercentral:Catalog" : {
+                  "documentation" : "Filters access by a specific Catalog",
+                  "relativeDocumentation" : "#condition-keys-for-aws-partner-central",
+                  "type" : "String"
+               }
+            },
+            "aws.protocols#restJson1" : {},
+            "smithy.api#cors" : {
+               "additionalExposedHeaders" : [
+                  "x-amzn-requestid",
+                  "x-amzn-errortype",
+                  "x-amzn-errormessage",
+                  "date"
+               ]
+            },
+            "smithy.api#documentation" : "Partner Central Analytics Service",
+            "smithy.api#title" : "Partner Central Analytics API",
+            "smithy.rules#endpointBdd" : {
+               "conditions" : [
+                  {
+                     "argv" : [
+                        {
+                           "ref" : "Endpoint"
+                        }
+                     ],
+                     "fn" : "isSet"
+                  },
+                  {
+                     "argv" : [
+                        {
+                           "ref" : "Region"
+                        }
+                     ],
+                     "fn" : "isSet"
+                  },
+                  {
+                     "argv" : [
+                        {
+                           "ref" : "Region"
+                        }
+                     ],
+                     "assign" : "PartitionResult",
+                     "fn" : "aws.partition"
+                  },
+                  {
+                     "argv" : [
+                        {
+                           "ref" : "UseFIPS"
+                        },
+                        true
+                     ],
+                     "fn" : "booleanEquals"
+                  }
+               ],
+               "nodeCount" : 6,
+               "nodes" : "/////wAAAAH/////AAAAAAAAAAYAAAADAAAAAQAAAAQF9eEFAAAAAgAAAAUF9eEFAAAAAwX14QMF9eEEAAAAAwX14QEF9eEC",
+               "parameters" : {
+                  "Endpoint" : {
+                     "builtIn" : "SDK::Endpoint",
+                     "documentation" : "Override the endpoint used to send this request",
+                     "required" : false,
+                     "type" : "string"
+                  },
+                  "Region" : {
+                     "builtIn" : "AWS::Region",
+                     "documentation" : "The AWS region used to dispatch the request.",
+                     "required" : false,
+                     "type" : "string"
+                  },
+                  "UseFIPS" : {
+                     "builtIn" : "AWS::UseFIPS",
+                     "default" : false,
+                     "documentation" : "When true, send this request to the FIPS-compliant regional endpoint. If the configured endpoint does not have a FIPS compliant endpoint, dispatching the request will return an error.",
+                     "required" : true,
+                     "type" : "boolean"
+                  }
+               },
+               "results" : [
+                  {
+                     "conditions" : [],
+                     "error" : "Invalid Configuration: FIPS and custom endpoint are not supported",
+                     "type" : "error"
+                  },
+                  {
+                     "conditions" : [],
+                     "endpoint" : {
+                        "headers" : {},
+                        "properties" : {},
+                        "url" : {
+                           "ref" : "Endpoint"
+                        }
+                     },
+                     "type" : "endpoint"
+                  },
+                  {
+                     "conditions" : [],
+                     "endpoint" : {
+                        "headers" : {},
+                        "properties" : {},
+                        "url" : "https://partnercentral-analytics-fips.{Region}.{PartitionResult#dualStackDnsSuffix}"
+                     },
+                     "type" : "endpoint"
+                  },
+                  {
+                     "conditions" : [],
+                     "endpoint" : {
+                        "headers" : {},
+                        "properties" : {},
+                        "url" : "https://partnercentral-analytics.{Region}.{PartitionResult#dualStackDnsSuffix}"
+                     },
+                     "type" : "endpoint"
+                  },
+                  {
+                     "conditions" : [],
+                     "error" : "Invalid Configuration: Missing Region",
+                     "type" : "error"
+                  }
+               ],
+               "root" : 2,
+               "version" : "1.1"
+            },
+            "smithy.rules#endpointRuleSet" : {
+               "parameters" : {
+                  "Endpoint" : {
+                     "builtIn" : "SDK::Endpoint",
+                     "documentation" : "Override the endpoint used to send this request",
+                     "required" : false,
+                     "type" : "string"
+                  },
+                  "Region" : {
+                     "builtIn" : "AWS::Region",
+                     "documentation" : "The AWS region used to dispatch the request.",
+                     "required" : false,
+                     "type" : "string"
+                  },
+                  "UseFIPS" : {
+                     "builtIn" : "AWS::UseFIPS",
+                     "default" : false,
+                     "documentation" : "When true, send this request to the FIPS-compliant regional endpoint. If the configured endpoint does not have a FIPS compliant endpoint, dispatching the request will return an error.",
+                     "required" : true,
+                     "type" : "boolean"
+                  }
+               },
+               "rules" : [
+                  {
+                     "conditions" : [
+                        {
+                           "argv" : [
+                              {
+                                 "ref" : "Endpoint"
+                              }
+                           ],
+                           "fn" : "isSet"
+                        }
+                     ],
+                     "rules" : [
+                        {
+                           "conditions" : [
+                              {
+                                 "argv" : [
+                                    {
+                                       "ref" : "UseFIPS"
+                                    },
+                                    true
+                                 ],
+                                 "fn" : "booleanEquals"
+                              }
+                           ],
+                           "error" : "Invalid Configuration: FIPS and custom endpoint are not supported",
+                           "type" : "error"
+                        },
+                        {
+                           "conditions" : [],
+                           "endpoint" : {
+                              "headers" : {},
+                              "properties" : {},
+                              "url" : {
+                                 "ref" : "Endpoint"
+                              }
+                           },
+                           "type" : "endpoint"
+                        }
+                     ],
+                     "type" : "tree"
+                  },
+                  {
+                     "conditions" : [],
+                     "rules" : [
+                        {
+                           "conditions" : [
+                              {
+                                 "argv" : [
+                                    {
+                                       "ref" : "Region"
+                                    }
+                                 ],
+                                 "fn" : "isSet"
+                              }
+                           ],
+                           "rules" : [
+                              {
+                                 "conditions" : [
+                                    {
+                                       "argv" : [
+                                          {
+                                             "ref" : "Region"
+                                          }
+                                       ],
+                                       "assign" : "PartitionResult",
+                                       "fn" : "aws.partition"
+                                    }
+                                 ],
+                                 "rules" : [
+                                    {
+                                       "conditions" : [
+                                          {
+                                             "argv" : [
+                                                {
+                                                   "ref" : "UseFIPS"
+                                                },
+                                                true
+                                             ],
+                                             "fn" : "booleanEquals"
+                                          }
+                                       ],
+                                       "endpoint" : {
+                                          "headers" : {},
+                                          "properties" : {},
+                                          "url" : "https://partnercentral-analytics-fips.{Region}.{PartitionResult#dualStackDnsSuffix}"
+                                       },
+                                       "type" : "endpoint"
+                                    },
+                                    {
+                                       "conditions" : [],
+                                       "endpoint" : {
+                                          "headers" : {},
+                                          "properties" : {},
+                                          "url" : "https://partnercentral-analytics.{Region}.{PartitionResult#dualStackDnsSuffix}"
+                                       },
+                                       "type" : "endpoint"
+                                    }
+                                 ],
+                                 "type" : "tree"
+                              }
+                           ],
+                           "type" : "tree"
+                        },
+                        {
+                           "conditions" : [],
+                           "error" : "Invalid Configuration: Missing Region",
+                           "type" : "error"
+                        }
+                     ],
+                     "type" : "tree"
+                  }
+               ],
+               "version" : "1.0"
+            },
+            "smithy.rules#endpointTests" : {
+               "testCases" : [
+                  {
+                     "documentation" : "For custom endpoint with region not set and fips disabled",
+                     "expect" : {
+                        "endpoint" : {
+                           "url" : "https://example.com"
+                        }
+                     },
+                     "params" : {
+                        "Endpoint" : "https://example.com",
+                        "UseFIPS" : false
+                     }
+                  },
+                  {
+                     "documentation" : "For custom endpoint with fips enabled",
+                     "expect" : {
+                        "error" : "Invalid Configuration: FIPS and custom endpoint are not supported"
+                     },
+                     "params" : {
+                        "Endpoint" : "https://example.com",
+                        "UseFIPS" : true
+                     }
+                  },
+                  {
+                     "documentation" : "For region us-east-1 with FIPS enabled and DualStack enabled",
+                     "expect" : {
+                        "endpoint" : {
+                           "url" : "https://partnercentral-analytics-fips.us-east-1.api.aws"
+                        }
+                     },
+                     "params" : {
+                        "Region" : "us-east-1",
+                        "UseFIPS" : true
+                     }
+                  },
+                  {
+                     "documentation" : "For region us-east-1 with FIPS disabled and DualStack enabled",
+                     "expect" : {
+                        "endpoint" : {
+                           "url" : "https://partnercentral-analytics.us-east-1.api.aws"
+                        }
+                     },
+                     "params" : {
+                        "Region" : "us-east-1",
+                        "UseFIPS" : false
+                     }
+                  },
+                  {
+                     "documentation" : "For region cn-northwest-1 with FIPS enabled and DualStack enabled",
+                     "expect" : {
+                        "endpoint" : {
+                           "url" : "https://partnercentral-analytics-fips.cn-northwest-1.api.amazonwebservices.com.cn"
+                        }
+                     },
+                     "params" : {
+                        "Region" : "cn-northwest-1",
+                        "UseFIPS" : true
+                     }
+                  },
+                  {
+                     "documentation" : "For region cn-northwest-1 with FIPS disabled and DualStack enabled",
+                     "expect" : {
+                        "endpoint" : {
+                           "url" : "https://partnercentral-analytics.cn-northwest-1.api.amazonwebservices.com.cn"
+                        }
+                     },
+                     "params" : {
+                        "Region" : "cn-northwest-1",
+                        "UseFIPS" : false
+                     }
+                  },
+                  {
+                     "documentation" : "For region us-gov-west-1 with FIPS enabled and DualStack enabled",
+                     "expect" : {
+                        "endpoint" : {
+                           "url" : "https://partnercentral-analytics-fips.us-gov-west-1.api.aws"
+                        }
+                     },
+                     "params" : {
+                        "Region" : "us-gov-west-1",
+                        "UseFIPS" : true
+                     }
+                  },
+                  {
+                     "documentation" : "For region us-gov-west-1 with FIPS disabled and DualStack enabled",
+                     "expect" : {
+                        "endpoint" : {
+                           "url" : "https://partnercentral-analytics.us-gov-west-1.api.aws"
+                        }
+                     },
+                     "params" : {
+                        "Region" : "us-gov-west-1",
+                        "UseFIPS" : false
+                     }
+                  },
+                  {
+                     "documentation" : "Missing region",
+                     "expect" : {
+                        "error" : "Invalid Configuration: Missing Region"
+                     }
+                  }
+               ],
+               "version" : "1.0"
+            }
+         },
+         "type" : "service",
+         "version" : "2018-05-10"
+      },
+      "com.amazonaws.partnercentralanalytics#ResourceNotFoundException" : {
+         "members" : {
+            "message" : {
+               "target" : "smithy.api#String"
+            }
+         },
+         "traits" : {
+            "smithy.api#documentation" : "Thrown when the requested resource does not exist",
+            "smithy.api#error" : "client",
+            "smithy.api#httpError" : 404
+         },
+         "type" : "structure"
+      },
+      "com.amazonaws.partnercentralanalytics#S3AccessException" : {
+         "members" : {
+            "message" : {
+               "target" : "smithy.api#String"
+            }
+         },
+         "traits" : {
+            "smithy.api#documentation" : "The destination S3 bucket is not accessible to the delivery principal. Check the bucket policy and ownership.",
+            "smithy.api#error" : "client",
+            "smithy.api#httpError" : 400
+         },
+         "type" : "structure"
+      },
+      "com.amazonaws.partnercentralanalytics#S3BucketArn" : {
+         "traits" : {
+            "smithy.api#documentation" : "The ARN of an S3 bucket.",
+            "smithy.api#length" : {
+               "max" : 2048,
+               "min" : 1
+            },
+            "smithy.api#pattern" : "^arn:aws[a-zA-Z-]*:s3:::[a-z0-9][a-z0-9.\\-]{1,61}[a-z0-9]$"
+         },
+         "type" : "string"
+      },
+      "com.amazonaws.partnercentralanalytics#ServiceQuotaExceededException" : {
+         "members" : {
+            "message" : {
+               "target" : "smithy.api#String"
+            }
+         },
+         "traits" : {
+            "smithy.api#documentation" : "Creating the data subscription would exceed the per-dataset subscription quota for the caller.",
+            "smithy.api#error" : "client",
+            "smithy.api#httpError" : 402
+         },
+         "type" : "structure"
+      },
+      "com.amazonaws.partnercentralanalytics#TagKey" : {
+         "traits" : {
+            "smithy.api#length" : {
+               "max" : 128,
+               "min" : 1
+            }
+         },
+         "type" : "string"
+      },
+      "com.amazonaws.partnercentralanalytics#TagKeyList" : {
+         "member" : {
+            "target" : "com.amazonaws.partnercentralanalytics#TagKey"
+         },
+         "traits" : {
+            "smithy.api#documentation" : "Tag keys to remove on UntagResource.",
+            "smithy.api#length" : {
+               "max" : 50,
+               "min" : 0
+            }
+         },
+         "type" : "list"
+      },
+      "com.amazonaws.partnercentralanalytics#TagMap" : {
+         "key" : {
+            "target" : "com.amazonaws.partnercentralanalytics#TagKey"
+         },
+         "traits" : {
+            "smithy.api#documentation" : "A map of tag keys to tag values. Up to 50 entries; key length 1-128, value length 0-256. Keys beginning with the reserved `aws:` prefix are rejected on write (enforced by the backend).",
+            "smithy.api#length" : {
+               "max" : 50,
+               "min" : 0
+            }
+         },
+         "type" : "map",
+         "value" : {
+            "target" : "com.amazonaws.partnercentralanalytics#TagValue"
+         }
+      },
+      "com.amazonaws.partnercentralanalytics#TagResource" : {
+         "errors" : [
+            {
+               "target" : "com.amazonaws.partnercentralanalytics#AccessDeniedException"
+            },
+            {
+               "target" : "com.amazonaws.partnercentralanalytics#BadRequestException"
+            },
+            {
+               "target" : "com.amazonaws.partnercentralanalytics#InternalServerException"
+            },
+            {
+               "target" : "com.amazonaws.partnercentralanalytics#ResourceNotFoundException"
+            },
+            {
+               "target" : "com.amazonaws.partnercentralanalytics#TooManyRequestsException"
+            }
+         ],
+         "input" : {
+            "target" : "com.amazonaws.partnercentralanalytics#TagResourceInput"
+         },
+         "output" : {
+            "target" : "com.amazonaws.partnercentralanalytics#TagResourceOutput"
+         },
+         "traits" : {
+            "aws.iam#conditionKeys" : [
+               "aws:RequestTag/${TagKey}",
+               "aws:TagKeys",
+               "partnercentral:Catalog"
+            ],
+            "aws.iam#iamAction" : {
+               "documentation" : "Grants permission to add or overwrite tags on a data subscription owned by the caller",
+               "resources" : {
+                  "required" : {
+                     "datasubscription" : {}
+                  }
+               }
+            },
+            "smithy.api#documentation" : "Adds or overwrites tags on a data subscription owned by the calling account.",
+            "smithy.api#http" : {
+               "code" : 200,
+               "method" : "POST",
+               "uri" : "/TagResource"
+            },
+            "smithy.test#smokeTests" : [
+               {
+                  "expect" : {
+                     "failure" : {}
+                  },
+                  "id" : "TagResourceUnauthorized",
+                  "params" : {
+                     "catalog" : "AWS",
+                     "resourceArn" : "arn:aws:partnercentral::021234567890:catalog/AWS/ReportingData/Opportunity_V1/DataSubscription/ds-0123456789abcde",
+                     "tags" : {
+                        "team" : "analytics"
+                     }
+                  },
+                  "vendorParams" : {
+                     "region" : "us-east-1"
+                  },
+                  "vendorParamsShape" : "aws.test#AwsVendorParams"
+               }
+            ]
+         },
+         "type" : "operation"
+      },
+      "com.amazonaws.partnercentralanalytics#TagResourceInput" : {
+         "members" : {
+            "catalog" : {
+               "target" : "com.amazonaws.partnercentralanalytics#Catalog",
+               "traits" : {
+                  "smithy.api#documentation" : "The catalog the subscription belongs to.",
+                  "smithy.api#required" : {}
+               }
+            },
+            "resourceArn" : {
+               "target" : "com.amazonaws.partnercentralanalytics#DataSubscriptionIdentifier",
+               "traits" : {
+                  "smithy.api#documentation" : "The ARN of the data subscription to tag.",
+                  "smithy.api#required" : {}
+               }
+            },
+            "tags" : {
+               "target" : "com.amazonaws.partnercentralanalytics#TagMap",
+               "traits" : {
+                  "smithy.api#documentation" : "The tags to add or overwrite. Up to 50 tags; key length 1-128, value length 0-256; keys beginning with the reserved `aws:` prefix are rejected.",
+                  "smithy.api#required" : {}
+               }
+            }
+         },
+         "traits" : {
+            "smithy.api#input" : {}
+         },
+         "type" : "structure"
+      },
+      "com.amazonaws.partnercentralanalytics#TagResourceOutput" : {
+         "members" : {},
+         "traits" : {
+            "smithy.api#output" : {}
+         },
+         "type" : "structure"
+      },
+      "com.amazonaws.partnercentralanalytics#TagValue" : {
+         "traits" : {
+            "smithy.api#length" : {
+               "max" : 256,
+               "min" : 0
+            }
+         },
+         "type" : "string"
+      },
+      "com.amazonaws.partnercentralanalytics#TooManyRequestsException" : {
+         "members" : {
+            "message" : {
+               "target" : "smithy.api#String"
+            }
+         },
+         "traits" : {
+            "smithy.api#documentation" : "The request was denied due to request throttling. Reduce your request rate and retry with exponential backoff.",
+            "smithy.api#error" : "client",
+            "smithy.api#httpError" : 429
+         },
+         "type" : "structure"
+      },
+      "com.amazonaws.partnercentralanalytics#UntagResource" : {
+         "errors" : [
+            {
+               "target" : "com.amazonaws.partnercentralanalytics#AccessDeniedException"
+            },
+            {
+               "target" : "com.amazonaws.partnercentralanalytics#BadRequestException"
+            },
+            {
+               "target" : "com.amazonaws.partnercentralanalytics#InternalServerException"
+            },
+            {
+               "target" : "com.amazonaws.partnercentralanalytics#ResourceNotFoundException"
+            },
+            {
+               "target" : "com.amazonaws.partnercentralanalytics#TooManyRequestsException"
+            }
+         ],
+         "input" : {
+            "target" : "com.amazonaws.partnercentralanalytics#UntagResourceInput"
+         },
+         "output" : {
+            "target" : "com.amazonaws.partnercentralanalytics#UntagResourceOutput"
+         },
+         "traits" : {
+            "aws.iam#conditionKeys" : [
+               "aws:TagKeys",
+               "partnercentral:Catalog"
+            ],
+            "aws.iam#iamAction" : {
+               "documentation" : "Grants permission to remove tags from a data subscription owned by the caller",
+               "resources" : {
+                  "required" : {
+                     "datasubscription" : {}
+                  }
+               }
+            },
+            "smithy.api#documentation" : "Removes the named tag keys from a data subscription owned by the calling account.",
+            "smithy.api#http" : {
+               "code" : 200,
+               "method" : "POST",
+               "uri" : "/UntagResource"
+            },
+            "smithy.test#smokeTests" : [
+               {
+                  "expect" : {
+                     "failure" : {}
+                  },
+                  "id" : "UntagResourceUnauthorized",
+                  "params" : {
+                     "catalog" : "AWS",
+                     "resourceArn" : "arn:aws:partnercentral::021234567890:catalog/AWS/ReportingData/Opportunity_V1/DataSubscription/ds-0123456789abcde",
+                     "tagKeys" : [
+                        "team"
+                     ]
+                  },
+                  "vendorParams" : {
+                     "region" : "us-east-1"
+                  },
+                  "vendorParamsShape" : "aws.test#AwsVendorParams"
+               }
+            ]
+         },
+         "type" : "operation"
+      },
+      "com.amazonaws.partnercentralanalytics#UntagResourceInput" : {
+         "members" : {
+            "catalog" : {
+               "target" : "com.amazonaws.partnercentralanalytics#Catalog",
+               "traits" : {
+                  "smithy.api#documentation" : "The catalog the subscription belongs to.",
+                  "smithy.api#required" : {}
+               }
+            },
+            "resourceArn" : {
+               "target" : "com.amazonaws.partnercentralanalytics#DataSubscriptionIdentifier",
+               "traits" : {
+                  "smithy.api#documentation" : "The ARN of the data subscription to untag.",
+                  "smithy.api#required" : {}
+               }
+            },
+            "tagKeys" : {
+               "target" : "com.amazonaws.partnercentralanalytics#TagKeyList",
+               "traits" : {
+                  "smithy.api#documentation" : "The tag keys to remove.",
+                  "smithy.api#required" : {}
+               }
+            }
+         },
+         "traits" : {
+            "smithy.api#input" : {}
+         },
+         "type" : "structure"
+      },
+      "com.amazonaws.partnercentralanalytics#UntagResourceOutput" : {
+         "members" : {},
+         "traits" : {
+            "smithy.api#output" : {}
+         },
+         "type" : "structure"
+      }
+   },
+   "smithy" : "2.0"
+}
