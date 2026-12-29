@@ -162,7 +162,63 @@
                "traits" : {
                   "smithy.api#documentation" : "<p>A list of attributes assigned to an account.</p>"
                }
+            },
+            "IdentityConfiguration" : {
+               "target" : "com.amazonaws.redshift#AccountIdentityConfiguration",
+               "traits" : {
+                  "smithy.api#documentation" : "<p>The account-level identity configuration. Account-level settings are the default for provisioned clusters and Redshift Serverless namespaces in the Region that don't override them.</p>"
+               }
             }
+         },
+         "type" : "structure"
+      },
+      "com.amazonaws.redshift#AccountIdentityConfiguration" : {
+         "members" : {
+            "IdentityFederation" : {
+               "target" : "com.amazonaws.redshift#AccountIdentityFederation",
+               "traits" : {
+                  "smithy.api#documentation" : "<p>The account-level identity federation setting, which controls how a TIP for IAM federated user's login is handled.</p>"
+               }
+            },
+            "SystemRolesFederation" : {
+               "target" : "com.amazonaws.redshift#AccountSystemRolesFederation",
+               "traits" : {
+                  "smithy.api#documentation" : "<p>The account-level system roles federation setting, which controls the Amazon Redshift system-defined roles that an identity provider (IdP) group can grant.</p>"
+               }
+            }
+         },
+         "traits" : {
+            "smithy.api#documentation" : "<p>The account-level identity configuration for Amazon Redshift in the current Amazon Web Services Region. These settings are the default for provisioned clusters and Redshift Serverless namespaces in the Region that don't override them.</p>"
+         },
+         "type" : "structure"
+      },
+      "com.amazonaws.redshift#AccountIdentityFederation" : {
+         "members" : {
+            "Mode" : {
+               "target" : "com.amazonaws.redshift#IdentityFederationValue",
+               "traits" : {
+                  "smithy.api#clientOptional" : {},
+                  "smithy.api#documentation" : "<p>The identity federation mode for the account, which determines how a TIP for IAM federated user's login is handled. This is the default mode for provisioned clusters and Redshift Serverless namespaces in the Region that don't override it.</p>\n         <p>Default: <code>DEFAULT</code>\n         </p>\n         <p>Valid values are:</p>\n         <ul>\n            <li>\n               <p>\n                  <code>DEFAULT</code> – Preserves existing IAM role-based access and records the IAM federated user's subject in <a href=\"https://docs.aws.amazon.com/redshift/latest/dg/r_STL_CONNECTION_LOG.html\">STL_CONNECTION_LOG</a>. If the IAM role has no database user, the federated user logs in as the database user with the same name, which is created if it doesn't exist. The login fails if that database user exists but is not enabled for federation. Does not associate IdP groups with database roles.</p>\n            </li>\n            <li>\n               <p>\n                  <code>FEDERATED</code> – Logs the IAM federated user in as the database user with the same name, or creates that user if none exists. Does not associate IdP groups with database roles.</p>\n            </li>\n            <li>\n               <p>\n                  <code>FEDERATED_WITH_GROUPS</code> – Everything in <code>FEDERATED</code>. In addition, associates each IdP group with the existing database role with the same name. Associates a group with a system-defined role only if the system roles federation setting allows it.</p>\n            </li>\n         </ul>",
+                  "smithy.api#required" : {}
+               }
+            }
+         },
+         "traits" : {
+            "smithy.api#documentation" : "<p>The account-level identity federation setting for Amazon Redshift in the current Amazon Web Services Region, which controls how a TIP for IAM federated user's login is handled. This is the default for provisioned clusters and Redshift Serverless namespaces in the Region that don't override it.</p>"
+         },
+         "type" : "structure"
+      },
+      "com.amazonaws.redshift#AccountSystemRolesFederation" : {
+         "members" : {
+            "Roles" : {
+               "target" : "com.amazonaws.redshift#SystemRoleNameList",
+               "traits" : {
+                  "smithy.api#documentation" : "<p>The Amazon Redshift system-defined roles that an identity provider (IdP) group can grant to a TIP for IAM federated user with groups. An empty list means no system-defined roles. For the available roles, see <a href=\"https://docs.aws.amazon.com/redshift/latest/dg/r_roles-default.html\">System-defined roles</a> in the Amazon Redshift Database Developer Guide.</p>\n         <p>Default: no system-defined roles</p>"
+               }
+            }
+         },
+         "traits" : {
+            "smithy.api#documentation" : "<p>The account-level system roles federation setting for Amazon Redshift in the current Amazon Web Services Region, which controls the Amazon Redshift system-defined roles that an identity provider (IdP) group can grant to a TIP for IAM federated user with groups. This is the default for provisioned clusters and Redshift Serverless namespaces in the Region that don't override it.</p>"
          },
          "type" : "structure"
       },
@@ -1443,6 +1499,12 @@
                   "smithy.api#documentation" : "<p>A list of Identity and Access Management (IAM) roles that can be used by the\n            cluster to access other Amazon Web Services services.</p>"
                }
             },
+            "IdentityConfiguration" : {
+               "target" : "com.amazonaws.redshift#IdentityConfiguration",
+               "traits" : {
+                  "smithy.api#documentation" : "<p>The identity configuration of the cluster.</p>"
+               }
+            },
             "IpAddressType" : {
                "target" : "com.amazonaws.redshift#String",
                "traits" : {
@@ -1459,6 +1521,12 @@
                "target" : "com.amazonaws.redshift#String",
                "traits" : {
                   "smithy.api#documentation" : "<p>The status of the lakehouse registration for the cluster. Indicates whether the cluster is successfully registered with Amazon Redshift federated permissions.</p>"
+               }
+            },
+            "LoggingPublishStatus" : {
+               "target" : "com.amazonaws.redshift#LoggingPublishStatus",
+               "traits" : {
+                  "smithy.api#documentation" : "<p>The status of system table publishing for the cluster. This field is present only when system table publishing is configured.</p>"
                }
             },
             "MaintenanceTrackName" : {
@@ -3008,6 +3076,12 @@
                "target" : "com.amazonaws.redshift#IamRoleArnList",
                "traits" : {
                   "smithy.api#documentation" : "<p>A list of Identity and Access Management (IAM) roles that can be used by the\n            cluster to access other Amazon Web Services services. You must supply the IAM roles in their Amazon\n            Resource Name (ARN) format. </p>\n         <p>The maximum number of IAM roles that you can associate is subject to a quota.\n            For more information, go to <a href=\"https://docs.aws.amazon.com/redshift/latest/mgmt/amazon-redshift-limits.html\">Quotas and limits</a>\n            in the <i>Amazon Redshift Cluster Management Guide</i>.</p>"
+               }
+            },
+            "IdentityConfiguration" : {
+               "target" : "com.amazonaws.redshift#IdentityConfiguration",
+               "traits" : {
+                  "smithy.api#documentation" : "<p>The identity configuration for the cluster.</p>"
                }
             },
             "IpAddressType" : {
@@ -6062,7 +6136,7 @@
             "target" : "com.amazonaws.redshift#AccountAttributeList"
          },
          "traits" : {
-            "smithy.api#documentation" : "<p>Returns a list of attributes attached to an account</p>"
+            "smithy.api#documentation" : "<p>Returns the attributes and account-level settings of your Amazon Redshift account, grouped by functional area.</p>"
          },
          "type" : "operation"
       },
@@ -8932,6 +9006,18 @@
                   "smithy.api#documentation" : "<p>The identifier of the cluster on which logging is to be stopped.</p>\n         <p>Example: <code>examplecluster</code>\n         </p>",
                   "smithy.api#required" : {}
                }
+            },
+            "LogDestinationType" : {
+               "target" : "com.amazonaws.redshift#LogDestinationType",
+               "traits" : {
+                  "smithy.api#documentation" : "<p>The log destination type. An enum with possible values of <code>s3</code>, <code>cloudwatch</code>, and <code>s3table</code>. When set to <code>s3table</code>, stops system table publishing. When omitted, the operation disables audit logging.</p>"
+               }
+            },
+            "LogExports" : {
+               "target" : "com.amazonaws.redshift#LogTypeList",
+               "traits" : {
+                  "smithy.api#documentation" : "<p>The collection of log types to stop exporting. When <code>LogDestinationType</code> is <code>s3table</code>, the values are the names of the system tables to stop publishing. Omitting this parameter or passing <code>all</code> stops publishing all system tables.</p>"
+               }
             }
          },
          "traits" : {
@@ -9181,19 +9267,31 @@
             "LogDestinationType" : {
                "target" : "com.amazonaws.redshift#LogDestinationType",
                "traits" : {
-                  "smithy.api#documentation" : "<p>The log destination type. An enum with possible values of <code>s3</code> and <code>cloudwatch</code>.</p>"
+                  "smithy.api#documentation" : "<p>The log destination type. An enum with possible values of <code>s3</code>, <code>cloudwatch</code>, and <code>s3table</code>.</p>"
                }
             },
             "LogExports" : {
                "target" : "com.amazonaws.redshift#LogTypeList",
                "traits" : {
-                  "smithy.api#documentation" : "<p>The collection of exported log types. Possible values are <code>connectionlog</code>, <code>useractivitylog</code>, and <code>userlog</code>.</p>"
+                  "smithy.api#documentation" : "<p>The collection of exported log types. When <code>LogDestinationType</code> is <code>s3</code> or <code>cloudwatch</code>, possible values are <code>connectionlog</code>, <code>useractivitylog</code>, and <code>userlog</code>. When <code>LogDestinationType</code> is <code>s3table</code>, the values are the names of the system tables to publish. Omitting this parameter, passing an empty list, or including the value <code>all</code> publishes all current and future system tables.</p>"
                }
             },
             "S3KeyPrefix" : {
                "target" : "com.amazonaws.redshift#S3KeyPrefixValue",
                "traits" : {
                   "smithy.api#documentation" : "<p>The prefix applied to the log file names.</p>\n         <p>Valid characters are any letter from any language, any whitespace character, any numeric character, and the following characters: \n            underscore (<code>_</code>), period (<code>.</code>), colon (<code>:</code>), slash (<code>/</code>), equal (<code>=</code>), plus (<code>+</code>), backslash (<code>\\</code>),\n            hyphen (<code>-</code>), at symbol (<code>@</code>).</p>"
+               }
+            },
+            "S3TableGranularity" : {
+               "target" : "com.amazonaws.redshift#String",
+               "traits" : {
+                  "smithy.api#documentation" : "<p>The scope of system table publishing. Valid values are <code>cluster</code> and <code>account</code>. A value of <code>cluster</code> scopes publishing to the individual cluster. A value of <code>account</code> scopes publishing to the Amazon Web Services account. This parameter is valid only when <code>LogDestinationType</code> is <code>s3table</code>.</p>"
+               }
+            },
+            "S3TableKmsKeyId" : {
+               "target" : "com.amazonaws.redshift#String",
+               "traits" : {
+                  "smithy.api#documentation" : "<p>The identifier of a customer managed KMS key used to encrypt the S3 tables. This parameter is valid only when <code>LogDestinationType</code> is <code>s3table</code>.</p>"
                }
             }
          },
@@ -10721,6 +10819,69 @@
          },
          "type" : "string"
       },
+      "com.amazonaws.redshift#IdentityConfiguration" : {
+         "members" : {
+            "IdentityFederation" : {
+               "target" : "com.amazonaws.redshift#IdentityFederationSetting",
+               "traits" : {
+                  "smithy.api#documentation" : "<p>The identity federation setting for the cluster, which controls how a TIP for IAM federated user's login is handled.</p>"
+               }
+            },
+            "SystemRolesFederation" : {
+               "target" : "com.amazonaws.redshift#SystemRolesFederationSetting",
+               "traits" : {
+                  "smithy.api#documentation" : "<p>The system roles federation setting for the cluster, which controls the Amazon Redshift system-defined roles that an identity provider (IdP) group can grant.</p>"
+               }
+            }
+         },
+         "traits" : {
+            "smithy.api#documentation" : "<p>The identity configuration of a cluster.</p>"
+         },
+         "type" : "structure"
+      },
+      "com.amazonaws.redshift#IdentityFederationSetting" : {
+         "members" : {
+            "Inherited" : {
+               "target" : "com.amazonaws.redshift#BooleanOptional",
+               "traits" : {
+                  "smithy.api#documentation" : "<p>Whether the identity federation mode is inherited from the account. If <code>false</code>, the account-level mode is overridden for this cluster.</p>"
+               }
+            },
+            "Mode" : {
+               "target" : "com.amazonaws.redshift#IdentityFederationValue",
+               "traits" : {
+                  "smithy.api#documentation" : "<p>The identity federation mode for the cluster, which determines how a TIP for IAM federated user's login is handled.</p>\n         <p>Valid values are:</p>\n         <ul>\n            <li>\n               <p>\n                  <code>DEFAULT</code> – Preserves existing IAM role-based access and records the IAM federated user's subject in <a href=\"https://docs.aws.amazon.com/redshift/latest/dg/r_STL_CONNECTION_LOG.html\">STL_CONNECTION_LOG</a>. If the IAM role has no database user, the federated user logs in as the database user with the same name, which is created if it doesn't exist. The login fails if that database user exists but is not enabled for federation. Does not associate IdP groups with database roles.</p>\n            </li>\n            <li>\n               <p>\n                  <code>FEDERATED</code> – Logs the IAM federated user in as the database user with the same name, or creates that user if none exists. Does not associate IdP groups with database roles.</p>\n            </li>\n            <li>\n               <p>\n                  <code>FEDERATED_WITH_GROUPS</code> – Everything in <code>FEDERATED</code>. In addition, associates each IdP group with the existing database role with the same name. Associates a group with a system-defined role only if the system roles federation setting allows it.</p>\n            </li>\n         </ul>"
+               }
+            }
+         },
+         "traits" : {
+            "smithy.api#documentation" : "<p>The identity federation setting for a cluster, which controls how a TIP for IAM federated user's login is handled, and whether it is inherited from the account.</p>"
+         },
+         "type" : "structure"
+      },
+      "com.amazonaws.redshift#IdentityFederationValue" : {
+         "members" : {
+            "DEFAULT" : {
+               "target" : "smithy.api#Unit",
+               "traits" : {
+                  "smithy.api#enumValue" : "DEFAULT"
+               }
+            },
+            "FEDERATED" : {
+               "target" : "smithy.api#Unit",
+               "traits" : {
+                  "smithy.api#enumValue" : "FEDERATED"
+               }
+            },
+            "FEDERATED_WITH_GROUPS" : {
+               "target" : "smithy.api#Unit",
+               "traits" : {
+                  "smithy.api#enumValue" : "FEDERATED_WITH_GROUPS"
+               }
+            }
+         },
+         "type" : "enum"
+      },
       "com.amazonaws.redshift#IdentityNamespaceString" : {
          "traits" : {
             "smithy.api#length" : {
@@ -11963,6 +12124,12 @@
                "traits" : {
                   "smithy.api#enumValue" : "s3"
                }
+            },
+            "S3TABLE" : {
+               "target" : "smithy.api#Unit",
+               "traits" : {
+                  "smithy.api#enumValue" : "s3table"
+               }
             }
          },
          "type" : "enum"
@@ -11972,6 +12139,20 @@
             "target" : "com.amazonaws.redshift#String"
          },
          "type" : "list"
+      },
+      "com.amazonaws.redshift#LoggingPublishStatus" : {
+         "members" : {
+            "S3Tables" : {
+               "target" : "com.amazonaws.redshift#S3TablePublishStatus",
+               "traits" : {
+                  "smithy.api#documentation" : "<p>The status of system table publishing to S3 Tables.</p>"
+               }
+            }
+         },
+         "traits" : {
+            "smithy.api#documentation" : "<p>Describes the system table publishing status for a cluster.</p>"
+         },
+         "type" : "structure"
       },
       "com.amazonaws.redshift#LoggingStatus" : {
          "members" : {
@@ -12002,13 +12183,13 @@
             "LogDestinationType" : {
                "target" : "com.amazonaws.redshift#LogDestinationType",
                "traits" : {
-                  "smithy.api#documentation" : "<p>The log destination type. An enum with possible values of <code>s3</code> and <code>cloudwatch</code>.</p>"
+                  "smithy.api#documentation" : "<p>The log destination type. An enum with possible values of <code>s3</code>, <code>cloudwatch</code>, and <code>s3table</code>.</p>"
                }
             },
             "LogExports" : {
                "target" : "com.amazonaws.redshift#LogTypeList",
                "traits" : {
-                  "smithy.api#documentation" : "<p>The collection of exported log types. Possible values are <code>connectionlog</code>, <code>useractivitylog</code>, and \n            <code>userlog</code>.</p>"
+                  "smithy.api#documentation" : "<p>The collection of exported log types. When <code>LogDestinationType</code> is <code>s3</code> or <code>cloudwatch</code>, possible values are <code>connectionlog</code>, <code>useractivitylog</code>, and \n            <code>userlog</code>. When <code>LogDestinationType</code> is <code>s3table</code>, the values are the names of the system tables being published.</p>"
                }
             },
             "LoggingEnabled" : {
@@ -12021,6 +12202,12 @@
                "target" : "com.amazonaws.redshift#S3KeyPrefixValue",
                "traits" : {
                   "smithy.api#documentation" : "<p>The prefix applied to the log file names.</p>"
+               }
+            },
+            "S3Tables" : {
+               "target" : "com.amazonaws.redshift#S3TablePublishStatus",
+               "traits" : {
+                  "smithy.api#documentation" : "<p>The status of system table publishing to S3 Tables. This field is populated only when system table publishing is active.</p>"
                }
             }
          },
@@ -12077,6 +12264,56 @@
             }
          },
          "type" : "enum"
+      },
+      "com.amazonaws.redshift#ModifyAccountAttributes" : {
+         "errors" : [
+            {
+               "target" : "com.amazonaws.redshift#UnauthorizedOperation"
+            },
+            {
+               "target" : "com.amazonaws.redshift#UnsupportedOperationFault"
+            }
+         ],
+         "input" : {
+            "target" : "com.amazonaws.redshift#ModifyAccountAttributesMessage"
+         },
+         "output" : {
+            "target" : "com.amazonaws.redshift#ModifyAccountAttributesResult"
+         },
+         "traits" : {
+            "smithy.api#documentation" : "<p>Modifies the account-level settings for Amazon Redshift in the current Amazon Web Services Region. Account-level settings are the default for provisioned clusters and Redshift Serverless namespaces in the Region that don't override them.</p>"
+         },
+         "type" : "operation"
+      },
+      "com.amazonaws.redshift#ModifyAccountAttributesMessage" : {
+         "members" : {
+            "IdentityConfiguration" : {
+               "target" : "com.amazonaws.redshift#AccountIdentityConfiguration",
+               "traits" : {
+                  "smithy.api#documentation" : "<p>The identity configuration to apply to the account.</p>"
+               }
+            }
+         },
+         "traits" : {
+            "smithy.api#documentation" : "<p>The account-level settings to change.</p>",
+            "smithy.api#input" : {}
+         },
+         "type" : "structure"
+      },
+      "com.amazonaws.redshift#ModifyAccountAttributesResult" : {
+         "members" : {
+            "IdentityConfiguration" : {
+               "target" : "com.amazonaws.redshift#AccountIdentityConfiguration",
+               "traits" : {
+                  "smithy.api#documentation" : "<p>The account's identity configuration after the change.</p>"
+               }
+            }
+         },
+         "traits" : {
+            "smithy.api#documentation" : "<p>The account-level settings after the change.</p>",
+            "smithy.api#output" : {}
+         },
+         "type" : "structure"
       },
       "com.amazonaws.redshift#ModifyAquaConfiguration" : {
          "errors" : [
@@ -12580,6 +12817,12 @@
                "target" : "com.amazonaws.redshift#String",
                "traits" : {
                   "smithy.api#documentation" : "<p>Specifies the name of the HSM configuration that contains the information the\n            Amazon Redshift cluster can use to retrieve and store keys in an HSM.</p>"
+               }
+            },
+            "IdentityConfiguration" : {
+               "target" : "com.amazonaws.redshift#IdentityConfiguration",
+               "traits" : {
+                  "smithy.api#documentation" : "<p>The identity configuration for the cluster.</p>"
                }
             },
             "IpAddressType" : {
@@ -15493,6 +15736,9 @@
                "target" : "com.amazonaws.redshift#ListRecommendations"
             },
             {
+               "target" : "com.amazonaws.redshift#ModifyAccountAttributes"
+            },
+            {
                "target" : "com.amazonaws.redshift#ModifyAquaConfiguration"
             },
             {
@@ -18020,6 +18266,12 @@
                   "smithy.api#documentation" : "<p>A list of Identity and Access Management (IAM) roles that can be used by the\n            cluster to access other Amazon Web Services services. You must supply the IAM roles in their Amazon\n            Resource Name (ARN) format. </p>\n         <p>The maximum number of IAM roles that you can associate is subject to a quota.\n            For more information, go to <a href=\"https://docs.aws.amazon.com/redshift/latest/mgmt/amazon-redshift-limits.html\">Quotas and limits</a>\n            in the <i>Amazon Redshift Cluster Management Guide</i>.</p>"
                }
             },
+            "IdentityConfiguration" : {
+               "target" : "com.amazonaws.redshift#IdentityConfiguration",
+               "traits" : {
+                  "smithy.api#documentation" : "<p>The identity configuration for the restored cluster.</p>"
+               }
+            },
             "IpAddressType" : {
                "target" : "com.amazonaws.redshift#String",
                "traits" : {
@@ -18706,6 +18958,53 @@
             "smithy.api#pattern" : "^[\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*$"
          },
          "type" : "string"
+      },
+      "com.amazonaws.redshift#S3TableLastIngestionTimeMap" : {
+         "key" : {
+            "target" : "com.amazonaws.redshift#String"
+         },
+         "type" : "map",
+         "value" : {
+            "target" : "com.amazonaws.redshift#String"
+         }
+      },
+      "com.amazonaws.redshift#S3TablePublishStatus" : {
+         "members" : {
+            "EnabledAll" : {
+               "target" : "com.amazonaws.redshift#BooleanOptional",
+               "traits" : {
+                  "smithy.api#documentation" : "<p>\n            <code>true</code> if the cluster is enrolled in all current and future system tables rather than an explicit subset.</p>"
+               }
+            },
+            "LastIngestionTimes" : {
+               "target" : "com.amazonaws.redshift#S3TableLastIngestionTimeMap",
+               "traits" : {
+                  "smithy.api#documentation" : "<p>A map whose keys are the names of the published system tables and whose values are the time each table last received data. Use this to judge data freshness.</p>"
+               }
+            },
+            "S3TableGranularity" : {
+               "target" : "com.amazonaws.redshift#String",
+               "traits" : {
+                  "smithy.api#documentation" : "<p>The scope of system table publishing in effect. Possible values are <code>cluster</code> and <code>account</code>.</p>"
+               }
+            },
+            "S3TableNamespace" : {
+               "target" : "com.amazonaws.redshift#String",
+               "traits" : {
+                  "smithy.api#documentation" : "<p>The namespace in the S3 table bucket that holds the published tables.</p>"
+               }
+            },
+            "S3Tables" : {
+               "target" : "com.amazonaws.redshift#LogTypeList",
+               "traits" : {
+                  "smithy.api#documentation" : "<p>The system tables currently being published.</p>"
+               }
+            }
+         },
+         "traits" : {
+            "smithy.api#documentation" : "<p>Describes the status of system table publishing to S3 Tables for a cluster.</p>"
+         },
+         "type" : "structure"
       },
       "com.amazonaws.redshift#SNSInvalidTopicFault" : {
          "members" : {
@@ -20127,6 +20426,52 @@
             }
          },
          "type" : "list"
+      },
+      "com.amazonaws.redshift#SystemRoleName" : {
+         "traits" : {
+            "smithy.api#documentation" : "<p>An Amazon Redshift system-defined role name.</p>",
+            "smithy.api#length" : {
+               "max" : 64,
+               "min" : 1
+            }
+         },
+         "type" : "string"
+      },
+      "com.amazonaws.redshift#SystemRoleNameList" : {
+         "member" : {
+            "target" : "com.amazonaws.redshift#SystemRoleName",
+            "traits" : {
+               "smithy.api#xmlName" : "SystemRoleName"
+            }
+         },
+         "traits" : {
+            "smithy.api#documentation" : "<p>The Amazon Redshift system-defined roles that an identity provider (IdP) group can grant to a TIP for IAM federated user with groups.</p>",
+            "smithy.api#length" : {
+               "max" : 20,
+               "min" : 0
+            }
+         },
+         "type" : "list"
+      },
+      "com.amazonaws.redshift#SystemRolesFederationSetting" : {
+         "members" : {
+            "Inherited" : {
+               "target" : "com.amazonaws.redshift#BooleanOptional",
+               "traits" : {
+                  "smithy.api#documentation" : "<p>Whether the system roles federation setting is inherited from the account. If <code>false</code>, the account-level setting is overridden for this cluster.</p>"
+               }
+            },
+            "Roles" : {
+               "target" : "com.amazonaws.redshift#SystemRoleNameList",
+               "traits" : {
+                  "smithy.api#documentation" : "<p>The Amazon Redshift system-defined roles that an IdP group can grant to a TIP for IAM federated user with groups. An empty list means no system-defined roles. For the available roles, see <a href=\"https://docs.aws.amazon.com/redshift/latest/dg/r_roles-default.html\">System-defined roles</a> in the Amazon Redshift Database Developer Guide.</p>"
+               }
+            }
+         },
+         "traits" : {
+            "smithy.api#documentation" : "<p>The system roles federation setting for a cluster, which controls the Amazon Redshift system-defined roles that an identity provider (IdP) group can grant to a TIP for IAM federated user with groups, and whether it is inherited from the account.</p>"
+         },
+         "type" : "structure"
       },
       "com.amazonaws.redshift#TStamp" : {
          "type" : "timestamp"
