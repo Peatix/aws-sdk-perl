@@ -1,0 +1,3516 @@
+{
+   "shapes" : {
+      "com.amazonaws.kiroadmin#AccessDeniedException" : {
+         "members" : {
+            "message" : {
+               "target" : "smithy.api#String",
+               "traits" : {
+                  "smithy.api#documentation" : "A description of the error.",
+                  "smithy.api#required" : {}
+               }
+            }
+         },
+         "traits" : {
+            "smithy.api#documentation" : "You don't have sufficient access to perform this action.\n",
+            "smithy.api#error" : "client",
+            "smithy.api#httpError" : 403
+         },
+         "type" : "structure"
+      },
+      "com.amazonaws.kiroadmin#AssignmentCategory" : {
+         "members" : {
+            "CREDIT_POOL" : {
+               "target" : "smithy.api#Unit",
+               "traits" : {
+                  "smithy.api#documentation" : "A user or group in your account's credit pool.",
+                  "smithy.api#enumValue" : "CREDIT_POOL"
+               }
+            },
+            "SUBSCRIPTION" : {
+               "target" : "smithy.api#Unit",
+               "traits" : {
+                  "smithy.api#documentation" : "A user or group subscribed to a Kiro tier.",
+                  "smithy.api#enumValue" : "SUBSCRIPTION"
+               }
+            }
+         },
+         "traits" : {
+            "smithy.api#documentation" : "A category of assignment.\n\n- `SUBSCRIPTION` - A user or group subscribed to a Kiro tier.\n- `CREDIT_POOL` - A user or group in your account's credit pool."
+         },
+         "type" : "enum"
+      },
+      "com.amazonaws.kiroadmin#AssignmentOperations" : {
+         "operations" : [
+            {
+               "target" : "com.amazonaws.kiroadmin#CreateAssignment"
+            },
+            {
+               "target" : "com.amazonaws.kiroadmin#DeleteAssignment"
+            },
+            {
+               "target" : "com.amazonaws.kiroadmin#ListAssignments"
+            },
+            {
+               "target" : "com.amazonaws.kiroadmin#UpdateAssignment"
+            }
+         ],
+         "type" : "resource"
+      },
+      "com.amazonaws.kiroadmin#AssignmentSummary" : {
+         "members" : {
+            "createdAt" : {
+               "target" : "smithy.api#Timestamp",
+               "traits" : {
+                  "smithy.api#documentation" : "The date and time when the assignment was created. Absent for credit pool assignments and for\nsubscriptions that have no recorded creation time."
+               }
+            },
+            "expiresAt" : {
+               "target" : "smithy.api#Timestamp",
+               "traits" : {
+                  "smithy.api#documentation" : "The date and time when the subscription ends. Present only for a cancelled subscription, which is removed\nafter this time. Absent for active subscriptions and for credit pool assignments."
+               }
+            },
+            "principalId" : {
+               "target" : "com.amazonaws.kiroadmin#PrincipalId",
+               "traits" : {
+                  "smithy.api#documentation" : "The ID of the user or group.",
+                  "smithy.api#required" : {}
+               }
+            },
+            "principalType" : {
+               "target" : "com.amazonaws.kiroadmin#PrincipalType",
+               "traits" : {
+                  "smithy.api#documentation" : "Whether `principalId` is a user or a group.",
+                  "smithy.api#required" : {}
+               }
+            },
+            "scheduledChangeAt" : {
+               "target" : "smithy.api#Timestamp",
+               "traits" : {
+                  "smithy.api#documentation" : "The date and time when the scheduled tier change takes effect. Present only together with\n`scheduledSubscriptionType`, so absent for credit pool assignments."
+               }
+            },
+            "scheduledSubscriptionType" : {
+               "target" : "com.amazonaws.kiroadmin#SubscriptionType",
+               "traits" : {
+                  "smithy.api#documentation" : "The subscription tier the user or group is scheduled to change to, at `scheduledChangeAt`. Absent when no\nchange is scheduled, when the new tier is not a Kiro subscription tier, and for credit pool assignments."
+               }
+            },
+            "subscriptionType" : {
+               "target" : "com.amazonaws.kiroadmin#SubscriptionType",
+               "traits" : {
+                  "smithy.api#documentation" : "The subscription tier the user or group is assigned to, or `CREDIT_POOL`.",
+                  "smithy.api#required" : {}
+               }
+            }
+         },
+         "traits" : {
+            "smithy.api#documentation" : "A user or group assigned to a Kiro subscription tier or to the credit pool."
+         },
+         "type" : "structure"
+      },
+      "com.amazonaws.kiroadmin#AssignmentSummaryList" : {
+         "member" : {
+            "target" : "com.amazonaws.kiroadmin#AssignmentSummary"
+         },
+         "type" : "list"
+      },
+      "com.amazonaws.kiroadmin#AssignmentType" : {
+         "members" : {
+            "ASSIGN_PRINCIPAL" : {
+               "target" : "smithy.api#Unit",
+               "traits" : {
+                  "smithy.api#documentation" : "Subscribes a user or group, or adds them to the credit pool.",
+                  "smithy.api#enumValue" : "ASSIGN_PRINCIPAL"
+               }
+            },
+            "CREATE_POOL" : {
+               "target" : "smithy.api#Unit",
+               "traits" : {
+                  "smithy.api#documentation" : "Creates the credit pool. Use with `subscriptionType` set to `CREDIT_POOL`, and don't specify a user or group.",
+                  "smithy.api#enumValue" : "CREATE_POOL"
+               }
+            }
+         },
+         "traits" : {
+            "smithy.api#documentation" : "The type of a CreateAssignment request."
+         },
+         "type" : "enum"
+      },
+      "com.amazonaws.kiroadmin#Base64EncodedPaginationToken" : {
+         "traits" : {
+            "smithy.api#length" : {
+               "max" : 2048,
+               "min" : 1
+            },
+            "smithy.api#pattern" : "^(?:[A-Za-z0-9\\+/\\-_]{4})*(?:[A-Za-z0-9\\+/\\-_]{2}\\=\\=|[A-Za-z0-9\\+/\\-_]{3}\\=)?$"
+         },
+         "type" : "string"
+      },
+      "com.amazonaws.kiroadmin#BatchDescribeErrorCode" : {
+         "members" : {
+            "INTERNAL_FAILURE" : {
+               "target" : "smithy.api#Unit",
+               "traits" : {
+                  "smithy.api#documentation" : "The user or group couldn't be described this time. Retry the request for this ID.",
+                  "smithy.api#enumValue" : "INTERNAL_FAILURE"
+               }
+            },
+            "NOT_FOUND" : {
+               "target" : "smithy.api#Unit",
+               "traits" : {
+                  "smithy.api#documentation" : "The external identity provider has no user or group with this ID. Retrying won't help.",
+                  "smithy.api#enumValue" : "NOT_FOUND"
+               }
+            }
+         },
+         "traits" : {
+            "smithy.api#documentation" : "Why a user or group ID in a batch describe request wasn't described."
+         },
+         "type" : "enum"
+      },
+      "com.amazonaws.kiroadmin#BatchDescribeErrorMessage" : {
+         "traits" : {
+            "smithy.api#documentation" : "A description of why a user or group ID wasn't described.",
+            "smithy.api#length" : {
+               "max" : 1024,
+               "min" : 1
+            }
+         },
+         "type" : "string"
+      },
+      "com.amazonaws.kiroadmin#BatchDescribeGroups" : {
+         "errors" : [
+            {
+               "target" : "com.amazonaws.kiroadmin#AccessDeniedException"
+            },
+            {
+               "target" : "com.amazonaws.kiroadmin#InternalServerException"
+            },
+            {
+               "target" : "com.amazonaws.kiroadmin#ResourceNotFoundException"
+            },
+            {
+               "target" : "com.amazonaws.kiroadmin#ThrottlingException"
+            },
+            {
+               "target" : "com.amazonaws.kiroadmin#ValidationException"
+            }
+         ],
+         "input" : {
+            "target" : "com.amazonaws.kiroadmin#BatchDescribeGroupsRequest"
+         },
+         "output" : {
+            "target" : "com.amazonaws.kiroadmin#BatchDescribeGroupsResponse"
+         },
+         "traits" : {
+            "smithy.api#documentation" : "Returns details for up to 50 groups in the external identity provider connected to your Kiro profile.",
+            "smithy.api#idempotent" : {}
+         },
+         "type" : "operation"
+      },
+      "com.amazonaws.kiroadmin#BatchDescribeGroupsError" : {
+         "members" : {
+            "code" : {
+               "target" : "com.amazonaws.kiroadmin#BatchDescribeErrorCode",
+               "traits" : {
+                  "smithy.api#documentation" : "Why the group wasn't described. `NOT_FOUND` means the external identity provider has no group with this ID.\n`INTERNAL_FAILURE` means the group couldn't be described this time; retry the request for this ID.",
+                  "smithy.api#required" : {}
+               }
+            },
+            "groupId" : {
+               "target" : "com.amazonaws.kiroadmin#ExternalId",
+               "traits" : {
+                  "smithy.api#documentation" : "The requested group ID.",
+                  "smithy.api#required" : {}
+               }
+            },
+            "message" : {
+               "target" : "com.amazonaws.kiroadmin#BatchDescribeErrorMessage",
+               "traits" : {
+                  "smithy.api#documentation" : "A description of why the group wasn't described.",
+                  "smithy.api#required" : {}
+               }
+            }
+         },
+         "traits" : {
+            "smithy.api#documentation" : "A requested group ID that wasn't described."
+         },
+         "type" : "structure"
+      },
+      "com.amazonaws.kiroadmin#BatchDescribeGroupsErrors" : {
+         "member" : {
+            "target" : "com.amazonaws.kiroadmin#BatchDescribeGroupsError"
+         },
+         "traits" : {
+            "smithy.api#documentation" : "The group IDs that weren't described.",
+            "smithy.api#length" : {
+               "max" : 50
+            }
+         },
+         "type" : "list"
+      },
+      "com.amazonaws.kiroadmin#BatchDescribeGroupsRequest" : {
+         "members" : {
+            "groupIds" : {
+               "target" : "com.amazonaws.kiroadmin#ExternalIds",
+               "traits" : {
+                  "smithy.api#documentation" : "The IDs of the groups to describe, up to 50.",
+                  "smithy.api#length" : {
+                     "max" : 50
+                  },
+                  "smithy.api#required" : {}
+               }
+            },
+            "profileArn" : {
+               "target" : "com.amazonaws.kiroadmin#ProfileArn",
+               "traits" : {
+                  "smithy.api#documentation" : "The Amazon Resource Name (ARN) of your Kiro profile.",
+                  "smithy.api#required" : {}
+               }
+            }
+         },
+         "traits" : {
+            "smithy.api#input" : {}
+         },
+         "type" : "structure"
+      },
+      "com.amazonaws.kiroadmin#BatchDescribeGroupsResponse" : {
+         "members" : {
+            "errors" : {
+               "target" : "com.amazonaws.kiroadmin#BatchDescribeGroupsErrors",
+               "traits" : {
+                  "smithy.api#documentation" : "The requested group IDs that weren't described, one entry for each ID with the reason. Each requested ID is\nin either `groups` or `errors`. Empty when every group was described."
+               }
+            },
+            "groups" : {
+               "target" : "com.amazonaws.kiroadmin#Groups",
+               "traits" : {
+                  "smithy.api#documentation" : "The groups that were found.",
+                  "smithy.api#required" : {}
+               }
+            }
+         },
+         "traits" : {
+            "smithy.api#output" : {}
+         },
+         "type" : "structure"
+      },
+      "com.amazonaws.kiroadmin#BatchDescribeUsers" : {
+         "errors" : [
+            {
+               "target" : "com.amazonaws.kiroadmin#AccessDeniedException"
+            },
+            {
+               "target" : "com.amazonaws.kiroadmin#InternalServerException"
+            },
+            {
+               "target" : "com.amazonaws.kiroadmin#ResourceNotFoundException"
+            },
+            {
+               "target" : "com.amazonaws.kiroadmin#ThrottlingException"
+            },
+            {
+               "target" : "com.amazonaws.kiroadmin#ValidationException"
+            }
+         ],
+         "input" : {
+            "target" : "com.amazonaws.kiroadmin#BatchDescribeUsersRequest"
+         },
+         "output" : {
+            "target" : "com.amazonaws.kiroadmin#BatchDescribeUsersResponse"
+         },
+         "traits" : {
+            "smithy.api#documentation" : "Returns details for up to 50 users in the external identity provider connected to your Kiro profile.",
+            "smithy.api#idempotent" : {}
+         },
+         "type" : "operation"
+      },
+      "com.amazonaws.kiroadmin#BatchDescribeUsersError" : {
+         "members" : {
+            "code" : {
+               "target" : "com.amazonaws.kiroadmin#BatchDescribeErrorCode",
+               "traits" : {
+                  "smithy.api#documentation" : "Why the user wasn't described. `NOT_FOUND` means the external identity provider has no user with this ID.\n`INTERNAL_FAILURE` means the user couldn't be described this time; retry the request for this ID.",
+                  "smithy.api#required" : {}
+               }
+            },
+            "message" : {
+               "target" : "com.amazonaws.kiroadmin#BatchDescribeErrorMessage",
+               "traits" : {
+                  "smithy.api#documentation" : "A description of why the user wasn't described.",
+                  "smithy.api#required" : {}
+               }
+            },
+            "userId" : {
+               "target" : "com.amazonaws.kiroadmin#ExternalId",
+               "traits" : {
+                  "smithy.api#documentation" : "The requested user ID.",
+                  "smithy.api#required" : {}
+               }
+            }
+         },
+         "traits" : {
+            "smithy.api#documentation" : "A requested user ID that wasn't described."
+         },
+         "type" : "structure"
+      },
+      "com.amazonaws.kiroadmin#BatchDescribeUsersErrors" : {
+         "member" : {
+            "target" : "com.amazonaws.kiroadmin#BatchDescribeUsersError"
+         },
+         "traits" : {
+            "smithy.api#documentation" : "The user IDs that weren't described.",
+            "smithy.api#length" : {
+               "max" : 50
+            }
+         },
+         "type" : "list"
+      },
+      "com.amazonaws.kiroadmin#BatchDescribeUsersRequest" : {
+         "members" : {
+            "profileArn" : {
+               "target" : "com.amazonaws.kiroadmin#ProfileArn",
+               "traits" : {
+                  "smithy.api#documentation" : "The Amazon Resource Name (ARN) of your Kiro profile.",
+                  "smithy.api#required" : {}
+               }
+            },
+            "userIds" : {
+               "target" : "com.amazonaws.kiroadmin#ExternalIds",
+               "traits" : {
+                  "smithy.api#documentation" : "The IDs of the users to describe, up to 50.",
+                  "smithy.api#length" : {
+                     "max" : 50
+                  },
+                  "smithy.api#required" : {}
+               }
+            }
+         },
+         "traits" : {
+            "smithy.api#input" : {}
+         },
+         "type" : "structure"
+      },
+      "com.amazonaws.kiroadmin#BatchDescribeUsersResponse" : {
+         "members" : {
+            "errors" : {
+               "target" : "com.amazonaws.kiroadmin#BatchDescribeUsersErrors",
+               "traits" : {
+                  "smithy.api#documentation" : "The requested user IDs that weren't described, one entry for each ID with the reason. Each requested ID is\nin either `users` or `errors`. Empty when every user was described."
+               }
+            },
+            "users" : {
+               "target" : "com.amazonaws.kiroadmin#Users",
+               "traits" : {
+                  "smithy.api#documentation" : "The users that were found.",
+                  "smithy.api#required" : {}
+               }
+            }
+         },
+         "traits" : {
+            "smithy.api#output" : {}
+         },
+         "type" : "structure"
+      },
+      "com.amazonaws.kiroadmin#ClaimKey" : {
+         "traits" : {
+            "smithy.api#length" : {
+               "max" : 100,
+               "min" : 1
+            },
+            "smithy.api#sensitive" : {}
+         },
+         "type" : "string"
+      },
+      "com.amazonaws.kiroadmin#ClientId" : {
+         "traits" : {
+            "smithy.api#documentation" : "The client ID of the application registered for Kiro in the identity provider.",
+            "smithy.api#length" : {
+               "max" : 255,
+               "min" : 1
+            },
+            "smithy.api#sensitive" : {}
+         },
+         "type" : "string"
+      },
+      "com.amazonaws.kiroadmin#ConflictException" : {
+         "members" : {
+            "message" : {
+               "target" : "smithy.api#String",
+               "traits" : {
+                  "smithy.api#documentation" : "A description of the error.",
+                  "smithy.api#required" : {}
+               }
+            }
+         },
+         "traits" : {
+            "smithy.api#documentation" : "The request conflicts with the current state of the resource.\n",
+            "smithy.api#error" : "client",
+            "smithy.api#httpError" : 409
+         },
+         "type" : "structure"
+      },
+      "com.amazonaws.kiroadmin#CreateAssignment" : {
+         "errors" : [
+            {
+               "target" : "com.amazonaws.kiroadmin#AccessDeniedException"
+            },
+            {
+               "target" : "com.amazonaws.kiroadmin#ConflictException"
+            },
+            {
+               "target" : "com.amazonaws.kiroadmin#InternalServerException"
+            },
+            {
+               "target" : "com.amazonaws.kiroadmin#ResourceNotFoundException"
+            },
+            {
+               "target" : "com.amazonaws.kiroadmin#ThrottlingException"
+            },
+            {
+               "target" : "com.amazonaws.kiroadmin#ValidationException"
+            }
+         ],
+         "input" : {
+            "target" : "com.amazonaws.kiroadmin#CreateAssignmentRequest"
+         },
+         "output" : {
+            "target" : "com.amazonaws.kiroadmin#CreateAssignmentResponse"
+         },
+         "traits" : {
+            "smithy.api#documentation" : "Subscribes a user or group to a Kiro subscription tier, or adds a user or group to your account's credit pool. To subscribe a user or group, set `subscriptionType` to a Kiro tier. To add a user or group to the credit pool, set `subscriptionType` to `CREDIT_POOL`. To create the credit pool, set `assignmentType` to `CREATE_POOL` and `subscriptionType` to `CREDIT_POOL`, and omit `principalId` and `principalType`."
+         },
+         "type" : "operation"
+      },
+      "com.amazonaws.kiroadmin#CreateAssignmentRequest" : {
+         "members" : {
+            "assignmentType" : {
+               "target" : "com.amazonaws.kiroadmin#AssignmentType",
+               "traits" : {
+                  "smithy.api#documentation" : "The type of request. The default is `ASSIGN_PRINCIPAL`.\n\n- `ASSIGN_PRINCIPAL` - Subscribes a user or group, or adds them to the credit pool.\n- `CREATE_POOL` - Creates the credit pool. Use with `subscriptionType` set to `CREDIT_POOL`, and don't specify a user or group."
+               }
+            },
+            "principalId" : {
+               "target" : "com.amazonaws.kiroadmin#PrincipalId",
+               "traits" : {
+                  "smithy.api#documentation" : "The ID of the user or group. Required unless `assignmentType` is `CREATE_POOL`."
+               }
+            },
+            "principalType" : {
+               "target" : "com.amazonaws.kiroadmin#PrincipalType",
+               "traits" : {
+                  "smithy.api#documentation" : "Whether `principalId` is a user or a group. Required unless `assignmentType` is `CREATE_POOL`."
+               }
+            },
+            "subscriptionType" : {
+               "target" : "com.amazonaws.kiroadmin#SubscriptionType",
+               "traits" : {
+                  "smithy.api#documentation" : "The Kiro subscription tier to assign, or `CREDIT_POOL` to add the user or group to the credit pool."
+               }
+            }
+         },
+         "traits" : {
+            "smithy.api#input" : {}
+         },
+         "type" : "structure"
+      },
+      "com.amazonaws.kiroadmin#CreateAssignmentResponse" : {
+         "members" : {},
+         "traits" : {
+            "smithy.api#output" : {}
+         },
+         "type" : "structure"
+      },
+      "com.amazonaws.kiroadmin#CreateProfile" : {
+         "errors" : [
+            {
+               "target" : "com.amazonaws.kiroadmin#AccessDeniedException"
+            },
+            {
+               "target" : "com.amazonaws.kiroadmin#ConflictException"
+            },
+            {
+               "target" : "com.amazonaws.kiroadmin#InternalServerException"
+            },
+            {
+               "target" : "com.amazonaws.kiroadmin#ResourceNotFoundException"
+            },
+            {
+               "target" : "com.amazonaws.kiroadmin#ThrottlingException"
+            },
+            {
+               "target" : "com.amazonaws.kiroadmin#ValidationException"
+            }
+         ],
+         "input" : {
+            "target" : "com.amazonaws.kiroadmin#CreateProfileRequest"
+         },
+         "output" : {
+            "target" : "com.amazonaws.kiroadmin#CreateProfileResponse"
+         },
+         "traits" : {
+            "smithy.api#documentation" : "Creates a Kiro profile, which you can then use to give the users and groups of an identity source access to Kiro. Creation is asynchronous: the profile status is `CREATING` until it is `ACTIVE` or `CREATE_FAILED`. An account can have one profile."
+         },
+         "type" : "operation"
+      },
+      "com.amazonaws.kiroadmin#CreateProfileRequest" : {
+         "members" : {
+            "clientToken" : {
+               "target" : "com.amazonaws.kiroadmin#IdempotencyToken",
+               "traits" : {
+                  "smithy.api#documentation" : "A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.\nIf you retry a request with the same client token within 8 hours, Kiro returns the profile that the\nfirst request created. If you reuse the token with a different identity source, profile name, or\nreference tracker configuration, the request fails with a `ConflictException`. If you don't specify a\nclient token, the AWS SDK generates one.",
+                  "smithy.api#idempotencyToken" : {}
+               }
+            },
+            "description" : {
+               "target" : "com.amazonaws.kiroadmin#ProfileDescription",
+               "traits" : {
+                  "smithy.api#documentation" : "A description of the profile."
+               }
+            },
+            "identitySource" : {
+               "target" : "com.amazonaws.kiroadmin#IdentitySource",
+               "traits" : {
+                  "smithy.api#documentation" : "The identity source whose users and groups can use Kiro through this profile.",
+                  "smithy.api#required" : {}
+               }
+            },
+            "kmsKeyArn" : {
+               "target" : "com.amazonaws.kiroadmin#ResourceArn",
+               "traits" : {
+                  "smithy.api#documentation" : "The Amazon Resource Name (ARN) of a customer managed AWS KMS key that Kiro uses to encrypt the\nprofile's data. Specify a key ARN, not a key ID, alias name, or alias ARN. If you don't specify\na key, Kiro uses an AWS owned key."
+               }
+            },
+            "profileName" : {
+               "target" : "com.amazonaws.kiroadmin#ProfileName",
+               "traits" : {
+                  "smithy.api#documentation" : "The name of the profile.",
+                  "smithy.api#required" : {}
+               }
+            },
+            "referenceTrackerConfiguration" : {
+               "target" : "com.amazonaws.kiroadmin#ReferenceTrackerConfiguration",
+               "traits" : {
+                  "smithy.api#documentation" : "The configuration for code suggestions that match publicly available code.",
+                  "smithy.api#required" : {}
+               }
+            },
+            "tags" : {
+               "target" : "com.amazonaws.kiroadmin#TagList",
+               "traits" : {
+                  "smithy.api#documentation" : "The tags to attach to the profile. Each tag is a key-value pair."
+               }
+            }
+         },
+         "traits" : {
+            "smithy.api#input" : {}
+         },
+         "type" : "structure"
+      },
+      "com.amazonaws.kiroadmin#CreateProfileResponse" : {
+         "members" : {
+            "profileArn" : {
+               "target" : "com.amazonaws.kiroadmin#ProfileArn",
+               "traits" : {
+                  "smithy.api#documentation" : "The Amazon Resource Name (ARN) of the profile.",
+                  "smithy.api#required" : {}
+               }
+            }
+         },
+         "traits" : {
+            "smithy.api#output" : {}
+         },
+         "type" : "structure"
+      },
+      "com.amazonaws.kiroadmin#CreditPool" : {
+         "members" : {
+            "arn" : {
+               "target" : "com.amazonaws.kiroadmin#ResourceArn",
+               "traits" : {
+                  "smithy.api#documentation" : "The Amazon Resource Name (ARN) of the credit pool.",
+                  "smithy.api#required" : {}
+               }
+            }
+         },
+         "traits" : {
+            "smithy.api#documentation" : "The credit pool that belongs to a Kiro profile."
+         },
+         "type" : "structure"
+      },
+      "com.amazonaws.kiroadmin#CreditPoolList" : {
+         "member" : {
+            "target" : "com.amazonaws.kiroadmin#CreditPool"
+         },
+         "traits" : {
+            "smithy.api#length" : {
+               "max" : 1
+            }
+         },
+         "type" : "list"
+      },
+      "com.amazonaws.kiroadmin#CreditPoolOperations" : {
+         "operations" : [
+            {
+               "target" : "com.amazonaws.kiroadmin#ListCreditPurchases"
+            },
+            {
+               "target" : "com.amazonaws.kiroadmin#ListUsageLimits"
+            },
+            {
+               "target" : "com.amazonaws.kiroadmin#SetUsageLimit"
+            }
+         ],
+         "type" : "resource"
+      },
+      "com.amazonaws.kiroadmin#CreditPurchase" : {
+         "members" : {
+            "createdAt" : {
+               "target" : "smithy.api#Timestamp",
+               "traits" : {
+                  "smithy.api#documentation" : "The date and time when the credits were bought."
+               }
+            },
+            "entitlementId" : {
+               "target" : "com.amazonaws.kiroadmin#EntitlementId",
+               "traits" : {
+                  "smithy.api#documentation" : "The ID of the credit purchase.",
+                  "smithy.api#required" : {}
+               }
+            },
+            "expiresAt" : {
+               "target" : "smithy.api#Timestamp",
+               "traits" : {
+                  "smithy.api#documentation" : "The date and time when unused credits from this purchase expire."
+               }
+            },
+            "quantity" : {
+               "target" : "com.amazonaws.kiroadmin#CreditQuantity",
+               "traits" : {
+                  "smithy.api#documentation" : "The number of credits bought.",
+                  "smithy.api#required" : {}
+               }
+            },
+            "source" : {
+               "target" : "com.amazonaws.kiroadmin#CreditPurchaseSource",
+               "traits" : {
+                  "smithy.api#documentation" : "How the purchase was made."
+               }
+            },
+            "status" : {
+               "target" : "com.amazonaws.kiroadmin#CreditPurchaseStatus",
+               "traits" : {
+                  "smithy.api#documentation" : "The status of the purchase.",
+                  "smithy.api#required" : {}
+               }
+            }
+         },
+         "traits" : {
+            "smithy.api#documentation" : "A credit purchase for the credit pool."
+         },
+         "type" : "structure"
+      },
+      "com.amazonaws.kiroadmin#CreditPurchaseList" : {
+         "member" : {
+            "target" : "com.amazonaws.kiroadmin#CreditPurchase"
+         },
+         "type" : "list"
+      },
+      "com.amazonaws.kiroadmin#CreditPurchaseSource" : {
+         "members" : {
+            "MANUAL" : {
+               "target" : "smithy.api#Unit",
+               "traits" : {
+                  "smithy.api#documentation" : "An administrator bought the credits.",
+                  "smithy.api#enumValue" : "MANUAL"
+               }
+            }
+         },
+         "traits" : {
+            "smithy.api#documentation" : "How a credit purchase was made.\n\n- `MANUAL` - An administrator bought the credits."
+         },
+         "type" : "enum"
+      },
+      "com.amazonaws.kiroadmin#CreditPurchaseStatus" : {
+         "members" : {
+            "ACTIVE" : {
+               "target" : "smithy.api#Unit",
+               "traits" : {
+                  "smithy.api#documentation" : "The purchased credits are available to the pool.",
+                  "smithy.api#enumValue" : "ACTIVE"
+               }
+            },
+            "CANCELLED" : {
+               "target" : "smithy.api#Unit",
+               "traits" : {
+                  "smithy.api#documentation" : "The purchase was cancelled.",
+                  "smithy.api#enumValue" : "CANCELLED"
+               }
+            }
+         },
+         "traits" : {
+            "smithy.api#documentation" : "The status of a credit purchase.\n\n- `ACTIVE` - The purchased credits are available to the pool.\n- `CANCELLED` - The purchase was cancelled."
+         },
+         "type" : "enum"
+      },
+      "com.amazonaws.kiroadmin#CreditQuantity" : {
+         "traits" : {
+            "smithy.api#documentation" : "The number of credits.",
+            "smithy.api#range" : {
+               "min" : 1
+            }
+         },
+         "type" : "long"
+      },
+      "com.amazonaws.kiroadmin#DeleteAssignment" : {
+         "errors" : [
+            {
+               "target" : "com.amazonaws.kiroadmin#AccessDeniedException"
+            },
+            {
+               "target" : "com.amazonaws.kiroadmin#ConflictException"
+            },
+            {
+               "target" : "com.amazonaws.kiroadmin#InternalServerException"
+            },
+            {
+               "target" : "com.amazonaws.kiroadmin#ResourceNotFoundException"
+            },
+            {
+               "target" : "com.amazonaws.kiroadmin#ThrottlingException"
+            },
+            {
+               "target" : "com.amazonaws.kiroadmin#ValidationException"
+            }
+         ],
+         "input" : {
+            "target" : "com.amazonaws.kiroadmin#DeleteAssignmentRequest"
+         },
+         "output" : {
+            "target" : "com.amazonaws.kiroadmin#DeleteAssignmentResponse"
+         },
+         "traits" : {
+            "smithy.api#documentation" : "Unsubscribes a user or group from Kiro, or removes them from the credit pool when `subscriptionType` is `CREDIT_POOL`. Use `deletionMode` to choose whether access ends now or at the end of the billing period."
+         },
+         "type" : "operation"
+      },
+      "com.amazonaws.kiroadmin#DeleteAssignmentRequest" : {
+         "members" : {
+            "deletionMode" : {
+               "target" : "com.amazonaws.kiroadmin#DeletionMode",
+               "traits" : {
+                  "smithy.api#documentation" : "When access ends.\n\n- `IMMEDIATE` - Access ends now. Billing continues to the end of the billing period.\n- `END_OF_PERIOD` - Access and billing both end at the end of the billing period."
+               }
+            },
+            "deletionScope" : {
+               "target" : "com.amazonaws.kiroadmin#DeletionScope",
+               "traits" : {
+                  "smithy.api#documentation" : "The scope of the request. The default is `PRINCIPAL`.\n\n- `PRINCIPAL` - Deletes the assignment for `principalId`.\n- `RECONCILE_STALE` - Removes the IAM Identity Center application assignments of users and groups\n  in the profile that no longer have a Kiro subscription. Don't specify `principalId` or\n  `principalType`."
+               }
+            },
+            "principalId" : {
+               "target" : "com.amazonaws.kiroadmin#PrincipalId",
+               "traits" : {
+                  "smithy.api#documentation" : "The ID of the user or group. Required unless `deletionScope` is `RECONCILE_STALE`."
+               }
+            },
+            "principalType" : {
+               "target" : "com.amazonaws.kiroadmin#PrincipalType",
+               "traits" : {
+                  "smithy.api#documentation" : "Whether `principalId` is a user or a group. Required unless `deletionScope` is `RECONCILE_STALE`."
+               }
+            },
+            "subscriptionType" : {
+               "target" : "com.amazonaws.kiroadmin#SubscriptionType",
+               "traits" : {
+                  "smithy.api#documentation" : "The subscription type of the assignment to delete. Use `CREDIT_POOL` to remove the user or group\nfrom the credit pool."
+               }
+            }
+         },
+         "traits" : {
+            "smithy.api#input" : {}
+         },
+         "type" : "structure"
+      },
+      "com.amazonaws.kiroadmin#DeleteAssignmentResponse" : {
+         "members" : {},
+         "traits" : {
+            "smithy.api#output" : {}
+         },
+         "type" : "structure"
+      },
+      "com.amazonaws.kiroadmin#DeleteProfile" : {
+         "errors" : [
+            {
+               "target" : "com.amazonaws.kiroadmin#AccessDeniedException"
+            },
+            {
+               "target" : "com.amazonaws.kiroadmin#ConflictException"
+            },
+            {
+               "target" : "com.amazonaws.kiroadmin#InternalServerException"
+            },
+            {
+               "target" : "com.amazonaws.kiroadmin#ResourceNotFoundException"
+            },
+            {
+               "target" : "com.amazonaws.kiroadmin#ThrottlingException"
+            },
+            {
+               "target" : "com.amazonaws.kiroadmin#ValidationException"
+            }
+         ],
+         "input" : {
+            "target" : "com.amazonaws.kiroadmin#DeleteProfileRequest"
+         },
+         "output" : {
+            "target" : "com.amazonaws.kiroadmin#DeleteProfileResponse"
+         },
+         "traits" : {
+            "smithy.api#documentation" : "Deletes a Kiro profile, its subscriptions and credit pool, and, for a profile that uses IAM Identity Center, the application that Kiro created for it. Deletion is asynchronous: the profile status is `DELETING` until the profile is removed or `DELETE_FAILED`."
+         },
+         "type" : "operation"
+      },
+      "com.amazonaws.kiroadmin#DeleteProfileRequest" : {
+         "members" : {
+            "profileArn" : {
+               "target" : "com.amazonaws.kiroadmin#ProfileArn",
+               "traits" : {
+                  "smithy.api#documentation" : "The Amazon Resource Name (ARN) of the profile to delete.",
+                  "smithy.api#required" : {}
+               }
+            }
+         },
+         "traits" : {
+            "smithy.api#input" : {}
+         },
+         "type" : "structure"
+      },
+      "com.amazonaws.kiroadmin#DeleteProfileResponse" : {
+         "members" : {},
+         "traits" : {
+            "smithy.api#output" : {}
+         },
+         "type" : "structure"
+      },
+      "com.amazonaws.kiroadmin#DeletionMode" : {
+         "members" : {
+            "END_OF_PERIOD" : {
+               "target" : "smithy.api#Unit",
+               "traits" : {
+                  "smithy.api#documentation" : "Access and billing both end at the end of the billing period.",
+                  "smithy.api#enumValue" : "END_OF_PERIOD"
+               }
+            },
+            "IMMEDIATE" : {
+               "target" : "smithy.api#Unit",
+               "traits" : {
+                  "smithy.api#documentation" : "Access ends now, and billing continues to the end of the billing period.",
+                  "smithy.api#enumValue" : "IMMEDIATE"
+               }
+            }
+         },
+         "traits" : {
+            "smithy.api#documentation" : "When access ends after an unsubscribe."
+         },
+         "type" : "enum"
+      },
+      "com.amazonaws.kiroadmin#DeletionScope" : {
+         "members" : {
+            "PRINCIPAL" : {
+               "target" : "smithy.api#Unit",
+               "traits" : {
+                  "smithy.api#documentation" : "Deletes the assignment for the specified user or group.",
+                  "smithy.api#enumValue" : "PRINCIPAL"
+               }
+            },
+            "RECONCILE_STALE" : {
+               "target" : "smithy.api#Unit",
+               "traits" : {
+                  "smithy.api#documentation" : "Removes the IAM Identity Center application assignments of users and groups in the profile that no longer have a Kiro subscription. Don't specify a user or group.",
+                  "smithy.api#enumValue" : "RECONCILE_STALE"
+               }
+            }
+         },
+         "traits" : {
+            "smithy.api#documentation" : "The scope of a DeleteAssignment request."
+         },
+         "type" : "enum"
+      },
+      "com.amazonaws.kiroadmin#EntitlementId" : {
+         "traits" : {
+            "smithy.api#documentation" : "The ID of a credit purchase for the credit pool.",
+            "smithy.api#length" : {
+               "max" : 36,
+               "min" : 1
+            }
+         },
+         "type" : "string"
+      },
+      "com.amazonaws.kiroadmin#ExternalId" : {
+         "traits" : {
+            "smithy.api#documentation" : "The ID of a user or group in your external identity provider.",
+            "smithy.api#length" : {
+               "max" : 255,
+               "min" : 1
+            },
+            "smithy.api#pattern" : "^[\\S\\s]+$"
+         },
+         "type" : "string"
+      },
+      "com.amazonaws.kiroadmin#ExternalIdentityDetails" : {
+         "members" : {
+            "clientId" : {
+               "target" : "com.amazonaws.kiroadmin#ClientId",
+               "traits" : {
+                  "smithy.api#documentation" : "The client ID of the application registered for Kiro in the identity provider."
+               }
+            },
+            "issuerUrl" : {
+               "target" : "com.amazonaws.kiroadmin#IssuerUrl",
+               "traits" : {
+                  "smithy.api#documentation" : "The issuer URL of the external identity provider."
+               }
+            },
+            "jitSubscriptionRoleArn" : {
+               "target" : "com.amazonaws.kiroadmin#RoleArn",
+               "traits" : {
+                  "smithy.api#documentation" : "The Amazon Resource Name (ARN) of the IAM role that Kiro assumes to subscribe users when they first\nsign in."
+               }
+            },
+            "scimEndpoint" : {
+               "target" : "smithy.api#String",
+               "traits" : {
+                  "smithy.api#documentation" : "The SCIM endpoint your identity provider uses to provision users and groups to Kiro."
+               }
+            },
+            "subscriptionStartType" : {
+               "target" : "com.amazonaws.kiroadmin#SubscriptionStartType",
+               "traits" : {
+                  "smithy.api#documentation" : "How users get a Kiro subscription. If this value is absent, the profile behaves as `ADMIN`."
+               }
+            }
+         },
+         "traits" : {
+            "smithy.api#documentation" : "The external identity provider a profile uses."
+         },
+         "type" : "structure"
+      },
+      "com.amazonaws.kiroadmin#ExternalIdentitySource" : {
+         "members" : {
+            "clientId" : {
+               "target" : "com.amazonaws.kiroadmin#ClientId",
+               "traits" : {
+                  "smithy.api#documentation" : "The client ID of the application you registered for Kiro in the identity provider.",
+                  "smithy.api#required" : {}
+               }
+            },
+            "issuerUrl" : {
+               "target" : "com.amazonaws.kiroadmin#IssuerUrl",
+               "traits" : {
+                  "smithy.api#documentation" : "The issuer URL of the identity provider. For Microsoft Entra ID and Okta, Kiro reads the user claims\nwithout extra configuration. For other providers, specify `oidcClaimKeys` and set\n`subscriptionStartType` to `JUST_IN_TIME`.",
+                  "smithy.api#required" : {}
+               }
+            },
+            "jitSubscriptionRoleArn" : {
+               "target" : "com.amazonaws.kiroadmin#RoleArn",
+               "traits" : {
+                  "smithy.api#documentation" : "The Amazon Resource Name (ARN) of the IAM role that Kiro assumes to subscribe users when they first\nsign in. Required when `subscriptionStartType` is `JUST_IN_TIME`, and not allowed otherwise. You need\n`iam:PassRole` permission for this role."
+               }
+            },
+            "oidcClaimKeys" : {
+               "target" : "com.amazonaws.kiroadmin#OIDCClaimKeys",
+               "traits" : {
+                  "smithy.api#documentation" : "The names of the token claims Kiro reads to identify users. Required for identity providers\nother than Microsoft Entra ID and Okta."
+               }
+            },
+            "subscriptionStartType" : {
+               "target" : "com.amazonaws.kiroadmin#SubscriptionStartType",
+               "traits" : {
+                  "smithy.api#documentation" : "How users get a Kiro subscription. The default is `ADMIN`.\n\n- `ADMIN` - You subscribe users and groups with CreateAssignment.\n- `JUST_IN_TIME` - Users are subscribed the first time they sign in. Requires\n  `jitSubscriptionRoleArn`."
+               }
+            }
+         },
+         "traits" : {
+            "smithy.api#documentation" : "An external OpenID Connect (OIDC) identity provider to use as a profile's identity source."
+         },
+         "type" : "structure"
+      },
+      "com.amazonaws.kiroadmin#ExternalIds" : {
+         "member" : {
+            "target" : "com.amazonaws.kiroadmin#ExternalId"
+         },
+         "traits" : {
+            "smithy.api#documentation" : "A list of user or group IDs in your external identity provider."
+         },
+         "type" : "list"
+      },
+      "com.amazonaws.kiroadmin#FamilyName" : {
+         "traits" : {
+            "smithy.api#documentation" : "The user's family name.",
+            "smithy.api#length" : {
+               "max" : 1024,
+               "min" : 1
+            },
+            "smithy.api#pattern" : "^[\\p{L}\\p{M}\\p{S}\\p{N}\\p{P}\\t\\n\\r  　]+$",
+            "smithy.api#sensitive" : {}
+         },
+         "type" : "string"
+      },
+      "com.amazonaws.kiroadmin#GetPaymentModelEligibility" : {
+         "errors" : [
+            {
+               "target" : "com.amazonaws.kiroadmin#AccessDeniedException"
+            },
+            {
+               "target" : "com.amazonaws.kiroadmin#InternalServerException"
+            },
+            {
+               "target" : "com.amazonaws.kiroadmin#ThrottlingException"
+            },
+            {
+               "target" : "com.amazonaws.kiroadmin#ValidationException"
+            }
+         ],
+         "input" : {
+            "target" : "com.amazonaws.kiroadmin#GetPaymentModelEligibilityRequest"
+         },
+         "output" : {
+            "target" : "com.amazonaws.kiroadmin#GetPaymentModelEligibilityResponse"
+         },
+         "traits" : {
+            "smithy.api#documentation" : "Returns whether your account uses, or would use, a prepaid or postpaid credit pool. Also returns whether another\naccount pays for your account (for example, a member account in consolidated billing), whether credit pooling is\navailable for your account's seller of record, and whether your account can add individual Kiro subscriptions.\n\nThe result always applies to the account that makes the request.",
+            "smithy.api#readonly" : {}
+         },
+         "type" : "operation"
+      },
+      "com.amazonaws.kiroadmin#GetPaymentModelEligibilityRequest" : {
+         "members" : {},
+         "traits" : {
+            "smithy.api#input" : {}
+         },
+         "type" : "structure"
+      },
+      "com.amazonaws.kiroadmin#GetPaymentModelEligibilityResponse" : {
+         "members" : {
+            "isIndividualSubscriptionAllowed" : {
+               "target" : "smithy.api#Boolean",
+               "traits" : {
+                  "smithy.api#documentation" : "Indicates whether your account can add individual Kiro subscriptions, outside the credit pool, with\nCreateAssignment. CreateAssignment applies the same rule. When `false`, give users access through the credit\npool. If the field is absent, treat individual subscriptions as not allowed."
+               }
+            },
+            "isMemberAccount" : {
+               "target" : "smithy.api#Boolean",
+               "traits" : {
+                  "smithy.api#documentation" : "Indicates whether another account pays for this account. `true` for a member account in consolidated\nbilling, or an account whose billing was transferred to another account. `false` for an account that pays\nfor itself. Always returned on a successful response."
+               }
+            },
+            "isSorSupported" : {
+               "target" : "smithy.api#Boolean",
+               "traits" : {
+                  "smithy.api#documentation" : "Indicates whether credit pooling is available for your account's seller of record, the AWS entity that\nbills you."
+               }
+            },
+            "paymentModel" : {
+               "target" : "com.amazonaws.kiroadmin#PaymentModel",
+               "traits" : {
+                  "smithy.api#documentation" : "How your account pays, or would pay, for its credit pool.",
+                  "smithy.api#required" : {}
+               }
+            }
+         },
+         "traits" : {
+            "smithy.api#output" : {}
+         },
+         "type" : "structure"
+      },
+      "com.amazonaws.kiroadmin#GivenName" : {
+         "traits" : {
+            "smithy.api#documentation" : "The user's given name.",
+            "smithy.api#length" : {
+               "max" : 1024,
+               "min" : 1
+            },
+            "smithy.api#pattern" : "^[\\p{L}\\p{M}\\p{S}\\p{N}\\p{P}\\t\\n\\r  　]+$",
+            "smithy.api#sensitive" : {}
+         },
+         "type" : "string"
+      },
+      "com.amazonaws.kiroadmin#Group" : {
+         "members" : {
+            "groupId" : {
+               "target" : "com.amazonaws.kiroadmin#ExternalId",
+               "traits" : {
+                  "smithy.api#documentation" : "The group's ID in your external identity provider.",
+                  "smithy.api#required" : {}
+               }
+            },
+            "name" : {
+               "target" : "com.amazonaws.kiroadmin#GroupDisplayName",
+               "traits" : {
+                  "smithy.api#documentation" : "The group's display name."
+               }
+            }
+         },
+         "traits" : {
+            "smithy.api#documentation" : "A group in your external identity provider."
+         },
+         "type" : "structure"
+      },
+      "com.amazonaws.kiroadmin#GroupDisplayName" : {
+         "traits" : {
+            "smithy.api#documentation" : "The group's display name.",
+            "smithy.api#length" : {
+               "max" : 1024,
+               "min" : 1
+            },
+            "smithy.api#pattern" : "^[\\p{L}\\p{M}\\p{S}\\p{N}\\p{P}\\t\\n\\r  　]+$"
+         },
+         "type" : "string"
+      },
+      "com.amazonaws.kiroadmin#GroupOperations" : {
+         "operations" : [
+            {
+               "target" : "com.amazonaws.kiroadmin#BatchDescribeGroups"
+            },
+            {
+               "target" : "com.amazonaws.kiroadmin#ListGroups"
+            }
+         ],
+         "type" : "resource"
+      },
+      "com.amazonaws.kiroadmin#Groups" : {
+         "member" : {
+            "target" : "com.amazonaws.kiroadmin#Group"
+         },
+         "traits" : {
+            "smithy.api#documentation" : "A list of groups."
+         },
+         "type" : "list"
+      },
+      "com.amazonaws.kiroadmin#IdempotencyToken" : {
+         "traits" : {
+            "smithy.api#length" : {
+               "max" : 256,
+               "min" : 1
+            }
+         },
+         "type" : "string"
+      },
+      "com.amazonaws.kiroadmin#IdentityDetails" : {
+         "members" : {
+            "externalIdentityDetails" : {
+               "target" : "com.amazonaws.kiroadmin#ExternalIdentityDetails",
+               "traits" : {
+                  "smithy.api#documentation" : "Set when the profile uses an external identity provider."
+               }
+            },
+            "ssoIdentityDetails" : {
+               "target" : "com.amazonaws.kiroadmin#SSOIdentityDetails",
+               "traits" : {
+                  "smithy.api#documentation" : "Set when the profile uses IAM Identity Center."
+               }
+            }
+         },
+         "traits" : {
+            "smithy.api#documentation" : "The identity source of a profile: IAM Identity Center or an external identity provider."
+         },
+         "type" : "union"
+      },
+      "com.amazonaws.kiroadmin#IdentitySource" : {
+         "members" : {
+            "externalIdentitySource" : {
+               "target" : "com.amazonaws.kiroadmin#ExternalIdentitySource",
+               "traits" : {
+                  "smithy.api#documentation" : "Use an external OpenID Connect (OIDC) identity provider."
+               }
+            },
+            "ssoIdentitySource" : {
+               "target" : "com.amazonaws.kiroadmin#SSOIdentitySource",
+               "traits" : {
+                  "smithy.api#documentation" : "Use an IAM Identity Center instance."
+               }
+            }
+         },
+         "traits" : {
+            "smithy.api#documentation" : "The identity source of a profile. Specify exactly one of the members."
+         },
+         "type" : "union"
+      },
+      "com.amazonaws.kiroadmin#InternalServerException" : {
+         "members" : {
+            "message" : {
+               "target" : "smithy.api#String",
+               "traits" : {
+                  "smithy.api#documentation" : "A description of the error.",
+                  "smithy.api#required" : {}
+               }
+            }
+         },
+         "traits" : {
+            "smithy.api#documentation" : "An unexpected error occurred while processing the request.\n",
+            "smithy.api#error" : "server",
+            "smithy.api#httpError" : 500
+         },
+         "type" : "structure"
+      },
+      "com.amazonaws.kiroadmin#IssuerUrl" : {
+         "traits" : {
+            "smithy.api#documentation" : "The issuer URL of an OpenID Connect (OIDC) identity provider. Must use HTTPS.",
+            "smithy.api#length" : {
+               "max" : 255,
+               "min" : 1
+            },
+            "smithy.api#pattern" : "^https://.*$",
+            "smithy.api#sensitive" : {}
+         },
+         "type" : "string"
+      },
+      "com.amazonaws.kiroadmin#KiroControlPlaneQDeveloperService" : {
+         "errors" : [
+            {
+               "target" : "com.amazonaws.kiroadmin#ThrottlingException"
+            }
+         ],
+         "resources" : [
+            {
+               "target" : "com.amazonaws.kiroadmin#AssignmentOperations"
+            },
+            {
+               "target" : "com.amazonaws.kiroadmin#CreditPoolOperations"
+            },
+            {
+               "target" : "com.amazonaws.kiroadmin#GroupOperations"
+            },
+            {
+               "target" : "com.amazonaws.kiroadmin#PaymentModelOperations"
+            },
+            {
+               "target" : "com.amazonaws.kiroadmin#ProfileOperations"
+            },
+            {
+               "target" : "com.amazonaws.kiroadmin#UserOperations"
+            }
+         ],
+         "traits" : {
+            "aws.api#service" : {
+               "arnNamespace" : "q",
+               "cloudFormationName" : "Kiro",
+               "endpointPrefix" : "q",
+               "sdkId" : "Kiro Admin"
+            },
+            "aws.auth#sigv4" : {
+               "name" : "q"
+            },
+            "aws.protocols#awsJson1_0" : {},
+            "smithy.api#documentation" : "Use the Kiro Admin API to manage Kiro subscriptions and credit pools for the users and groups in your\norganization.\n\nWith the Kiro Admin API, you can:\n\n- Create, update, delete, and list your Kiro profiles, and find the identifiers you need for other\n  calls, such as the profile ARN and the credit pool ARN.\n- Subscribe users and groups to a Kiro subscription tier, change their tier, unsubscribe them, and list\n  who is subscribed.\n- Add users and groups to a credit pool and list its members, and set and list credit usage limits for\n  the pool, a group, or a user.\n- Look up the users and groups in the external identity provider connected to your Kiro profile.\n- Check whether your account can use a prepaid or postpaid credit pool, and list your credit purchases.\n\nUsers and groups must already exist in IAM Identity Center or in your external identity provider. To\nmanage users and groups in IAM Identity Center, use the Identity Store API.\n\nFor more information, see [Subscription management](https://kiro.dev/docs/enterprise/subscription-management/)\nin the Kiro documentation.",
+            "smithy.api#title" : "Kiro Admin",
+            "smithy.protocols#rpcv2Cbor" : {},
+            "smithy.rules#endpointBdd" : {
+               "conditions" : [
+                  {
+                     "argv" : [
+                        {
+                           "ref" : "Endpoint"
+                        }
+                     ],
+                     "fn" : "isSet"
+                  },
+                  {
+                     "argv" : [
+                        {
+                           "ref" : "Region"
+                        }
+                     ],
+                     "fn" : "isSet"
+                  },
+                  {
+                     "argv" : [
+                        {
+                           "ref" : "Region"
+                        }
+                     ],
+                     "assign" : "PartitionResult",
+                     "fn" : "aws.partition"
+                  },
+                  {
+                     "argv" : [
+                        {
+                           "argv" : [
+                              {
+                                 "ref" : "PartitionResult"
+                              },
+                              "name"
+                           ],
+                           "fn" : "getAttr"
+                        },
+                        "aws-eusc"
+                     ],
+                     "fn" : "stringEquals"
+                  },
+                  {
+                     "argv" : [
+                        {
+                           "ref" : "UseDualStack"
+                        },
+                        true
+                     ],
+                     "fn" : "booleanEquals"
+                  },
+                  {
+                     "argv" : [
+                        {
+                           "ref" : "Region"
+                        },
+                        "us-east-1"
+                     ],
+                     "fn" : "stringEquals"
+                  },
+                  {
+                     "argv" : [
+                        {
+                           "ref" : "Region"
+                        },
+                        "eu-central-1"
+                     ],
+                     "fn" : "stringEquals"
+                  }
+               ],
+               "nodeCount" : 9,
+               "nodes" : "/////wAAAAH/////AAAAAAAAAAkAAAADAAAAAQAAAAQF9eEHAAAAAgAAAAUAAAAGAAAAAwX14QMAAAAGAAAABAAAAAcF9eEGAAAABQX14QQAAAAIAAAABgX14QQF9eEFAAAABAX14QEF9eEC",
+               "parameters" : {
+                  "Endpoint" : {
+                     "builtIn" : "SDK::Endpoint",
+                     "documentation" : "Override the endpoint used to send this request.",
+                     "required" : false,
+                     "type" : "string"
+                  },
+                  "Region" : {
+                     "builtIn" : "AWS::Region",
+                     "documentation" : "The AWS Region used to dispatch the request.",
+                     "required" : false,
+                     "type" : "string"
+                  },
+                  "UseDualStack" : {
+                     "builtIn" : "AWS::UseDualStack",
+                     "default" : false,
+                     "documentation" : "When true, send this request to the dual-stack (IPv4 and IPv6) endpoint.",
+                     "required" : true,
+                     "type" : "boolean"
+                  }
+               },
+               "results" : [
+                  {
+                     "conditions" : [],
+                     "error" : "Invalid Configuration: Dualstack and custom endpoint are not supported",
+                     "type" : "error"
+                  },
+                  {
+                     "conditions" : [],
+                     "endpoint" : {
+                        "headers" : {},
+                        "properties" : {},
+                        "url" : {
+                           "ref" : "Endpoint"
+                        }
+                     },
+                     "type" : "endpoint"
+                  },
+                  {
+                     "conditions" : [],
+                     "error" : "Kiro Admin is not available in the aws-eusc partition",
+                     "type" : "error"
+                  },
+                  {
+                     "conditions" : [],
+                     "endpoint" : {
+                        "headers" : {},
+                        "properties" : {},
+                        "url" : "https://dualstack.management.{Region}.kiro.dev"
+                     },
+                     "type" : "endpoint"
+                  },
+                  {
+                     "conditions" : [],
+                     "error" : "DualStack is enabled but is not supported in this Region",
+                     "type" : "error"
+                  },
+                  {
+                     "conditions" : [],
+                     "endpoint" : {
+                        "headers" : {},
+                        "properties" : {},
+                        "url" : "https://management.{Region}.kiro.dev"
+                     },
+                     "type" : "endpoint"
+                  },
+                  {
+                     "conditions" : [],
+                     "error" : "Invalid Configuration: Missing Region",
+                     "type" : "error"
+                  }
+               ],
+               "root" : 2,
+               "version" : "1.1"
+            },
+            "smithy.rules#endpointRuleSet" : {
+               "parameters" : {
+                  "Endpoint" : {
+                     "builtIn" : "SDK::Endpoint",
+                     "documentation" : "Override the endpoint used to send this request.",
+                     "required" : false,
+                     "type" : "String"
+                  },
+                  "Region" : {
+                     "builtIn" : "AWS::Region",
+                     "documentation" : "The AWS Region used to dispatch the request.",
+                     "required" : false,
+                     "type" : "String"
+                  },
+                  "UseDualStack" : {
+                     "builtIn" : "AWS::UseDualStack",
+                     "default" : false,
+                     "documentation" : "When true, send this request to the dual-stack (IPv4 and IPv6) endpoint.",
+                     "required" : true,
+                     "type" : "Boolean"
+                  }
+               },
+               "rules" : [
+                  {
+                     "conditions" : [
+                        {
+                           "argv" : [
+                              {
+                                 "ref" : "Endpoint"
+                              }
+                           ],
+                           "fn" : "isSet"
+                        },
+                        {
+                           "argv" : [
+                              {
+                                 "ref" : "UseDualStack"
+                              },
+                              true
+                           ],
+                           "fn" : "booleanEquals"
+                        }
+                     ],
+                     "error" : "Invalid Configuration: Dualstack and custom endpoint are not supported",
+                     "type" : "error"
+                  },
+                  {
+                     "conditions" : [
+                        {
+                           "argv" : [
+                              {
+                                 "ref" : "Endpoint"
+                              }
+                           ],
+                           "fn" : "isSet"
+                        }
+                     ],
+                     "endpoint" : {
+                        "url" : {
+                           "ref" : "Endpoint"
+                        }
+                     },
+                     "type" : "endpoint"
+                  },
+                  {
+                     "conditions" : [
+                        {
+                           "argv" : [
+                              {
+                                 "ref" : "Region"
+                              }
+                           ],
+                           "fn" : "isSet"
+                        },
+                        {
+                           "argv" : [
+                              {
+                                 "ref" : "Region"
+                              }
+                           ],
+                           "assign" : "PartitionResult",
+                           "fn" : "aws.partition"
+                        },
+                        {
+                           "argv" : [
+                              {
+                                 "argv" : [
+                                    {
+                                       "ref" : "PartitionResult"
+                                    },
+                                    "name"
+                                 ],
+                                 "fn" : "getAttr"
+                              },
+                              "aws-eusc"
+                           ],
+                           "fn" : "stringEquals"
+                        }
+                     ],
+                     "error" : "Kiro Admin is not available in the aws-eusc partition",
+                     "type" : "error"
+                  },
+                  {
+                     "conditions" : [
+                        {
+                           "argv" : [
+                              {
+                                 "ref" : "Region"
+                              }
+                           ],
+                           "fn" : "isSet"
+                        },
+                        {
+                           "argv" : [
+                              {
+                                 "ref" : "UseDualStack"
+                              },
+                              true
+                           ],
+                           "fn" : "booleanEquals"
+                        }
+                     ],
+                     "rules" : [
+                        {
+                           "conditions" : [
+                              {
+                                 "argv" : [
+                                    {
+                                       "ref" : "Region"
+                                    },
+                                    "us-east-1"
+                                 ],
+                                 "fn" : "stringEquals"
+                              }
+                           ],
+                           "endpoint" : {
+                              "url" : "https://dualstack.management.{Region}.kiro.dev"
+                           },
+                           "type" : "endpoint"
+                        },
+                        {
+                           "conditions" : [
+                              {
+                                 "argv" : [
+                                    {
+                                       "ref" : "Region"
+                                    },
+                                    "eu-central-1"
+                                 ],
+                                 "fn" : "stringEquals"
+                              }
+                           ],
+                           "endpoint" : {
+                              "url" : "https://dualstack.management.{Region}.kiro.dev"
+                           },
+                           "type" : "endpoint"
+                        },
+                        {
+                           "conditions" : [],
+                           "error" : "DualStack is enabled but is not supported in this Region",
+                           "type" : "error"
+                        }
+                     ],
+                     "type" : "tree"
+                  },
+                  {
+                     "conditions" : [
+                        {
+                           "argv" : [
+                              {
+                                 "ref" : "Region"
+                              }
+                           ],
+                           "fn" : "isSet"
+                        }
+                     ],
+                     "endpoint" : {
+                        "url" : "https://management.{Region}.kiro.dev"
+                     },
+                     "type" : "endpoint"
+                  },
+                  {
+                     "conditions" : [],
+                     "error" : "Invalid Configuration: Missing Region",
+                     "type" : "error"
+                  }
+               ],
+               "version" : "1.0"
+            },
+            "smithy.rules#endpointTests" : {
+               "testCases" : [
+                  {
+                     "documentation" : "us-east-1 resolves to the regional endpoint",
+                     "expect" : {
+                        "endpoint" : {
+                           "url" : "https://management.us-east-1.kiro.dev"
+                        }
+                     },
+                     "params" : {
+                        "Region" : "us-east-1"
+                     }
+                  },
+                  {
+                     "documentation" : "eu-central-1 resolves to the regional endpoint",
+                     "expect" : {
+                        "endpoint" : {
+                           "url" : "https://management.eu-central-1.kiro.dev"
+                        }
+                     },
+                     "params" : {
+                        "Region" : "eu-central-1"
+                     }
+                  },
+                  {
+                     "documentation" : "UseDualStack false keeps the regional endpoint",
+                     "expect" : {
+                        "endpoint" : {
+                           "url" : "https://management.us-east-1.kiro.dev"
+                        }
+                     },
+                     "params" : {
+                        "Region" : "us-east-1",
+                        "UseDualStack" : false
+                     }
+                  },
+                  {
+                     "documentation" : "us-east-1 with UseDualStack resolves to the dual-stack endpoint",
+                     "expect" : {
+                        "endpoint" : {
+                           "url" : "https://dualstack.management.us-east-1.kiro.dev"
+                        }
+                     },
+                     "params" : {
+                        "Region" : "us-east-1",
+                        "UseDualStack" : true
+                     }
+                  },
+                  {
+                     "documentation" : "eu-central-1 with UseDualStack resolves to the dual-stack endpoint",
+                     "expect" : {
+                        "endpoint" : {
+                           "url" : "https://dualstack.management.eu-central-1.kiro.dev"
+                        }
+                     },
+                     "params" : {
+                        "Region" : "eu-central-1",
+                        "UseDualStack" : true
+                     }
+                  },
+                  {
+                     "documentation" : "us-west-2 with UseDualStack is an error",
+                     "expect" : {
+                        "error" : "DualStack is enabled but is not supported in this Region"
+                     },
+                     "params" : {
+                        "Region" : "us-west-2",
+                        "UseDualStack" : true
+                     }
+                  },
+                  {
+                     "documentation" : "us-gov-west-1 with UseDualStack is an error",
+                     "expect" : {
+                        "error" : "DualStack is enabled but is not supported in this Region"
+                     },
+                     "params" : {
+                        "Region" : "us-gov-west-1",
+                        "UseDualStack" : true
+                     }
+                  },
+                  {
+                     "documentation" : "us-west-2 without UseDualStack resolves to the regional endpoint",
+                     "expect" : {
+                        "endpoint" : {
+                           "url" : "https://management.us-west-2.kiro.dev"
+                        }
+                     },
+                     "params" : {
+                        "Region" : "us-west-2",
+                        "UseDualStack" : false
+                     }
+                  },
+                  {
+                     "documentation" : "An explicit endpoint with UseDualStack is an error",
+                     "expect" : {
+                        "error" : "Invalid Configuration: Dualstack and custom endpoint are not supported"
+                     },
+                     "params" : {
+                        "Endpoint" : "https://example.com",
+                        "Region" : "us-east-1",
+                        "UseDualStack" : true
+                     }
+                  },
+                  {
+                     "documentation" : "An explicit endpoint without a Region is used as given",
+                     "expect" : {
+                        "endpoint" : {
+                           "url" : "https://example.com"
+                        }
+                     },
+                     "params" : {
+                        "Endpoint" : "https://example.com"
+                     }
+                  },
+                  {
+                     "documentation" : "An explicit endpoint with UseDualStack false is used as given",
+                     "expect" : {
+                        "endpoint" : {
+                           "url" : "https://example.com"
+                        }
+                     },
+                     "params" : {
+                        "Endpoint" : "https://example.com",
+                        "Region" : "us-east-1",
+                        "UseDualStack" : false
+                     }
+                  },
+                  {
+                     "documentation" : "UseDualStack false without a Region is an error",
+                     "expect" : {
+                        "error" : "Invalid Configuration: Missing Region"
+                     },
+                     "params" : {
+                        "UseDualStack" : false
+                     }
+                  },
+                  {
+                     "documentation" : "UseDualStack without a Region is an error",
+                     "expect" : {
+                        "error" : "Invalid Configuration: Missing Region"
+                     },
+                     "params" : {
+                        "UseDualStack" : true
+                     }
+                  },
+                  {
+                     "documentation" : "An explicit endpoint overrides the Region",
+                     "expect" : {
+                        "endpoint" : {
+                           "url" : "https://example.com"
+                        }
+                     },
+                     "params" : {
+                        "Endpoint" : "https://example.com",
+                        "Region" : "us-east-1"
+                     }
+                  },
+                  {
+                     "documentation" : "eusc-de-east-1 is an error because Kiro is not available in the European Sovereign Cloud",
+                     "expect" : {
+                        "error" : "Kiro Admin is not available in the aws-eusc partition"
+                     },
+                     "params" : {
+                        "Region" : "eusc-de-east-1"
+                     }
+                  },
+                  {
+                     "documentation" : "eusc-de-east-1 with UseDualStack is an error because Kiro is not available in the European Sovereign Cloud",
+                     "expect" : {
+                        "error" : "Kiro Admin is not available in the aws-eusc partition"
+                     },
+                     "params" : {
+                        "Region" : "eusc-de-east-1",
+                        "UseDualStack" : true
+                     }
+                  },
+                  {
+                     "documentation" : "An explicit endpoint is used as given in the aws-eusc partition",
+                     "expect" : {
+                        "endpoint" : {
+                           "url" : "https://example.com"
+                        }
+                     },
+                     "params" : {
+                        "Endpoint" : "https://example.com",
+                        "Region" : "eusc-de-east-1"
+                     }
+                  },
+                  {
+                     "documentation" : "An explicit endpoint with UseDualStack in the aws-eusc partition is an error",
+                     "expect" : {
+                        "error" : "Invalid Configuration: Dualstack and custom endpoint are not supported"
+                     },
+                     "params" : {
+                        "Endpoint" : "https://example.com",
+                        "Region" : "eusc-de-east-1",
+                        "UseDualStack" : true
+                     }
+                  },
+                  {
+                     "documentation" : "us-gov-west-1 resolves to the regional endpoint",
+                     "expect" : {
+                        "endpoint" : {
+                           "url" : "https://management.us-gov-west-1.kiro.dev"
+                        }
+                     },
+                     "params" : {
+                        "Region" : "us-gov-west-1"
+                     }
+                  },
+                  {
+                     "documentation" : "Missing Region and endpoint is an error",
+                     "expect" : {
+                        "error" : "Invalid Configuration: Missing Region"
+                     },
+                     "params" : {}
+                  }
+               ],
+               "version" : "1.0"
+            }
+         },
+         "type" : "service",
+         "version" : "2025-01-12"
+      },
+      "com.amazonaws.kiroadmin#ListAssignments" : {
+         "errors" : [
+            {
+               "target" : "com.amazonaws.kiroadmin#AccessDeniedException"
+            },
+            {
+               "target" : "com.amazonaws.kiroadmin#InternalServerException"
+            },
+            {
+               "target" : "com.amazonaws.kiroadmin#ResourceNotFoundException"
+            },
+            {
+               "target" : "com.amazonaws.kiroadmin#ThrottlingException"
+            },
+            {
+               "target" : "com.amazonaws.kiroadmin#ValidationException"
+            }
+         ],
+         "input" : {
+            "target" : "com.amazonaws.kiroadmin#ListAssignmentsRequest"
+         },
+         "output" : {
+            "target" : "com.amazonaws.kiroadmin#ListAssignmentsResponse"
+         },
+         "traits" : {
+            "smithy.api#documentation" : "Lists the users and groups subscribed to a Kiro tier, or the users and groups in your\naccount's credit pool.\n\nSet `assignmentCategory` to `SUBSCRIPTION` to list subscribed users and groups across all\nKiro tiers. Set it to `CREDIT_POOL` to list the users and\ngroups in the credit pool. The results are the assignments you created with CreateAssignment. A group\nis listed once, not expanded into its members.",
+            "smithy.api#paginated" : {
+               "inputToken" : "nextToken",
+               "items" : "assignments",
+               "outputToken" : "nextToken",
+               "pageSize" : "maxResults"
+            },
+            "smithy.api#readonly" : {}
+         },
+         "type" : "operation"
+      },
+      "com.amazonaws.kiroadmin#ListAssignmentsRequest" : {
+         "members" : {
+            "assignmentCategory" : {
+               "target" : "com.amazonaws.kiroadmin#AssignmentCategory",
+               "traits" : {
+                  "smithy.api#documentation" : "Which assignments to list: subscriptions to a Kiro tier, or credit pool assignments.",
+                  "smithy.api#required" : {}
+               }
+            },
+            "maxResults" : {
+               "target" : "smithy.api#Integer",
+               "traits" : {
+                  "smithy.api#documentation" : "The maximum number of results to return in one response. The response can contain fewer results even\nwhen more are available; use `nextToken` to get them.",
+                  "smithy.api#range" : {
+                     "max" : 100,
+                     "min" : 1
+                  }
+               }
+            },
+            "nextToken" : {
+               "target" : "com.amazonaws.kiroadmin#Base64EncodedPaginationToken",
+               "traits" : {
+                  "smithy.api#documentation" : "The token for the next page of results, from the `nextToken` of a previous response. Use the same\nfilter values as the request that returned the token."
+               }
+            }
+         },
+         "traits" : {
+            "smithy.api#input" : {}
+         },
+         "type" : "structure"
+      },
+      "com.amazonaws.kiroadmin#ListAssignmentsResponse" : {
+         "members" : {
+            "assignments" : {
+               "target" : "com.amazonaws.kiroadmin#AssignmentSummaryList",
+               "traits" : {
+                  "smithy.api#documentation" : "The users and groups assigned to a Kiro subscription tier or to the credit pool, according to\n`assignmentCategory`.",
+                  "smithy.api#required" : {}
+               }
+            },
+            "nextToken" : {
+               "target" : "com.amazonaws.kiroadmin#Base64EncodedPaginationToken",
+               "traits" : {
+                  "smithy.api#documentation" : "The token to use in a later request to get the next page of results. Absent when there are no more\nresults."
+               }
+            }
+         },
+         "traits" : {
+            "smithy.api#output" : {}
+         },
+         "type" : "structure"
+      },
+      "com.amazonaws.kiroadmin#ListCreditPurchases" : {
+         "errors" : [
+            {
+               "target" : "com.amazonaws.kiroadmin#AccessDeniedException"
+            },
+            {
+               "target" : "com.amazonaws.kiroadmin#InternalServerException"
+            },
+            {
+               "target" : "com.amazonaws.kiroadmin#ResourceNotFoundException"
+            },
+            {
+               "target" : "com.amazonaws.kiroadmin#ThrottlingException"
+            },
+            {
+               "target" : "com.amazonaws.kiroadmin#ValidationException"
+            }
+         ],
+         "input" : {
+            "target" : "com.amazonaws.kiroadmin#ListCreditPurchasesRequest"
+         },
+         "output" : {
+            "target" : "com.amazonaws.kiroadmin#ListCreditPurchasesResponse"
+         },
+         "traits" : {
+            "smithy.api#documentation" : "Lists the credit purchases for the credit pool.",
+            "smithy.api#paginated" : {
+               "inputToken" : "nextToken",
+               "items" : "creditPurchases",
+               "outputToken" : "nextToken",
+               "pageSize" : "maxResults"
+            },
+            "smithy.api#readonly" : {}
+         },
+         "type" : "operation"
+      },
+      "com.amazonaws.kiroadmin#ListCreditPurchasesRequest" : {
+         "members" : {
+            "maxResults" : {
+               "target" : "smithy.api#Integer",
+               "traits" : {
+                  "smithy.api#documentation" : "The maximum number of results to return in one response. The response can contain fewer results even\nwhen more are available; use `nextToken` to get them.",
+                  "smithy.api#range" : {
+                     "max" : 100,
+                     "min" : 1
+                  }
+               }
+            },
+            "nextToken" : {
+               "target" : "com.amazonaws.kiroadmin#Base64EncodedPaginationToken",
+               "traits" : {
+                  "smithy.api#documentation" : "The token for the next page of results, from the `nextToken` of a previous response. Use the same\nfilter values as the request that returned the token."
+               }
+            },
+            "status" : {
+               "target" : "com.amazonaws.kiroadmin#CreditPurchaseStatus",
+               "traits" : {
+                  "smithy.api#documentation" : "Return only purchases with this status."
+               }
+            }
+         },
+         "traits" : {
+            "smithy.api#input" : {}
+         },
+         "type" : "structure"
+      },
+      "com.amazonaws.kiroadmin#ListCreditPurchasesResponse" : {
+         "members" : {
+            "creditPurchases" : {
+               "target" : "com.amazonaws.kiroadmin#CreditPurchaseList",
+               "traits" : {
+                  "smithy.api#documentation" : "The credit purchases for the credit pool that match `status`, if you specified one.",
+                  "smithy.api#required" : {}
+               }
+            },
+            "nextToken" : {
+               "target" : "com.amazonaws.kiroadmin#Base64EncodedPaginationToken",
+               "traits" : {
+                  "smithy.api#documentation" : "The token to use in a later request to get the next page of results. Absent when there are no more\nresults."
+               }
+            }
+         },
+         "traits" : {
+            "smithy.api#output" : {}
+         },
+         "type" : "structure"
+      },
+      "com.amazonaws.kiroadmin#ListGroups" : {
+         "errors" : [
+            {
+               "target" : "com.amazonaws.kiroadmin#AccessDeniedException"
+            },
+            {
+               "target" : "com.amazonaws.kiroadmin#InternalServerException"
+            },
+            {
+               "target" : "com.amazonaws.kiroadmin#ResourceNotFoundException"
+            },
+            {
+               "target" : "com.amazonaws.kiroadmin#ThrottlingException"
+            },
+            {
+               "target" : "com.amazonaws.kiroadmin#ValidationException"
+            }
+         ],
+         "input" : {
+            "target" : "com.amazonaws.kiroadmin#ListGroupsRequest"
+         },
+         "output" : {
+            "target" : "com.amazonaws.kiroadmin#ListGroupsResponse"
+         },
+         "traits" : {
+            "smithy.api#documentation" : "Lists the groups in the external identity provider connected to your Kiro profile. Pass the ARN of\nyour credit pool instead of the profile ARN to list only the groups in the credit pool. For profiles\nthat use IAM Identity Center, use the Identity Store ListGroups operation instead.",
+            "smithy.api#paginated" : {
+               "inputToken" : "nextToken",
+               "items" : "groups",
+               "outputToken" : "nextToken",
+               "pageSize" : "maxResults"
+            },
+            "smithy.api#readonly" : {}
+         },
+         "type" : "operation"
+      },
+      "com.amazonaws.kiroadmin#ListGroupsRequest" : {
+         "members" : {
+            "maxResults" : {
+               "target" : "smithy.api#Integer",
+               "traits" : {
+                  "smithy.api#documentation" : "The maximum number of results to return in one response. The response can contain fewer results even\nwhen more are available; use `nextToken` to get them.",
+                  "smithy.api#range" : {
+                     "max" : 100,
+                     "min" : 1
+                  }
+               }
+            },
+            "nextToken" : {
+               "target" : "com.amazonaws.kiroadmin#Base64EncodedPaginationToken",
+               "traits" : {
+                  "smithy.api#documentation" : "The token for the next page of results, from the `nextToken` of a previous response."
+               }
+            },
+            "profileArn" : {
+               "target" : "com.amazonaws.kiroadmin#ProfileOrCreditPoolArn",
+               "traits" : {
+                  "smithy.api#documentation" : "The Amazon Resource Name (ARN) of your Kiro profile, or of its credit pool.",
+                  "smithy.api#required" : {}
+               }
+            }
+         },
+         "traits" : {
+            "smithy.api#input" : {}
+         },
+         "type" : "structure"
+      },
+      "com.amazonaws.kiroadmin#ListGroupsResponse" : {
+         "members" : {
+            "groups" : {
+               "target" : "com.amazonaws.kiroadmin#Groups",
+               "traits" : {
+                  "smithy.api#documentation" : "The groups in the external identity provider that is connected to the specified Kiro profile, or in the\nspecified credit pool.",
+                  "smithy.api#required" : {}
+               }
+            },
+            "nextToken" : {
+               "target" : "com.amazonaws.kiroadmin#Base64EncodedPaginationToken",
+               "traits" : {
+                  "smithy.api#documentation" : "The token to use in a later request to get the next page of results. Absent when there are no more\nresults."
+               }
+            }
+         },
+         "traits" : {
+            "smithy.api#output" : {}
+         },
+         "type" : "structure"
+      },
+      "com.amazonaws.kiroadmin#ListProfiles" : {
+         "errors" : [
+            {
+               "target" : "com.amazonaws.kiroadmin#AccessDeniedException"
+            },
+            {
+               "target" : "com.amazonaws.kiroadmin#InternalServerException"
+            },
+            {
+               "target" : "com.amazonaws.kiroadmin#ThrottlingException"
+            },
+            {
+               "target" : "com.amazonaws.kiroadmin#ValidationException"
+            }
+         ],
+         "input" : {
+            "target" : "com.amazonaws.kiroadmin#ListProfilesRequest"
+         },
+         "output" : {
+            "target" : "com.amazonaws.kiroadmin#ListProfilesResponse"
+         },
+         "traits" : {
+            "smithy.api#documentation" : "Lists one or more Kiro profiles that you have created.",
+            "smithy.api#paginated" : {
+               "inputToken" : "nextToken",
+               "items" : "profiles",
+               "outputToken" : "nextToken",
+               "pageSize" : "maxResults"
+            },
+            "smithy.api#readonly" : {},
+            "smithy.test#smokeTests" : [
+               {
+                  "expect" : {
+                     "success" : {}
+                  },
+                  "id" : "ListProfilesSuccess",
+                  "params" : {},
+                  "vendorParams" : {
+                     "region" : "us-east-1"
+                  },
+                  "vendorParamsShape" : "aws.test#AwsVendorParams"
+               }
+            ],
+            "smithy.waiters#waitable" : {
+               "ProfileActive" : {
+                  "acceptors" : [
+                     {
+                        "matcher" : {
+                           "output" : {
+                              "comparator" : "allStringEquals",
+                              "expected" : "ACTIVE",
+                              "path" : "profiles[].status"
+                           }
+                        },
+                        "state" : "success"
+                     },
+                     {
+                        "matcher" : {
+                           "output" : {
+                              "comparator" : "anyStringEquals",
+                              "expected" : "CREATE_FAILED",
+                              "path" : "profiles[].status"
+                           }
+                        },
+                        "state" : "failure"
+                     },
+                     {
+                        "matcher" : {
+                           "output" : {
+                              "comparator" : "anyStringEquals",
+                              "expected" : "UPDATE_FAILED",
+                              "path" : "profiles[].status"
+                           }
+                        },
+                        "state" : "failure"
+                     },
+                     {
+                        "matcher" : {
+                           "output" : {
+                              "comparator" : "anyStringEquals",
+                              "expected" : "DELETING",
+                              "path" : "profiles[].status"
+                           }
+                        },
+                        "state" : "failure"
+                     },
+                     {
+                        "matcher" : {
+                           "output" : {
+                              "comparator" : "anyStringEquals",
+                              "expected" : "DELETE_FAILED",
+                              "path" : "profiles[].status"
+                           }
+                        },
+                        "state" : "failure"
+                     }
+                  ],
+                  "documentation" : "Waits until the account's Kiro profile is ACTIVE. An account has at most one Kiro profile, so the waiter checks the status of the profile that ListProfiles returns. The waiter fails if the profile is CREATE_FAILED, UPDATE_FAILED, DELETING, or DELETE_FAILED. While ListProfiles returns no profile, the waiter keeps polling until it times out."
+               }
+            }
+         },
+         "type" : "operation"
+      },
+      "com.amazonaws.kiroadmin#ListProfilesRequest" : {
+         "members" : {
+            "maxResults" : {
+               "target" : "smithy.api#Integer",
+               "traits" : {
+                  "smithy.api#documentation" : "The maximum number of results to return in one response.",
+                  "smithy.api#range" : {
+                     "max" : 100,
+                     "min" : 1
+                  }
+               }
+            },
+            "nextToken" : {
+               "target" : "com.amazonaws.kiroadmin#Base64EncodedPaginationToken",
+               "traits" : {
+                  "smithy.api#documentation" : "The token for the next page of results, from the previous response."
+               }
+            }
+         },
+         "traits" : {
+            "smithy.api#input" : {}
+         },
+         "type" : "structure"
+      },
+      "com.amazonaws.kiroadmin#ListProfilesResponse" : {
+         "members" : {
+            "nextToken" : {
+               "target" : "com.amazonaws.kiroadmin#Base64EncodedPaginationToken",
+               "traits" : {
+                  "smithy.api#documentation" : "The token for the next page of results. Absent when there are no more results."
+               }
+            },
+            "profiles" : {
+               "target" : "com.amazonaws.kiroadmin#ProfileList",
+               "traits" : {
+                  "smithy.api#documentation" : "The Kiro profiles in your AWS account.",
+                  "smithy.api#required" : {}
+               }
+            }
+         },
+         "traits" : {
+            "smithy.api#output" : {}
+         },
+         "type" : "structure"
+      },
+      "com.amazonaws.kiroadmin#ListUsageLimits" : {
+         "errors" : [
+            {
+               "target" : "com.amazonaws.kiroadmin#AccessDeniedException"
+            },
+            {
+               "target" : "com.amazonaws.kiroadmin#InternalServerException"
+            },
+            {
+               "target" : "com.amazonaws.kiroadmin#ResourceNotFoundException"
+            },
+            {
+               "target" : "com.amazonaws.kiroadmin#ThrottlingException"
+            },
+            {
+               "target" : "com.amazonaws.kiroadmin#ValidationException"
+            }
+         ],
+         "input" : {
+            "target" : "com.amazonaws.kiroadmin#ListUsageLimitsRequest"
+         },
+         "output" : {
+            "target" : "com.amazonaws.kiroadmin#ListUsageLimitsResponse"
+         },
+         "traits" : {
+            "smithy.api#documentation" : "Lists the credit usage limits set for the credit pool, its groups, and its users. Each limit is the\none currently in effect for its scope.",
+            "smithy.api#paginated" : {
+               "inputToken" : "nextToken",
+               "items" : "usageLimits",
+               "outputToken" : "nextToken",
+               "pageSize" : "maxResults"
+            },
+            "smithy.api#readonly" : {}
+         },
+         "type" : "operation"
+      },
+      "com.amazonaws.kiroadmin#ListUsageLimitsRequest" : {
+         "members" : {
+            "maxResults" : {
+               "target" : "smithy.api#Integer",
+               "traits" : {
+                  "smithy.api#documentation" : "The maximum number of results to return in one response. The response can contain fewer results even when more are available; use `nextToken` to get them.",
+                  "smithy.api#range" : {
+                     "max" : 1000,
+                     "min" : 1
+                  }
+               }
+            },
+            "nextToken" : {
+               "target" : "com.amazonaws.kiroadmin#Base64EncodedPaginationToken",
+               "traits" : {
+                  "smithy.api#documentation" : "The token for the next page of results, from the `nextToken` of a previous response. Use the same filter values as the request that returned the token."
+               }
+            },
+            "resourceType" : {
+               "target" : "com.amazonaws.kiroadmin#ResourceType",
+               "traits" : {
+                  "smithy.api#documentation" : "Return only limits on this resource. If you don't specify a resource type, the response includes limits on every resource."
+               }
+            },
+            "scope" : {
+               "target" : "com.amazonaws.kiroadmin#UsageLimitScope",
+               "traits" : {
+                  "smithy.api#documentation" : "Return only limits set at this scope. If you don't specify a scope, the response includes limits at every scope."
+               }
+            },
+            "scopeId" : {
+               "target" : "smithy.api#String",
+               "traits" : {
+                  "smithy.api#documentation" : "Return only the limit for this ID: your AWS account ID for `POOL`, the group ID for `GROUP`, or the\nuser ID for `USER`. Use with `scope`.",
+                  "smithy.api#length" : {
+                     "max" : 128,
+                     "min" : 1
+                  }
+               }
+            }
+         },
+         "traits" : {
+            "smithy.api#input" : {}
+         },
+         "type" : "structure"
+      },
+      "com.amazonaws.kiroadmin#ListUsageLimitsResponse" : {
+         "members" : {
+            "nextToken" : {
+               "target" : "com.amazonaws.kiroadmin#Base64EncodedPaginationToken",
+               "traits" : {
+                  "smithy.api#documentation" : "The token to use in a later request to get the next page of results. Absent when there are no more results."
+               }
+            },
+            "usageLimits" : {
+               "target" : "com.amazonaws.kiroadmin#UsageLimitList",
+               "traits" : {
+                  "smithy.api#documentation" : "The credit usage limits that match the request filters.",
+                  "smithy.api#required" : {}
+               }
+            }
+         },
+         "traits" : {
+            "smithy.api#output" : {}
+         },
+         "type" : "structure"
+      },
+      "com.amazonaws.kiroadmin#ListUsers" : {
+         "errors" : [
+            {
+               "target" : "com.amazonaws.kiroadmin#AccessDeniedException"
+            },
+            {
+               "target" : "com.amazonaws.kiroadmin#InternalServerException"
+            },
+            {
+               "target" : "com.amazonaws.kiroadmin#ResourceNotFoundException"
+            },
+            {
+               "target" : "com.amazonaws.kiroadmin#ThrottlingException"
+            },
+            {
+               "target" : "com.amazonaws.kiroadmin#ValidationException"
+            }
+         ],
+         "input" : {
+            "target" : "com.amazonaws.kiroadmin#ListUsersRequest"
+         },
+         "output" : {
+            "target" : "com.amazonaws.kiroadmin#ListUsersResponse"
+         },
+         "traits" : {
+            "smithy.api#documentation" : "Lists the users in the external identity provider connected to your Kiro profile. For profiles that\nuse IAM Identity Center, use the Identity Store ListUsers operation instead.",
+            "smithy.api#paginated" : {
+               "inputToken" : "nextToken",
+               "items" : "users",
+               "outputToken" : "nextToken",
+               "pageSize" : "maxResults"
+            },
+            "smithy.api#readonly" : {}
+         },
+         "type" : "operation"
+      },
+      "com.amazonaws.kiroadmin#ListUsersRequest" : {
+         "members" : {
+            "maxResults" : {
+               "target" : "smithy.api#Integer",
+               "traits" : {
+                  "smithy.api#documentation" : "The maximum number of results to return in one response. The response can contain fewer results even\nwhen more are available; use `nextToken` to get them.",
+                  "smithy.api#range" : {
+                     "max" : 100,
+                     "min" : 1
+                  }
+               }
+            },
+            "nextToken" : {
+               "target" : "com.amazonaws.kiroadmin#Base64EncodedPaginationToken",
+               "traits" : {
+                  "smithy.api#documentation" : "The token for the next page of results, from the `nextToken` of a previous response."
+               }
+            },
+            "profileArn" : {
+               "target" : "com.amazonaws.kiroadmin#ProfileArn",
+               "traits" : {
+                  "smithy.api#documentation" : "The Amazon Resource Name (ARN) of your Kiro profile.",
+                  "smithy.api#required" : {}
+               }
+            }
+         },
+         "traits" : {
+            "smithy.api#input" : {}
+         },
+         "type" : "structure"
+      },
+      "com.amazonaws.kiroadmin#ListUsersResponse" : {
+         "members" : {
+            "nextToken" : {
+               "target" : "com.amazonaws.kiroadmin#Base64EncodedPaginationToken",
+               "traits" : {
+                  "smithy.api#documentation" : "The token to use in a later request to get the next page of results. Absent when there are no more\nresults."
+               }
+            },
+            "users" : {
+               "target" : "com.amazonaws.kiroadmin#Users",
+               "traits" : {
+                  "smithy.api#documentation" : "The users in the external identity provider that is connected to the specified Kiro profile.",
+                  "smithy.api#required" : {}
+               }
+            }
+         },
+         "traits" : {
+            "smithy.api#output" : {}
+         },
+         "type" : "structure"
+      },
+      "com.amazonaws.kiroadmin#Name" : {
+         "members" : {
+            "familyName" : {
+               "target" : "com.amazonaws.kiroadmin#FamilyName",
+               "traits" : {
+                  "smithy.api#documentation" : "The user's family name."
+               }
+            },
+            "givenName" : {
+               "target" : "com.amazonaws.kiroadmin#GivenName",
+               "traits" : {
+                  "smithy.api#documentation" : "The user's given name."
+               }
+            }
+         },
+         "traits" : {
+            "smithy.api#documentation" : "The user's full name."
+         },
+         "type" : "structure"
+      },
+      "com.amazonaws.kiroadmin#OIDCClaimKeys" : {
+         "members" : {
+            "appClaimKey" : {
+               "target" : "com.amazonaws.kiroadmin#ClaimKey",
+               "traits" : {
+                  "smithy.api#documentation" : "The name of the claim that holds the application's client ID. Must be `aud`.",
+                  "smithy.api#required" : {}
+               }
+            },
+            "tokenIdClaimKey" : {
+               "target" : "com.amazonaws.kiroadmin#ClaimKey",
+               "traits" : {
+                  "smithy.api#documentation" : "The name of the claim that holds the token's unique ID.",
+                  "smithy.api#required" : {}
+               }
+            },
+            "userIdClaimKey" : {
+               "target" : "com.amazonaws.kiroadmin#ClaimKey",
+               "traits" : {
+                  "smithy.api#documentation" : "The name of the claim that holds the user's ID, such as `sub`.",
+                  "smithy.api#required" : {}
+               }
+            }
+         },
+         "traits" : {
+            "smithy.api#documentation" : "The names of the claims in an identity provider's tokens that Kiro reads to identify users."
+         },
+         "type" : "structure"
+      },
+      "com.amazonaws.kiroadmin#PaymentModel" : {
+         "members" : {
+            "POSTPAID" : {
+               "target" : "smithy.api#Unit",
+               "traits" : {
+                  "smithy.api#documentation" : "Usage is billed at the end of the billing cycle.",
+                  "smithy.api#enumValue" : "POSTPAID"
+               }
+            },
+            "PREPAID" : {
+               "target" : "smithy.api#Unit",
+               "traits" : {
+                  "smithy.api#documentation" : "Seats and credits are bought in advance.",
+                  "smithy.api#enumValue" : "PREPAID"
+               }
+            }
+         },
+         "traits" : {
+            "smithy.api#documentation" : "How your account pays, or would pay, for its credit pool.\n\n- `POSTPAID` - Usage is billed at the end of the billing cycle.\n- `PREPAID` - Seats and credits are bought in advance."
+         },
+         "type" : "enum"
+      },
+      "com.amazonaws.kiroadmin#PaymentModelOperations" : {
+         "operations" : [
+            {
+               "target" : "com.amazonaws.kiroadmin#GetPaymentModelEligibility"
+            }
+         ],
+         "type" : "resource"
+      },
+      "com.amazonaws.kiroadmin#PrincipalId" : {
+         "traits" : {
+            "smithy.api#documentation" : "The ID of a user or group: the IAM Identity Center user or group ID, or the ID in your external identity provider.",
+            "smithy.api#length" : {
+               "max" : 256,
+               "min" : 1
+            },
+            "smithy.api#pattern" : "^[a-zA-Z0-9-]*$"
+         },
+         "type" : "string"
+      },
+      "com.amazonaws.kiroadmin#PrincipalType" : {
+         "members" : {
+            "GROUP" : {
+               "target" : "smithy.api#Unit",
+               "traits" : {
+                  "smithy.api#documentation" : "The principal is a group in the identity source of the Kiro profile.",
+                  "smithy.api#enumValue" : "GROUP"
+               }
+            },
+            "USER" : {
+               "target" : "smithy.api#Unit",
+               "traits" : {
+                  "smithy.api#documentation" : "The principal is a user in the identity source of the Kiro profile.",
+                  "smithy.api#enumValue" : "USER"
+               }
+            }
+         },
+         "traits" : {
+            "smithy.api#documentation" : "Whether a principal ID is for a user or a group."
+         },
+         "type" : "enum"
+      },
+      "com.amazonaws.kiroadmin#Profile" : {
+         "members" : {
+            "arn" : {
+               "target" : "com.amazonaws.kiroadmin#ProfileArn",
+               "traits" : {
+                  "smithy.api#documentation" : "The Amazon Resource Name (ARN) of the profile.",
+                  "smithy.api#required" : {}
+               }
+            },
+            "creditPools" : {
+               "target" : "com.amazonaws.kiroadmin#CreditPoolList",
+               "traits" : {
+                  "smithy.api#documentation" : "The profile's credit pool. Absent until the credit pool is created."
+               }
+            },
+            "description" : {
+               "target" : "com.amazonaws.kiroadmin#ProfileDescription",
+               "traits" : {
+                  "smithy.api#documentation" : "The description of the profile."
+               }
+            },
+            "identityDetails" : {
+               "target" : "com.amazonaws.kiroadmin#IdentityDetails",
+               "traits" : {
+                  "smithy.api#documentation" : "The identity source that the profile's users and groups come from."
+               }
+            },
+            "profileName" : {
+               "target" : "com.amazonaws.kiroadmin#ProfileName",
+               "traits" : {
+                  "smithy.api#documentation" : "The name of the profile.",
+                  "smithy.api#required" : {}
+               }
+            },
+            "status" : {
+               "target" : "com.amazonaws.kiroadmin#ProfileStatus",
+               "traits" : {
+                  "smithy.api#documentation" : "The status of the profile."
+               }
+            }
+         },
+         "traits" : {
+            "smithy.api#documentation" : "A Kiro profile, with its identity source and credit pools."
+         },
+         "type" : "structure"
+      },
+      "com.amazonaws.kiroadmin#ProfileArn" : {
+         "traits" : {
+            "smithy.api#documentation" : "The Amazon Resource Name (ARN) of a Kiro profile.",
+            "smithy.api#length" : {
+               "max" : 950,
+               "min" : 0
+            },
+            "smithy.api#pattern" : "^arn:[-.a-z0-9]{1,63}:(codewhisperer|transform):[-.a-z0-9]{1,63}:\\d{12}:profile\\/([a-zA-Z0-9]{12}|[a-z0-9]{24})$"
+         },
+         "type" : "string"
+      },
+      "com.amazonaws.kiroadmin#ProfileDescription" : {
+         "traits" : {
+            "smithy.api#documentation" : "A description of a Kiro profile. Contains only letters, numbers, whitespace, hyphens (-), and\nunderscores (_).",
+            "smithy.api#length" : {
+               "max" : 256,
+               "min" : 1
+            },
+            "smithy.api#pattern" : "^[\\sa-zA-Z0-9_-]*$"
+         },
+         "type" : "string"
+      },
+      "com.amazonaws.kiroadmin#ProfileList" : {
+         "member" : {
+            "target" : "com.amazonaws.kiroadmin#Profile"
+         },
+         "type" : "list"
+      },
+      "com.amazonaws.kiroadmin#ProfileName" : {
+         "traits" : {
+            "smithy.api#documentation" : "The name of a Kiro profile. Starts with a letter and contains only letters, numbers, hyphens (-),\nand underscores (_).",
+            "smithy.api#length" : {
+               "max" : 100,
+               "min" : 1
+            },
+            "smithy.api#pattern" : "^[a-zA-Z][a-zA-Z0-9_-]*$"
+         },
+         "type" : "string"
+      },
+      "com.amazonaws.kiroadmin#ProfileOperations" : {
+         "operations" : [
+            {
+               "target" : "com.amazonaws.kiroadmin#CreateProfile"
+            },
+            {
+               "target" : "com.amazonaws.kiroadmin#DeleteProfile"
+            },
+            {
+               "target" : "com.amazonaws.kiroadmin#ListProfiles"
+            },
+            {
+               "target" : "com.amazonaws.kiroadmin#UpdateProfile"
+            }
+         ],
+         "type" : "resource"
+      },
+      "com.amazonaws.kiroadmin#ProfileOrCreditPoolArn" : {
+         "traits" : {
+            "smithy.api#documentation" : "The Amazon Resource Name (ARN) of a Kiro profile or of its credit pool.",
+            "smithy.api#length" : {
+               "max" : 950,
+               "min" : 0
+            },
+            "smithy.api#pattern" : "^arn:[-.a-z0-9]{1,63}:(codewhisperer|transform):[-.a-z0-9]{1,63}:\\d{12}:profile\\/(([a-zA-Z0-9]){12}|[a-z0-9]{24}|[a-fA-F0-9]{8}-[a-fA-F0-9]{4}-[a-fA-F0-9]{4}-[a-fA-F0-9]{4}-[a-fA-F0-9]{12})$"
+         },
+         "type" : "string"
+      },
+      "com.amazonaws.kiroadmin#ProfileStatus" : {
+         "members" : {
+            "ACTIVE" : {
+               "target" : "smithy.api#Unit",
+               "traits" : {
+                  "smithy.api#documentation" : "The profile is ready to use.",
+                  "smithy.api#enumValue" : "ACTIVE"
+               }
+            },
+            "CREATE_FAILED" : {
+               "target" : "smithy.api#Unit",
+               "traits" : {
+                  "smithy.api#documentation" : "The profile couldn't be created.",
+                  "smithy.api#enumValue" : "CREATE_FAILED"
+               }
+            },
+            "CREATING" : {
+               "target" : "smithy.api#Unit",
+               "traits" : {
+                  "smithy.api#documentation" : "The profile is being created.",
+                  "smithy.api#enumValue" : "CREATING"
+               }
+            },
+            "DELETE_FAILED" : {
+               "target" : "smithy.api#Unit",
+               "traits" : {
+                  "smithy.api#documentation" : "The profile couldn't be deleted.",
+                  "smithy.api#enumValue" : "DELETE_FAILED"
+               }
+            },
+            "DELETING" : {
+               "target" : "smithy.api#Unit",
+               "traits" : {
+                  "smithy.api#documentation" : "The profile is being deleted.",
+                  "smithy.api#enumValue" : "DELETING"
+               }
+            },
+            "UPDATE_FAILED" : {
+               "target" : "smithy.api#Unit",
+               "traits" : {
+                  "smithy.api#documentation" : "The profile couldn't be updated.",
+                  "smithy.api#enumValue" : "UPDATE_FAILED"
+               }
+            },
+            "UPDATING" : {
+               "target" : "smithy.api#Unit",
+               "traits" : {
+                  "smithy.api#documentation" : "The profile is being updated.",
+                  "smithy.api#enumValue" : "UPDATING"
+               }
+            }
+         },
+         "traits" : {
+            "smithy.api#documentation" : "The status of a profile.\n\n- `ACTIVE` - The profile is ready to use.\n- `CREATING` - The profile is being created.\n- `CREATE_FAILED` - The profile couldn't be created.\n- `UPDATING` - The profile is being updated.\n- `UPDATE_FAILED` - The profile couldn't be updated.\n- `DELETING` - The profile is being deleted.\n- `DELETE_FAILED` - The profile couldn't be deleted."
+         },
+         "type" : "enum"
+      },
+      "com.amazonaws.kiroadmin#RecommendationsWithReferencesPreference" : {
+         "members" : {
+            "ALLOW" : {
+               "target" : "smithy.api#Unit",
+               "traits" : {
+                  "smithy.api#documentation" : "Return code suggestions that match public code, with a reference to the code.",
+                  "smithy.api#enumValue" : "ALLOW"
+               }
+            },
+            "BLOCK" : {
+               "target" : "smithy.api#Unit",
+               "traits" : {
+                  "smithy.api#documentation" : "Don't return code suggestions that match public code.",
+                  "smithy.api#enumValue" : "BLOCK"
+               }
+            }
+         },
+         "traits" : {
+            "smithy.api#documentation" : "Whether Kiro returns code suggestions that match public code."
+         },
+         "type" : "enum"
+      },
+      "com.amazonaws.kiroadmin#ReferenceTrackerConfiguration" : {
+         "members" : {
+            "recommendationsWithReferences" : {
+               "target" : "com.amazonaws.kiroadmin#RecommendationsWithReferencesPreference",
+               "traits" : {
+                  "smithy.api#documentation" : "Whether Kiro returns code suggestions that match public code and include a reference to it.\n\n- `ALLOW` - Return these suggestions, with their references.\n- `BLOCK` - Don't return these suggestions.",
+                  "smithy.api#required" : {}
+               }
+            }
+         },
+         "traits" : {
+            "smithy.api#documentation" : "The configuration for code suggestions that match publicly available code."
+         },
+         "type" : "structure"
+      },
+      "com.amazonaws.kiroadmin#ResourceArn" : {
+         "traits" : {
+            "smithy.api#length" : {
+               "max" : 1224,
+               "min" : 0
+            },
+            "smithy.api#pattern" : "^arn:([-.a-z0-9]{1,63}:){2}([-.a-z0-9]{0,63}:){2}([a-zA-Z0-9-_:/]){1,1023}$"
+         },
+         "type" : "string"
+      },
+      "com.amazonaws.kiroadmin#ResourceNotFoundException" : {
+         "members" : {
+            "message" : {
+               "target" : "smithy.api#String",
+               "traits" : {
+                  "smithy.api#documentation" : "A description of the error.",
+                  "smithy.api#required" : {}
+               }
+            }
+         },
+         "traits" : {
+            "smithy.api#documentation" : "The specified resource doesn't exist.\n",
+            "smithy.api#error" : "client",
+            "smithy.api#httpError" : 404
+         },
+         "type" : "structure"
+      },
+      "com.amazonaws.kiroadmin#ResourceType" : {
+         "members" : {
+            "CREDIT" : {
+               "target" : "smithy.api#Unit",
+               "traits" : {
+                  "smithy.api#documentation" : "Kiro credits.",
+                  "smithy.api#enumValue" : "CREDIT"
+               }
+            }
+         },
+         "traits" : {
+            "smithy.api#documentation" : "The resource a usage limit applies to."
+         },
+         "type" : "enum"
+      },
+      "com.amazonaws.kiroadmin#RoleArn" : {
+         "traits" : {
+            "smithy.api#documentation" : "The Amazon Resource Name (ARN) of an IAM role.",
+            "smithy.api#length" : {
+               "max" : 2048,
+               "min" : 17
+            },
+            "smithy.api#pattern" : "^arn:[^:]*:iam::[^:]*:role\\/.{1,576}$"
+         },
+         "type" : "string"
+      },
+      "com.amazonaws.kiroadmin#SSOIdentityDetails" : {
+         "members" : {
+            "instanceArn" : {
+               "target" : "com.amazonaws.kiroadmin#SSOInstanceArn",
+               "traits" : {
+                  "smithy.api#documentation" : "The Amazon Resource Name (ARN) of the IAM Identity Center instance.",
+                  "smithy.api#required" : {}
+               }
+            },
+            "ssoRegion" : {
+               "target" : "com.amazonaws.kiroadmin#SSORegion",
+               "traits" : {
+                  "smithy.api#documentation" : "The AWS Region of the IAM Identity Center instance."
+               }
+            }
+         },
+         "traits" : {
+            "smithy.api#documentation" : "The IAM Identity Center instance a profile uses."
+         },
+         "type" : "structure"
+      },
+      "com.amazonaws.kiroadmin#SSOIdentitySource" : {
+         "members" : {
+            "instanceArn" : {
+               "target" : "com.amazonaws.kiroadmin#SSOInstanceArn",
+               "traits" : {
+                  "smithy.api#documentation" : "The Amazon Resource Name (ARN) of the IAM Identity Center instance.",
+                  "smithy.api#required" : {}
+               }
+            },
+            "ssoRegion" : {
+               "target" : "com.amazonaws.kiroadmin#SSORegion",
+               "traits" : {
+                  "smithy.api#documentation" : "The AWS Region of the IAM Identity Center instance. Required when you create a profile."
+               }
+            }
+         },
+         "traits" : {
+            "smithy.api#documentation" : "An IAM Identity Center instance to use as a profile's identity source."
+         },
+         "type" : "structure"
+      },
+      "com.amazonaws.kiroadmin#SSOInstanceArn" : {
+         "traits" : {
+            "smithy.api#documentation" : "The Amazon Resource Name (ARN) of an IAM Identity Center instance.",
+            "smithy.api#length" : {
+               "max" : 1224,
+               "min" : 10
+            },
+            "smithy.api#pattern" : "^arn:aws(-[a-z]{1,5}){0,3}:sso:::instance/(sso)?ins-[a-zA-Z0-9-.]{16}$"
+         },
+         "type" : "string"
+      },
+      "com.amazonaws.kiroadmin#SSORegion" : {
+         "traits" : {
+            "smithy.api#documentation" : "An AWS Region code, such as `us-east-1`.",
+            "smithy.api#length" : {
+               "max" : 63,
+               "min" : 1
+            },
+            "smithy.api#pattern" : "^[-a-z0-9]{1,63}$"
+         },
+         "type" : "string"
+      },
+      "com.amazonaws.kiroadmin#SetUsageLimit" : {
+         "errors" : [
+            {
+               "target" : "com.amazonaws.kiroadmin#AccessDeniedException"
+            },
+            {
+               "target" : "com.amazonaws.kiroadmin#InternalServerException"
+            },
+            {
+               "target" : "com.amazonaws.kiroadmin#ResourceNotFoundException"
+            },
+            {
+               "target" : "com.amazonaws.kiroadmin#ThrottlingException"
+            },
+            {
+               "target" : "com.amazonaws.kiroadmin#ValidationException"
+            }
+         ],
+         "input" : {
+            "target" : "com.amazonaws.kiroadmin#SetUsageLimitRequest"
+         },
+         "output" : {
+            "target" : "com.amazonaws.kiroadmin#SetUsageLimitResponse"
+         },
+         "traits" : {
+            "smithy.api#documentation" : "Sets or removes a credit usage limit for the credit pool, a group, or a user.",
+            "smithy.api#idempotent" : {}
+         },
+         "type" : "operation"
+      },
+      "com.amazonaws.kiroadmin#SetUsageLimitRequest" : {
+         "members" : {
+            "clientToken" : {
+               "target" : "com.amazonaws.kiroadmin#IdempotencyToken",
+               "traits" : {
+                  "smithy.api#documentation" : "A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If you don't specify one, the AWS SDK generates one.",
+                  "smithy.api#idempotencyToken" : {}
+               }
+            },
+            "resourceType" : {
+               "target" : "com.amazonaws.kiroadmin#ResourceType",
+               "traits" : {
+                  "smithy.api#documentation" : "The resource to limit. Use `CREDIT`.",
+                  "smithy.api#required" : {}
+               }
+            },
+            "scope" : {
+               "target" : "com.amazonaws.kiroadmin#UsageLimitScope",
+               "traits" : {
+                  "smithy.api#documentation" : "What the limit applies to.",
+                  "smithy.api#required" : {}
+               }
+            },
+            "scopeId" : {
+               "target" : "smithy.api#String",
+               "traits" : {
+                  "smithy.api#documentation" : "The ID of what the limit applies to: your AWS account ID for `POOL`, the group ID for `GROUP`, or the user ID for `USER`.",
+                  "smithy.api#length" : {
+                     "max" : 256,
+                     "min" : 1
+                  },
+                  "smithy.api#required" : {}
+               }
+            },
+            "usageLimit" : {
+               "target" : "smithy.api#Double",
+               "traits" : {
+                  "smithy.api#documentation" : "The limit, in credits. If you don't specify a limit, Kiro removes the existing limit for this scope."
+               }
+            }
+         },
+         "traits" : {
+            "smithy.api#input" : {}
+         },
+         "type" : "structure"
+      },
+      "com.amazonaws.kiroadmin#SetUsageLimitResponse" : {
+         "members" : {
+            "effectiveFrom" : {
+               "target" : "smithy.api#Timestamp",
+               "traits" : {
+                  "smithy.api#documentation" : "The date and time when the change takes effect.",
+                  "smithy.api#required" : {}
+               }
+            },
+            "resourceType" : {
+               "target" : "com.amazonaws.kiroadmin#ResourceType",
+               "traits" : {
+                  "smithy.api#documentation" : "The resource that is limited.",
+                  "smithy.api#required" : {}
+               }
+            },
+            "scope" : {
+               "target" : "com.amazonaws.kiroadmin#UsageLimitScope",
+               "traits" : {
+                  "smithy.api#documentation" : "What the limit applies to.",
+                  "smithy.api#required" : {}
+               }
+            },
+            "scopeId" : {
+               "target" : "smithy.api#String",
+               "traits" : {
+                  "smithy.api#documentation" : "The ID of what the limit applies to.",
+                  "smithy.api#required" : {}
+               }
+            },
+            "usageLimit" : {
+               "target" : "smithy.api#Double",
+               "traits" : {
+                  "smithy.api#documentation" : "The limit that was set. Absent if the limit was removed."
+               }
+            }
+         },
+         "traits" : {
+            "smithy.api#output" : {}
+         },
+         "type" : "structure"
+      },
+      "com.amazonaws.kiroadmin#SubscriptionStartType" : {
+         "members" : {
+            "ADMIN" : {
+               "target" : "smithy.api#Unit",
+               "traits" : {
+                  "smithy.api#documentation" : "An administrator subscribes users and groups with CreateAssignment.",
+                  "smithy.api#enumValue" : "ADMIN"
+               }
+            },
+            "JUST_IN_TIME" : {
+               "target" : "smithy.api#Unit",
+               "traits" : {
+                  "smithy.api#documentation" : "Users are subscribed the first time they sign in.",
+                  "smithy.api#enumValue" : "JUST_IN_TIME"
+               }
+            }
+         },
+         "traits" : {
+            "smithy.api#documentation" : "How users of an external identity provider get a Kiro subscription."
+         },
+         "type" : "enum"
+      },
+      "com.amazonaws.kiroadmin#SubscriptionType" : {
+         "members" : {
+            "CREDIT_POOL" : {
+               "target" : "smithy.api#Unit",
+               "traits" : {
+                  "smithy.api#documentation" : "Membership in your account's credit pool, instead of an individual subscription.",
+                  "smithy.api#enumValue" : "CREDIT_POOL"
+               }
+            },
+            "KIRO_POWER" : {
+               "target" : "smithy.api#Unit",
+               "traits" : {
+                  "smithy.api#documentation" : "The Kiro Power subscription tier.",
+                  "smithy.api#enumValue" : "KIRO_POWER"
+               }
+            },
+            "KIRO_PRO" : {
+               "target" : "smithy.api#Unit",
+               "traits" : {
+                  "smithy.api#documentation" : "The Kiro Pro subscription tier.",
+                  "smithy.api#enumValue" : "KIRO_PRO"
+               }
+            },
+            "KIRO_PRO_MAX" : {
+               "target" : "smithy.api#Unit",
+               "traits" : {
+                  "smithy.api#documentation" : "The Kiro Pro Max subscription tier.",
+                  "smithy.api#enumValue" : "KIRO_PRO_MAX"
+               }
+            },
+            "KIRO_PRO_PLUS" : {
+               "target" : "smithy.api#Unit",
+               "traits" : {
+                  "smithy.api#documentation" : "The Kiro Pro+ subscription tier.",
+                  "smithy.api#enumValue" : "KIRO_PRO_PLUS"
+               }
+            }
+         },
+         "traits" : {
+            "smithy.api#documentation" : "A Kiro subscription tier, or `CREDIT_POOL` for membership in the credit pool.\n\n- `KIRO_PRO` - Kiro Pro\n- `KIRO_PRO_PLUS` - Kiro Pro+\n- `KIRO_POWER` - Kiro Power\n- `KIRO_PRO_MAX` - Kiro Pro Max\n- `CREDIT_POOL` - Membership in your account's credit pool, instead of an individual subscription."
+         },
+         "type" : "enum"
+      },
+      "com.amazonaws.kiroadmin#Tag" : {
+         "members" : {
+            "key" : {
+               "target" : "com.amazonaws.kiroadmin#TagKey",
+               "traits" : {
+                  "smithy.api#documentation" : "The key of the tag.",
+                  "smithy.api#required" : {}
+               }
+            },
+            "value" : {
+               "target" : "com.amazonaws.kiroadmin#TagValue",
+               "traits" : {
+                  "smithy.api#documentation" : "The value of the tag.",
+                  "smithy.api#required" : {}
+               }
+            }
+         },
+         "traits" : {
+            "smithy.api#documentation" : "A key-value pair that you attach to a resource."
+         },
+         "type" : "structure"
+      },
+      "com.amazonaws.kiroadmin#TagKey" : {
+         "traits" : {
+            "smithy.api#documentation" : "The key of a tag.",
+            "smithy.api#length" : {
+               "max" : 128,
+               "min" : 1
+            }
+         },
+         "type" : "string"
+      },
+      "com.amazonaws.kiroadmin#TagList" : {
+         "member" : {
+            "target" : "com.amazonaws.kiroadmin#Tag"
+         },
+         "traits" : {
+            "smithy.api#documentation" : "The tags to attach to a resource.",
+            "smithy.api#length" : {
+               "max" : 50,
+               "min" : 0
+            }
+         },
+         "type" : "list"
+      },
+      "com.amazonaws.kiroadmin#TagValue" : {
+         "traits" : {
+            "smithy.api#documentation" : "The value of a tag.",
+            "smithy.api#length" : {
+               "max" : 256,
+               "min" : 0
+            }
+         },
+         "type" : "string"
+      },
+      "com.amazonaws.kiroadmin#ThrottlingException" : {
+         "members" : {
+            "message" : {
+               "target" : "smithy.api#String",
+               "traits" : {
+                  "smithy.api#documentation" : "A description of the error.",
+                  "smithy.api#required" : {}
+               }
+            }
+         },
+         "traits" : {
+            "smithy.api#documentation" : "The request was denied because of request throttling.\n",
+            "smithy.api#error" : "client",
+            "smithy.api#httpError" : 429,
+            "smithy.api#retryable" : {
+               "throttling" : true
+            }
+         },
+         "type" : "structure"
+      },
+      "com.amazonaws.kiroadmin#UpdateAssignment" : {
+         "errors" : [
+            {
+               "target" : "com.amazonaws.kiroadmin#AccessDeniedException"
+            },
+            {
+               "target" : "com.amazonaws.kiroadmin#ConflictException"
+            },
+            {
+               "target" : "com.amazonaws.kiroadmin#InternalServerException"
+            },
+            {
+               "target" : "com.amazonaws.kiroadmin#ResourceNotFoundException"
+            },
+            {
+               "target" : "com.amazonaws.kiroadmin#ThrottlingException"
+            },
+            {
+               "target" : "com.amazonaws.kiroadmin#ValidationException"
+            }
+         ],
+         "input" : {
+            "target" : "com.amazonaws.kiroadmin#UpdateAssignmentRequest"
+         },
+         "output" : {
+            "target" : "com.amazonaws.kiroadmin#UpdateAssignmentResponse"
+         },
+         "traits" : {
+            "smithy.api#documentation" : "Changes the Kiro subscription tier of a user or group that already has a Kiro subscription."
+         },
+         "type" : "operation"
+      },
+      "com.amazonaws.kiroadmin#UpdateAssignmentRequest" : {
+         "members" : {
+            "principalId" : {
+               "target" : "com.amazonaws.kiroadmin#PrincipalId",
+               "traits" : {
+                  "smithy.api#documentation" : "The ID of the user or group.",
+                  "smithy.api#required" : {}
+               }
+            },
+            "principalType" : {
+               "target" : "com.amazonaws.kiroadmin#PrincipalType",
+               "traits" : {
+                  "smithy.api#documentation" : "Whether `principalId` is a user or a group.",
+                  "smithy.api#required" : {}
+               }
+            },
+            "subscriptionType" : {
+               "target" : "com.amazonaws.kiroadmin#SubscriptionType",
+               "traits" : {
+                  "smithy.api#documentation" : "The new Kiro subscription tier."
+               }
+            }
+         },
+         "traits" : {
+            "smithy.api#input" : {}
+         },
+         "type" : "structure"
+      },
+      "com.amazonaws.kiroadmin#UpdateAssignmentResponse" : {
+         "members" : {},
+         "traits" : {
+            "smithy.api#output" : {}
+         },
+         "type" : "structure"
+      },
+      "com.amazonaws.kiroadmin#UpdateProfile" : {
+         "errors" : [
+            {
+               "target" : "com.amazonaws.kiroadmin#AccessDeniedException"
+            },
+            {
+               "target" : "com.amazonaws.kiroadmin#ConflictException"
+            },
+            {
+               "target" : "com.amazonaws.kiroadmin#InternalServerException"
+            },
+            {
+               "target" : "com.amazonaws.kiroadmin#ResourceNotFoundException"
+            },
+            {
+               "target" : "com.amazonaws.kiroadmin#ThrottlingException"
+            },
+            {
+               "target" : "com.amazonaws.kiroadmin#ValidationException"
+            }
+         ],
+         "input" : {
+            "target" : "com.amazonaws.kiroadmin#UpdateProfileRequest"
+         },
+         "output" : {
+            "target" : "com.amazonaws.kiroadmin#UpdateProfileResponse"
+         },
+         "traits" : {
+            "smithy.api#documentation" : "Updates the name, description, code reference configuration, or encryption key of a Kiro profile. The update is asynchronous: the profile status is `UPDATING` until the update finishes, and then `ACTIVE`."
+         },
+         "type" : "operation"
+      },
+      "com.amazonaws.kiroadmin#UpdateProfileRequest" : {
+         "members" : {
+            "description" : {
+               "target" : "com.amazonaws.kiroadmin#ProfileDescription",
+               "traits" : {
+                  "smithy.api#documentation" : "The new description of the profile. If you don't specify a description, the profile keeps its current\ndescription."
+               }
+            },
+            "kmsKeyArn" : {
+               "target" : "com.amazonaws.kiroadmin#ResourceArn",
+               "traits" : {
+                  "smithy.api#documentation" : "The Amazon Resource Name (ARN) of a customer managed AWS KMS key that Kiro uses to encrypt the\nprofile's data. Specify a key ARN, not a key ID, alias name, or alias ARN. If you don't specify\na key, Kiro uses an AWS owned key, even if the profile currently uses a customer managed key. To\nkeep using a customer managed key, specify its ARN in every UpdateProfile request."
+               }
+            },
+            "profileArn" : {
+               "target" : "com.amazonaws.kiroadmin#ProfileArn",
+               "traits" : {
+                  "smithy.api#documentation" : "The Amazon Resource Name (ARN) of the profile to update.",
+                  "smithy.api#required" : {}
+               }
+            },
+            "profileName" : {
+               "target" : "com.amazonaws.kiroadmin#ProfileName",
+               "traits" : {
+                  "smithy.api#documentation" : "The new name of the profile. If you don't specify a name, the profile keeps its current name."
+               }
+            },
+            "referenceTrackerConfiguration" : {
+               "target" : "com.amazonaws.kiroadmin#ReferenceTrackerConfiguration",
+               "traits" : {
+                  "smithy.api#documentation" : "The new configuration for code suggestions that match publicly available code. If you don't specify\nit, the profile keeps its current configuration."
+               }
+            }
+         },
+         "traits" : {
+            "smithy.api#input" : {}
+         },
+         "type" : "structure"
+      },
+      "com.amazonaws.kiroadmin#UpdateProfileResponse" : {
+         "members" : {
+            "profileArn" : {
+               "target" : "com.amazonaws.kiroadmin#ProfileArn",
+               "traits" : {
+                  "smithy.api#documentation" : "The Amazon Resource Name (ARN) of the profile.",
+                  "smithy.api#required" : {}
+               }
+            }
+         },
+         "traits" : {
+            "smithy.api#output" : {}
+         },
+         "type" : "structure"
+      },
+      "com.amazonaws.kiroadmin#UsageLimitList" : {
+         "member" : {
+            "target" : "com.amazonaws.kiroadmin#UsageLimitSummary"
+         },
+         "type" : "list"
+      },
+      "com.amazonaws.kiroadmin#UsageLimitScope" : {
+         "members" : {
+            "GROUP" : {
+               "target" : "smithy.api#Unit",
+               "traits" : {
+                  "smithy.api#documentation" : "The users in a group.",
+                  "smithy.api#enumValue" : "GROUP"
+               }
+            },
+            "POOL" : {
+               "target" : "smithy.api#Unit",
+               "traits" : {
+                  "smithy.api#documentation" : "The whole credit pool.",
+                  "smithy.api#enumValue" : "POOL"
+               }
+            },
+            "USER" : {
+               "target" : "smithy.api#Unit",
+               "traits" : {
+                  "smithy.api#documentation" : "A single user, identified by the user ID in `scopeId`.",
+                  "smithy.api#enumValue" : "USER"
+               }
+            }
+         },
+         "traits" : {
+            "smithy.api#documentation" : "What a usage limit applies to: `POOL` for the whole credit pool, `GROUP` for the users in a group, or `USER` for one user."
+         },
+         "type" : "enum"
+      },
+      "com.amazonaws.kiroadmin#UsageLimitSummary" : {
+         "members" : {
+            "effectiveFrom" : {
+               "target" : "smithy.api#Timestamp",
+               "traits" : {
+                  "smithy.api#documentation" : "The date and time when the limit took effect.",
+                  "smithy.api#required" : {}
+               }
+            },
+            "resourceType" : {
+               "target" : "com.amazonaws.kiroadmin#ResourceType",
+               "traits" : {
+                  "smithy.api#documentation" : "The resource that is limited.",
+                  "smithy.api#required" : {}
+               }
+            },
+            "scope" : {
+               "target" : "com.amazonaws.kiroadmin#UsageLimitScope",
+               "traits" : {
+                  "smithy.api#documentation" : "What the limit applies to.",
+                  "smithy.api#required" : {}
+               }
+            },
+            "scopeId" : {
+               "target" : "smithy.api#String",
+               "traits" : {
+                  "smithy.api#documentation" : "The ID of what the limit applies to: your AWS account ID for `POOL`, the group ID for `GROUP`, or the user ID for `USER`.",
+                  "smithy.api#required" : {}
+               }
+            },
+            "usageLimit" : {
+               "target" : "smithy.api#Double",
+               "traits" : {
+                  "smithy.api#documentation" : "The limit, in credits. Absent when the scope has no limit."
+               }
+            }
+         },
+         "traits" : {
+            "smithy.api#documentation" : "A credit usage limit in effect for the credit pool, a group, or a user."
+         },
+         "type" : "structure"
+      },
+      "com.amazonaws.kiroadmin#User" : {
+         "members" : {
+            "fullName" : {
+               "target" : "com.amazonaws.kiroadmin#Name",
+               "traits" : {
+                  "smithy.api#documentation" : "The user's full name."
+               }
+            },
+            "name" : {
+               "target" : "com.amazonaws.kiroadmin#UserName",
+               "traits" : {
+                  "smithy.api#documentation" : "The user name that identifies the user in the external identity provider."
+               }
+            },
+            "userId" : {
+               "target" : "com.amazonaws.kiroadmin#ExternalId",
+               "traits" : {
+                  "smithy.api#documentation" : "The user's ID in your external identity provider.",
+                  "smithy.api#required" : {}
+               }
+            }
+         },
+         "traits" : {
+            "smithy.api#documentation" : "A user in your external identity provider."
+         },
+         "type" : "structure"
+      },
+      "com.amazonaws.kiroadmin#UserName" : {
+         "traits" : {
+            "smithy.api#documentation" : "The user name that identifies the user in the external identity provider.",
+            "smithy.api#length" : {
+               "max" : 128,
+               "min" : 1
+            },
+            "smithy.api#pattern" : "^[\\p{L}\\p{M}\\p{S}\\p{N}\\p{P}]+$",
+            "smithy.api#sensitive" : {}
+         },
+         "type" : "string"
+      },
+      "com.amazonaws.kiroadmin#UserOperations" : {
+         "operations" : [
+            {
+               "target" : "com.amazonaws.kiroadmin#BatchDescribeUsers"
+            },
+            {
+               "target" : "com.amazonaws.kiroadmin#ListUsers"
+            }
+         ],
+         "type" : "resource"
+      },
+      "com.amazonaws.kiroadmin#Users" : {
+         "member" : {
+            "target" : "com.amazonaws.kiroadmin#User"
+         },
+         "traits" : {
+            "smithy.api#documentation" : "A list of users."
+         },
+         "type" : "list"
+      },
+      "com.amazonaws.kiroadmin#ValidationException" : {
+         "members" : {
+            "message" : {
+               "target" : "smithy.api#String",
+               "traits" : {
+                  "smithy.api#documentation" : "A description of the error.",
+                  "smithy.api#required" : {}
+               }
+            },
+            "reason" : {
+               "target" : "com.amazonaws.kiroadmin#ValidationExceptionReason",
+               "traits" : {
+                  "smithy.api#documentation" : "Why the request failed validation.",
+                  "smithy.api#required" : {}
+               }
+            }
+         },
+         "traits" : {
+            "smithy.api#documentation" : "The input fails to satisfy the constraints specified by the service.\n",
+            "smithy.api#error" : "client",
+            "smithy.api#httpError" : 400
+         },
+         "type" : "structure"
+      },
+      "com.amazonaws.kiroadmin#ValidationExceptionReason" : {
+         "members" : {
+            "EXCEEDED_RESOURCE_LIMIT" : {
+               "target" : "smithy.api#Unit",
+               "traits" : {
+                  "smithy.api#documentation" : "The request would exceed a quota, such as the IAM Identity Center quota on application assignments.",
+                  "smithy.api#enumValue" : "ExceededResourceLimit"
+               }
+            },
+            "FIELD_VALIDATION_FAILED" : {
+               "target" : "smithy.api#Unit",
+               "traits" : {
+                  "smithy.api#documentation" : "A field in the request isn't valid.",
+                  "smithy.api#enumValue" : "FieldValidationFailed"
+               }
+            },
+            "OTHER" : {
+               "target" : "smithy.api#Unit",
+               "traits" : {
+                  "smithy.api#documentation" : "Another validation error. For details, see the error message.",
+                  "smithy.api#enumValue" : "Other"
+               }
+            },
+            "UNKNOWN_OPERATION" : {
+               "target" : "smithy.api#Unit",
+               "traits" : {
+                  "smithy.api#documentation" : "The requested operation doesn't exist.",
+                  "smithy.api#enumValue" : "UnknownOperation"
+               }
+            }
+         },
+         "traits" : {
+            "smithy.api#documentation" : "Possible reasons a request failed validation."
+         },
+         "type" : "enum"
+      }
+   },
+   "smithy" : "2.0"
+}
