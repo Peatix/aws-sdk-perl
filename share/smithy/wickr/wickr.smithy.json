@@ -1111,7 +1111,8 @@
                "max" : 64,
                "min" : 1
             },
-            "smithy.api#pattern" : "^[a-zA-Z0-9-_:]+$"
+            "smithy.api#pattern" : "^[a-zA-Z0-9-_:]+$",
+            "smithy.api#sensitive" : {}
          },
          "type" : "string"
       },
@@ -1493,6 +1494,14 @@
                   "smithy.api#required" : {}
                }
             },
+            "clientToken" : {
+               "target" : "com.amazonaws.wickr#ClientToken",
+               "traits" : {
+                  "smithy.api#documentation" : "A unique token used to make CreateNetwork idempotent. Requests using the same token and identical parameters return the original result for eight hours; reusing the token with different parameters returns a validation error.",
+                  "smithy.api#httpHeader" : "X-Client-Token",
+                  "smithy.api#idempotencyToken" : {}
+               }
+            },
             "enablePremiumFreeTrial" : {
                "target" : "smithy.api#Boolean",
                "traits" : {
@@ -1512,6 +1521,13 @@
                "traits" : {
                   "smithy.api#documentation" : "<p>The name for the new network. Must be between 1 and 20 characters.</p>",
                   "smithy.api#required" : {}
+               }
+            },
+            "tags" : {
+               "target" : "com.amazonaws.wickr#NetworkTags",
+               "traits" : {
+                  "smithy.api#documentation" : "<p>The tag key-value pairs to apply to the network when it is created. If you don't specify tags, the network is created without any.</p>",
+                  "smithy.api#property" : {}
                }
             }
          },
@@ -2659,6 +2675,13 @@
                   "smithy.api#documentation" : "<p>The current standing or status of the network.</p>",
                   "smithy.api#property" : {}
                }
+            },
+            "tags" : {
+               "target" : "com.amazonaws.wickr#NetworkTags",
+               "traits" : {
+                  "smithy.api#documentation" : "<p>The tag key-value pairs associated with the network.</p>",
+                  "smithy.api#property" : {}
+               }
             }
          },
          "traits" : {
@@ -2788,7 +2811,7 @@
             "target" : "com.amazonaws.wickr#GetOidcInfoResponse"
          },
          "traits" : {
-            "smithy.api#documentation" : "<p>Retrieves the OpenID Connect (OIDC) configuration for a Wickr network, including SSO settings and optional token information if access token parameters are provided.</p>",
+            "smithy.api#documentation" : "<p>Retrieves the OpenID Connect (OIDC) configuration for a Wickr network, including SSO settings.</p>",
             "smithy.api#http" : {
                "code" : 200,
                "method" : "GET",
@@ -2822,42 +2845,66 @@
             "certificate" : {
                "target" : "com.amazonaws.wickr#GenericString",
                "traits" : {
-                  "smithy.api#documentation" : "<p>The CA certificate for secure communication with the OIDC provider (optional).</p>",
+                  "smithy.api#deprecated" : {
+                     "message" : "Do not send OIDC token exchange data through GetOidcInfo query parameters. This member is retained only for backward compatibility.",
+                     "since" : "2026-10-05"
+                  },
+                  "smithy.api#documentation" : "<p>Deprecated. This member is retained only for backward compatibility. Do not send OIDC token exchange data through <code>GetOidcInfo</code> query parameters. The CA certificate for secure communication with the OIDC provider (optional).</p>",
                   "smithy.api#httpQuery" : "certificate"
                }
             },
             "clientId" : {
                "target" : "com.amazonaws.wickr#GenericString",
                "traits" : {
-                  "smithy.api#documentation" : "<p>The OAuth client ID for retrieving access tokens (optional).</p>",
+                  "smithy.api#deprecated" : {
+                     "message" : "Do not send OIDC token exchange data through GetOidcInfo query parameters. This member is retained only for backward compatibility.",
+                     "since" : "2026-10-05"
+                  },
+                  "smithy.api#documentation" : "<p>Deprecated. This member is retained only for backward compatibility. Do not send OIDC token exchange data through <code>GetOidcInfo</code> query parameters. The OAuth client ID for retrieving access tokens (optional).</p>",
                   "smithy.api#httpQuery" : "clientId"
                }
             },
             "clientSecret" : {
                "target" : "com.amazonaws.wickr#SensitiveString",
                "traits" : {
-                  "smithy.api#documentation" : "<p>The OAuth client secret for retrieving access tokens (optional).</p>",
+                  "smithy.api#deprecated" : {
+                     "message" : "Do not send OIDC token exchange data through GetOidcInfo query parameters. This member is retained only for backward compatibility.",
+                     "since" : "2026-10-05"
+                  },
+                  "smithy.api#documentation" : "<p>Deprecated. This member is retained only for backward compatibility. Do not send OIDC token exchange data through <code>GetOidcInfo</code> query parameters. The OAuth client secret for retrieving access tokens (optional).</p>",
                   "smithy.api#httpQuery" : "clientSecret"
                }
             },
             "code" : {
                "target" : "com.amazonaws.wickr#GenericString",
                "traits" : {
-                  "smithy.api#documentation" : "<p>The authorization code for retrieving access tokens (optional).</p>",
+                  "smithy.api#deprecated" : {
+                     "message" : "Do not send OIDC token exchange data through GetOidcInfo query parameters. This member is retained only for backward compatibility.",
+                     "since" : "2026-10-05"
+                  },
+                  "smithy.api#documentation" : "<p>Deprecated. This member is retained only for backward compatibility. Do not send OIDC token exchange data through <code>GetOidcInfo</code> query parameters. The authorization code for retrieving access tokens (optional).</p>",
                   "smithy.api#httpQuery" : "code"
                }
             },
             "codeVerifier" : {
                "target" : "com.amazonaws.wickr#GenericString",
                "traits" : {
-                  "smithy.api#documentation" : "<p>The PKCE code verifier for enhanced security in the OAuth flow (optional).</p>",
+                  "smithy.api#deprecated" : {
+                     "message" : "Do not send OIDC token exchange data through GetOidcInfo query parameters. This member is retained only for backward compatibility.",
+                     "since" : "2026-10-05"
+                  },
+                  "smithy.api#documentation" : "<p>Deprecated. This member is retained only for backward compatibility. Do not send OIDC token exchange data through <code>GetOidcInfo</code> query parameters. The PKCE code verifier for enhanced security in the OAuth flow (optional).</p>",
                   "smithy.api#httpQuery" : "codeVerifier"
                }
             },
             "grantType" : {
                "target" : "com.amazonaws.wickr#GenericString",
                "traits" : {
-                  "smithy.api#documentation" : "<p>The OAuth grant type for retrieving access tokens (optional).</p>",
+                  "smithy.api#deprecated" : {
+                     "message" : "Do not send OIDC token exchange data through GetOidcInfo query parameters. This member is retained only for backward compatibility.",
+                     "since" : "2026-10-05"
+                  },
+                  "smithy.api#documentation" : "<p>Deprecated. This member is retained only for backward compatibility. Do not send OIDC token exchange data through <code>GetOidcInfo</code> query parameters. The OAuth grant type for retrieving access tokens (optional).</p>",
                   "smithy.api#httpQuery" : "grantType"
                }
             },
@@ -2872,14 +2919,22 @@
             "redirectUri" : {
                "target" : "com.amazonaws.wickr#GenericString",
                "traits" : {
-                  "smithy.api#documentation" : "<p>The redirect URI for the OAuth flow (optional).</p>",
+                  "smithy.api#deprecated" : {
+                     "message" : "Do not send OIDC token exchange data through GetOidcInfo query parameters. This member is retained only for backward compatibility.",
+                     "since" : "2026-10-05"
+                  },
+                  "smithy.api#documentation" : "<p>Deprecated. This member is retained only for backward compatibility. Do not send OIDC token exchange data through <code>GetOidcInfo</code> query parameters. The redirect URI for the OAuth flow (optional).</p>",
                   "smithy.api#httpQuery" : "redirectUri"
                }
             },
             "url" : {
                "target" : "com.amazonaws.wickr#GenericString",
                "traits" : {
-                  "smithy.api#documentation" : "<p>The URL for the OIDC provider (optional).</p>",
+                  "smithy.api#deprecated" : {
+                     "message" : "Do not send OIDC token exchange data through GetOidcInfo query parameters. This member is retained only for backward compatibility.",
+                     "since" : "2026-10-05"
+                  },
+                  "smithy.api#documentation" : "<p>Deprecated. This member is retained only for backward compatibility. Do not send OIDC token exchange data through <code>GetOidcInfo</code> query parameters. The URL for the OIDC provider (optional).</p>",
                   "smithy.api#httpQuery" : "url"
                }
             }
@@ -2900,7 +2955,11 @@
             "tokenInfo" : {
                "target" : "com.amazonaws.wickr#OidcTokenInfo",
                "traits" : {
-                  "smithy.api#documentation" : "<p>OAuth token information including access token, refresh token, and expiration details (only present if token parameters were provided in the request).</p>"
+                  "smithy.api#deprecated" : {
+                     "message" : "Do not use GetOidcInfo for OIDC token exchange. This member is retained only for backward compatibility.",
+                     "since" : "2026-10-05"
+                  },
+                  "smithy.api#documentation" : "<p>Deprecated. This member is retained only for backward compatibility. Do not use <code>GetOidcInfo</code> for OIDC token exchange. OAuth token information including access token, refresh token, and expiration details (only present if token parameters were provided in the request).</p>"
                }
             }
          },
@@ -3113,6 +3172,93 @@
                "traits" : {
                   "smithy.api#documentation" : "<p>The detailed information about the security group, including all its settings and member counts.</p>",
                   "smithy.api#required" : {}
+               }
+            }
+         },
+         "traits" : {
+            "smithy.api#output" : {}
+         },
+         "type" : "structure"
+      },
+      "com.amazonaws.wickr#GetServerlessDataRetentionResources" : {
+         "errors" : [
+            {
+               "target" : "com.amazonaws.wickr#BadRequestError"
+            },
+            {
+               "target" : "com.amazonaws.wickr#ForbiddenError"
+            },
+            {
+               "target" : "com.amazonaws.wickr#InternalServerError"
+            },
+            {
+               "target" : "com.amazonaws.wickr#RateLimitError"
+            },
+            {
+               "target" : "com.amazonaws.wickr#ResourceNotFoundError"
+            },
+            {
+               "target" : "com.amazonaws.wickr#UnauthorizedError"
+            },
+            {
+               "target" : "com.amazonaws.wickr#ValidationError"
+            }
+         ],
+         "input" : {
+            "target" : "com.amazonaws.wickr#GetServerlessDataRetentionResourcesRequest"
+         },
+         "output" : {
+            "target" : "com.amazonaws.wickr#GetServerlessDataRetentionResourcesResponse"
+         },
+         "traits" : {
+            "smithy.api#documentation" : "<p>Retrieves the serverless data retention resources configured for a Wickr network, including the Amazon S3 bucket and Amazon Web Services KMS keys.</p>",
+            "smithy.api#http" : {
+               "code" : 200,
+               "method" : "GET",
+               "uri" : "/networks/{networkId}/data-retention-bots/serverless/resources"
+            },
+            "smithy.api#readonly" : {},
+            "smithy.api#tags" : [
+               "bots",
+               "data-retention"
+            ]
+         },
+         "type" : "operation"
+      },
+      "com.amazonaws.wickr#GetServerlessDataRetentionResourcesRequest" : {
+         "members" : {
+            "networkId" : {
+               "target" : "com.amazonaws.wickr#NetworkId",
+               "traits" : {
+                  "smithy.api#documentation" : "<p>The ID of the Wickr network for which to retrieve serverless data retention resources.</p>",
+                  "smithy.api#httpLabel" : {},
+                  "smithy.api#required" : {}
+               }
+            }
+         },
+         "traits" : {
+            "smithy.api#input" : {}
+         },
+         "type" : "structure"
+      },
+      "com.amazonaws.wickr#GetServerlessDataRetentionResourcesResponse" : {
+         "members" : {
+            "kmsKeyArn" : {
+               "target" : "com.amazonaws.wickr#GenericString",
+               "traits" : {
+                  "smithy.api#documentation" : "<p>The ARN of the Amazon Web Services KMS key used to encrypt retained data.</p>"
+               }
+            },
+            "passwordRecoveryKmsKeyArn" : {
+               "target" : "com.amazonaws.wickr#GenericString",
+               "traits" : {
+                  "smithy.api#documentation" : "<p>The ARN of the Amazon Web Services KMS key used for password recovery.</p>"
+               }
+            },
+            "s3BucketName" : {
+               "target" : "com.amazonaws.wickr#GenericString",
+               "traits" : {
+                  "smithy.api#documentation" : "<p>The name of the Amazon S3 bucket where retained data is stored.</p>"
                }
             }
          },
@@ -4427,6 +4573,85 @@
          },
          "type" : "structure"
       },
+      "com.amazonaws.wickr#ListTagsForResource" : {
+         "errors" : [
+            {
+               "target" : "com.amazonaws.wickr#BadRequestError"
+            },
+            {
+               "target" : "com.amazonaws.wickr#ForbiddenError"
+            },
+            {
+               "target" : "com.amazonaws.wickr#InternalServerError"
+            },
+            {
+               "target" : "com.amazonaws.wickr#RateLimitError"
+            },
+            {
+               "target" : "com.amazonaws.wickr#ResourceNotFoundError"
+            },
+            {
+               "target" : "com.amazonaws.wickr#UnauthorizedError"
+            },
+            {
+               "target" : "com.amazonaws.wickr#ValidationError"
+            }
+         ],
+         "input" : {
+            "target" : "com.amazonaws.wickr#ListTagsForResourceRequest"
+         },
+         "output" : {
+            "target" : "com.amazonaws.wickr#ListTagsForResourceResponse"
+         },
+         "traits" : {
+            "smithy.api#documentation" : "<p>Lists the tags associated with a specified Wickr network.</p>",
+            "smithy.api#http" : {
+               "code" : 200,
+               "method" : "GET",
+               "uri" : "/tags/{arn}"
+            },
+            "smithy.api#readonly" : {}
+         },
+         "type" : "operation"
+      },
+      "com.amazonaws.wickr#ListTagsForResourceRequest" : {
+         "members" : {
+            "arn" : {
+               "target" : "com.amazonaws.wickr#NetworkResourceArn",
+               "traits" : {
+                  "smithy.api#documentation" : "<p>The Amazon Resource Name (ARN) of the network whose tags you want to list. For example, <code>arn:aws:wickr:us-east-1:123456789012:network/12345678</code>.</p>",
+                  "smithy.api#httpLabel" : {},
+                  "smithy.api#required" : {}
+               }
+            }
+         },
+         "traits" : {
+            "smithy.api#input" : {},
+            "smithy.api#references" : [
+               {
+                  "ids" : {
+                     "networkId" : "arn"
+                  },
+                  "resource" : "com.amazonaws.wickr#NetworkResource"
+               }
+            ]
+         },
+         "type" : "structure"
+      },
+      "com.amazonaws.wickr#ListTagsForResourceResponse" : {
+         "members" : {
+            "tags" : {
+               "target" : "com.amazonaws.wickr#NetworkTags",
+               "traits" : {
+                  "smithy.api#documentation" : "<p>The tag key-value pairs associated with the network.</p>"
+               }
+            }
+         },
+         "traits" : {
+            "smithy.api#output" : {}
+         },
+         "type" : "structure"
+      },
       "com.amazonaws.wickr#ListUsers" : {
          "errors" : [
             {
@@ -4661,6 +4886,13 @@
                   "smithy.api#documentation" : "<p>The current standing or status of the network.</p>",
                   "smithy.api#property" : {}
                }
+            },
+            "tags" : {
+               "target" : "com.amazonaws.wickr#NetworkTags",
+               "traits" : {
+                  "smithy.api#documentation" : "<p>The tag key-value pairs associated with the network.</p>",
+                  "smithy.api#property" : {}
+               }
             }
          },
          "traits" : {
@@ -4683,6 +4915,75 @@
             "target" : "com.amazonaws.wickr#Network"
          },
          "type" : "list"
+      },
+      "com.amazonaws.wickr#NetworkResource" : {
+         "create" : {
+            "target" : "com.amazonaws.wickr#CreateNetwork"
+         },
+         "delete" : {
+            "target" : "com.amazonaws.wickr#DeleteNetwork"
+         },
+         "identifiers" : {
+            "networkId" : {
+               "target" : "com.amazonaws.wickr#NetworkId"
+            }
+         },
+         "list" : {
+            "target" : "com.amazonaws.wickr#ListNetworks"
+         },
+         "properties" : {
+            "accessLevel" : {
+               "target" : "com.amazonaws.wickr#AccessLevel"
+            },
+            "awsAccountId" : {
+               "target" : "com.amazonaws.wickr#GenericString"
+            },
+            "encryptionKeyArn" : {
+               "target" : "com.amazonaws.wickr#GenericString"
+            },
+            "freeTrialExpiration" : {
+               "target" : "com.amazonaws.wickr#GenericString"
+            },
+            "migrationState" : {
+               "target" : "smithy.api#Integer"
+            },
+            "networkArn" : {
+               "target" : "com.amazonaws.wickr#GenericString"
+            },
+            "networkName" : {
+               "target" : "com.amazonaws.wickr#GenericString"
+            },
+            "standing" : {
+               "target" : "smithy.api#Integer"
+            },
+            "tags" : {
+               "target" : "com.amazonaws.wickr#NetworkTags"
+            }
+         },
+         "read" : {
+            "target" : "com.amazonaws.wickr#GetNetwork"
+         },
+         "traits" : {
+            "aws.api#arn" : {
+               "template" : "network/{networkId}"
+            },
+            "aws.api#taggable" : {}
+         },
+         "type" : "resource",
+         "update" : {
+            "target" : "com.amazonaws.wickr#UpdateNetwork"
+         }
+      },
+      "com.amazonaws.wickr#NetworkResourceArn" : {
+         "traits" : {
+            "smithy.api#documentation" : "<p>The Amazon Resource Name (ARN) of a Wickr network. For example, <code>arn:aws:wickr:us-east-1:123456789012:network/12345678</code>.</p>",
+            "smithy.api#length" : {
+               "max" : 2048,
+               "min" : 1
+            },
+            "smithy.api#pattern" : "^arn:(aws|aws-cn|aws-us-gov|aws-iso|aws-iso-b):wickr:[a-z0-9-]+:[0-9]{12}:network/[0-9]{8}$"
+         },
+         "type" : "string"
       },
       "com.amazonaws.wickr#NetworkSettings" : {
          "members" : {
@@ -4721,6 +5022,21 @@
             "smithy.api#documentation" : "<p>Contains network-level configuration settings that apply to all users and security groups within a Wickr network.</p>"
          },
          "type" : "structure"
+      },
+      "com.amazonaws.wickr#NetworkTags" : {
+         "key" : {
+            "target" : "com.amazonaws.wickr#TagKey"
+         },
+         "traits" : {
+            "smithy.api#documentation" : "<p>A map of tag keys and values associated with a Wickr network.</p>",
+            "smithy.api#length" : {
+               "max" : 50
+            }
+         },
+         "type" : "map",
+         "value" : {
+            "target" : "com.amazonaws.wickr#TagValue"
+         }
       },
       "com.amazonaws.wickr#OidcConfigInfo" : {
          "members" : {
@@ -4826,48 +5142,52 @@
             "accessToken" : {
                "target" : "com.amazonaws.wickr#GenericString",
                "traits" : {
-                  "smithy.api#documentation" : "<p>The OAuth access token that can be used to access protected resources on behalf of the authenticated user.</p>"
+                  "smithy.api#documentation" : "<p>Deprecated as part of <code>OidcTokenInfo</code>, which is retained only for backward compatibility. Do not use <code>GetOidcInfo</code> for OIDC token exchange. The OAuth access token that can be used to access protected resources on behalf of the authenticated user.</p>"
                }
             },
             "codeChallenge" : {
                "target" : "com.amazonaws.wickr#GenericString",
                "traits" : {
-                  "smithy.api#documentation" : "<p>The PKCE code challenge, a transformed version of the code verifier sent during the authorization request for verification.</p>"
+                  "smithy.api#documentation" : "<p>Deprecated as part of <code>OidcTokenInfo</code>, which is retained only for backward compatibility. Do not use <code>GetOidcInfo</code> for OIDC token exchange. The PKCE code challenge, a transformed version of the code verifier sent during the authorization request for verification.</p>"
                }
             },
             "codeVerifier" : {
                "target" : "com.amazonaws.wickr#GenericString",
                "traits" : {
-                  "smithy.api#documentation" : "<p>The PKCE (Proof Key for Code Exchange) code verifier, a cryptographically random string used to enhance security in the OAuth flow.</p>"
+                  "smithy.api#documentation" : "<p>Deprecated as part of <code>OidcTokenInfo</code>, which is retained only for backward compatibility. Do not use <code>GetOidcInfo</code> for OIDC token exchange. The PKCE (Proof Key for Code Exchange) code verifier, a cryptographically random string used to enhance security in the OAuth flow.</p>"
                }
             },
             "expiresIn" : {
                "target" : "smithy.api#Long",
                "traits" : {
-                  "smithy.api#documentation" : "<p>The lifetime of the access token in seconds, indicating when the token will expire and need to be refreshed.</p>"
+                  "smithy.api#documentation" : "<p>Deprecated as part of <code>OidcTokenInfo</code>, which is retained only for backward compatibility. Do not use <code>GetOidcInfo</code> for OIDC token exchange. The lifetime of the access token in seconds, indicating when the token will expire and need to be refreshed.</p>"
                }
             },
             "idToken" : {
                "target" : "com.amazonaws.wickr#GenericString",
                "traits" : {
-                  "smithy.api#documentation" : "<p>The OpenID Connect ID token containing user identity information and authentication context as a signed JWT.</p>"
+                  "smithy.api#documentation" : "<p>Deprecated as part of <code>OidcTokenInfo</code>, which is retained only for backward compatibility. Do not use <code>GetOidcInfo</code> for OIDC token exchange. The OpenID Connect ID token containing user identity information and authentication context as a signed JWT.</p>"
                }
             },
             "refreshToken" : {
                "target" : "com.amazonaws.wickr#GenericString",
                "traits" : {
-                  "smithy.api#documentation" : "<p>The OAuth refresh token that can be used to obtain new access tokens without requiring the user to re-authenticate.</p>"
+                  "smithy.api#documentation" : "<p>Deprecated as part of <code>OidcTokenInfo</code>, which is retained only for backward compatibility. Do not use <code>GetOidcInfo</code> for OIDC token exchange. The OAuth refresh token that can be used to obtain new access tokens without requiring the user to re-authenticate.</p>"
                }
             },
             "tokenType" : {
                "target" : "com.amazonaws.wickr#GenericString",
                "traits" : {
-                  "smithy.api#documentation" : "<p>The type of access token issued, typically 'Bearer', which indicates how the token should be used in API requests.</p>"
+                  "smithy.api#documentation" : "<p>Deprecated as part of <code>OidcTokenInfo</code>, which is retained only for backward compatibility. Do not use <code>GetOidcInfo</code> for OIDC token exchange. The type of access token issued, typically 'Bearer', which indicates how the token should be used in API requests.</p>"
                }
             }
          },
          "traits" : {
-            "smithy.api#documentation" : "<p>Contains OAuth token information returned from the identity provider, including access tokens, ID tokens, and PKCE parameters used for secure authentication.</p>"
+            "smithy.api#deprecated" : {
+               "message" : "Do not use GetOidcInfo for OIDC token exchange. This shape is retained only for backward compatibility.",
+               "since" : "2026-10-05"
+            },
+            "smithy.api#documentation" : "<p>Deprecated. This shape is retained only for backward compatibility. Do not use <code>GetOidcInfo</code> for OIDC token exchange. Contains OAuth token information returned from the identity provider, including access tokens, ID tokens, and PKCE parameters used for secure authentication.</p>"
          },
          "type" : "structure"
       },
@@ -4942,6 +5262,101 @@
             "target" : "com.amazonaws.wickr#PermittedWickrEnterpriseNetwork"
          },
          "type" : "list"
+      },
+      "com.amazonaws.wickr#PutServerlessDataRetentionResources" : {
+         "errors" : [
+            {
+               "target" : "com.amazonaws.wickr#BadRequestError"
+            },
+            {
+               "target" : "com.amazonaws.wickr#ForbiddenError"
+            },
+            {
+               "target" : "com.amazonaws.wickr#InternalServerError"
+            },
+            {
+               "target" : "com.amazonaws.wickr#RateLimitError"
+            },
+            {
+               "target" : "com.amazonaws.wickr#ResourceNotFoundError"
+            },
+            {
+               "target" : "com.amazonaws.wickr#UnauthorizedError"
+            },
+            {
+               "target" : "com.amazonaws.wickr#ValidationError"
+            }
+         ],
+         "input" : {
+            "target" : "com.amazonaws.wickr#PutServerlessDataRetentionResourcesRequest"
+         },
+         "output" : {
+            "target" : "com.amazonaws.wickr#PutServerlessDataRetentionResourcesResponse"
+         },
+         "traits" : {
+            "smithy.api#documentation" : "<p>Configures the serverless data retention resources for a Wickr network, including the Amazon S3 bucket and Amazon Web Services KMS key used to store retained data.</p>",
+            "smithy.api#http" : {
+               "code" : 200,
+               "method" : "PUT",
+               "uri" : "/networks/{networkId}/data-retention-bots/serverless/resources"
+            },
+            "smithy.api#idempotent" : {},
+            "smithy.api#tags" : [
+               "bots",
+               "data-retention"
+            ]
+         },
+         "type" : "operation"
+      },
+      "com.amazonaws.wickr#PutServerlessDataRetentionResourcesRequest" : {
+         "members" : {
+            "kmsKeyArn" : {
+               "target" : "com.amazonaws.wickr#GenericString",
+               "traits" : {
+                  "smithy.api#documentation" : "<p>The ARN of the Amazon Web Services KMS key used to encrypt retained data.</p>",
+                  "smithy.api#required" : {}
+               }
+            },
+            "networkId" : {
+               "target" : "com.amazonaws.wickr#NetworkId",
+               "traits" : {
+                  "smithy.api#documentation" : "<p>The ID of the Wickr network for which to configure serverless data retention resources.</p>",
+                  "smithy.api#httpLabel" : {},
+                  "smithy.api#required" : {}
+               }
+            },
+            "passwordRecoveryKmsKeyArn" : {
+               "target" : "com.amazonaws.wickr#GenericString",
+               "traits" : {
+                  "smithy.api#documentation" : "<p>The optional ARN of the Amazon Web Services KMS key used for password recovery of serverless data retention resources.</p>"
+               }
+            },
+            "s3BucketName" : {
+               "target" : "com.amazonaws.wickr#GenericString",
+               "traits" : {
+                  "smithy.api#documentation" : "<p>The name of the Amazon S3 bucket where retained data is stored.</p>",
+                  "smithy.api#required" : {}
+               }
+            }
+         },
+         "traits" : {
+            "smithy.api#input" : {}
+         },
+         "type" : "structure"
+      },
+      "com.amazonaws.wickr#PutServerlessDataRetentionResourcesResponse" : {
+         "members" : {
+            "message" : {
+               "target" : "com.amazonaws.wickr#GenericString",
+               "traits" : {
+                  "smithy.api#documentation" : "<p>A message indicating the result of the operation.</p>"
+               }
+            }
+         },
+         "traits" : {
+            "smithy.api#output" : {}
+         },
+         "type" : "structure"
       },
       "com.amazonaws.wickr#RateLimitError" : {
          "members" : {
@@ -5481,6 +5896,81 @@
          },
          "type" : "structure"
       },
+      "com.amazonaws.wickr#RegisterServerlessDataRetentionPortfolio" : {
+         "errors" : [
+            {
+               "target" : "com.amazonaws.wickr#BadRequestError"
+            },
+            {
+               "target" : "com.amazonaws.wickr#ForbiddenError"
+            },
+            {
+               "target" : "com.amazonaws.wickr#InternalServerError"
+            },
+            {
+               "target" : "com.amazonaws.wickr#RateLimitError"
+            },
+            {
+               "target" : "com.amazonaws.wickr#ResourceNotFoundError"
+            },
+            {
+               "target" : "com.amazonaws.wickr#UnauthorizedError"
+            },
+            {
+               "target" : "com.amazonaws.wickr#ValidationError"
+            }
+         ],
+         "input" : {
+            "target" : "com.amazonaws.wickr#RegisterServerlessDataRetentionPortfolioRequest"
+         },
+         "output" : {
+            "target" : "com.amazonaws.wickr#RegisterServerlessDataRetentionPortfolioResponse"
+         },
+         "traits" : {
+            "smithy.api#documentation" : "<p>Registers a Wickr network for serverless data retention by associating the network with a Service Catalog portfolio, and returns the portfolio identifier.</p>",
+            "smithy.api#http" : {
+               "code" : 200,
+               "method" : "POST",
+               "uri" : "/networks/{networkId}/data-retention-bots/serverless/portfolio"
+            },
+            "smithy.api#tags" : [
+               "bots",
+               "data-retention"
+            ]
+         },
+         "type" : "operation"
+      },
+      "com.amazonaws.wickr#RegisterServerlessDataRetentionPortfolioRequest" : {
+         "members" : {
+            "networkId" : {
+               "target" : "com.amazonaws.wickr#NetworkId",
+               "traits" : {
+                  "smithy.api#documentation" : "<p>The ID of the Wickr network to register for serverless data retention.</p>",
+                  "smithy.api#httpLabel" : {},
+                  "smithy.api#required" : {}
+               }
+            }
+         },
+         "traits" : {
+            "smithy.api#input" : {}
+         },
+         "type" : "structure"
+      },
+      "com.amazonaws.wickr#RegisterServerlessDataRetentionPortfolioResponse" : {
+         "members" : {
+            "portfolioId" : {
+               "target" : "com.amazonaws.wickr#GenericString",
+               "traits" : {
+                  "smithy.api#documentation" : "<p>The ID of the Service Catalog portfolio associated with the network.</p>",
+                  "smithy.api#required" : {}
+               }
+            }
+         },
+         "traits" : {
+            "smithy.api#output" : {}
+         },
+         "type" : "structure"
+      },
       "com.amazonaws.wickr#ResourceNotFoundError" : {
          "members" : {
             "message" : {
@@ -5947,6 +6437,80 @@
          },
          "type" : "enum"
       },
+      "com.amazonaws.wickr#StartServerlessDataRetentionBotDevice" : {
+         "errors" : [
+            {
+               "target" : "com.amazonaws.wickr#BadRequestError"
+            },
+            {
+               "target" : "com.amazonaws.wickr#ForbiddenError"
+            },
+            {
+               "target" : "com.amazonaws.wickr#InternalServerError"
+            },
+            {
+               "target" : "com.amazonaws.wickr#RateLimitError"
+            },
+            {
+               "target" : "com.amazonaws.wickr#ResourceNotFoundError"
+            },
+            {
+               "target" : "com.amazonaws.wickr#UnauthorizedError"
+            },
+            {
+               "target" : "com.amazonaws.wickr#ValidationError"
+            }
+         ],
+         "input" : {
+            "target" : "com.amazonaws.wickr#StartServerlessDataRetentionBotDeviceRequest"
+         },
+         "output" : {
+            "target" : "com.amazonaws.wickr#StartServerlessDataRetentionBotDeviceResponse"
+         },
+         "traits" : {
+            "smithy.api#documentation" : "<p>Starts the serverless data retention bot device for a Wickr network.</p>",
+            "smithy.api#http" : {
+               "code" : 200,
+               "method" : "POST",
+               "uri" : "/networks/{networkId}/data-retention-bots/device/start"
+            },
+            "smithy.api#tags" : [
+               "bots",
+               "data-retention"
+            ]
+         },
+         "type" : "operation"
+      },
+      "com.amazonaws.wickr#StartServerlessDataRetentionBotDeviceRequest" : {
+         "members" : {
+            "networkId" : {
+               "target" : "com.amazonaws.wickr#NetworkId",
+               "traits" : {
+                  "smithy.api#documentation" : "<p>The ID of the Wickr network for which to start the serverless data retention bot device.</p>",
+                  "smithy.api#httpLabel" : {},
+                  "smithy.api#required" : {}
+               }
+            }
+         },
+         "traits" : {
+            "smithy.api#input" : {}
+         },
+         "type" : "structure"
+      },
+      "com.amazonaws.wickr#StartServerlessDataRetentionBotDeviceResponse" : {
+         "members" : {
+            "message" : {
+               "target" : "com.amazonaws.wickr#GenericString",
+               "traits" : {
+                  "smithy.api#documentation" : "<p>A message indicating the result of the start operation.</p>"
+               }
+            }
+         },
+         "traits" : {
+            "smithy.api#output" : {}
+         },
+         "type" : "structure"
+      },
       "com.amazonaws.wickr#Status" : {
          "members" : {
             "DISABLED" : {
@@ -5970,11 +6534,196 @@
          },
          "type" : "enum"
       },
+      "com.amazonaws.wickr#StopDataRetentionBotDevice" : {
+         "errors" : [
+            {
+               "target" : "com.amazonaws.wickr#BadRequestError"
+            },
+            {
+               "target" : "com.amazonaws.wickr#ForbiddenError"
+            },
+            {
+               "target" : "com.amazonaws.wickr#InternalServerError"
+            },
+            {
+               "target" : "com.amazonaws.wickr#RateLimitError"
+            },
+            {
+               "target" : "com.amazonaws.wickr#ResourceNotFoundError"
+            },
+            {
+               "target" : "com.amazonaws.wickr#UnauthorizedError"
+            },
+            {
+               "target" : "com.amazonaws.wickr#ValidationError"
+            }
+         ],
+         "input" : {
+            "target" : "com.amazonaws.wickr#StopDataRetentionBotDeviceRequest"
+         },
+         "output" : {
+            "target" : "com.amazonaws.wickr#StopDataRetentionBotDeviceResponse"
+         },
+         "traits" : {
+            "smithy.api#documentation" : "<p>Stops the data retention bot device for a Wickr network.</p>",
+            "smithy.api#http" : {
+               "code" : 200,
+               "method" : "POST",
+               "uri" : "/networks/{networkId}/data-retention-bots/device/stop"
+            },
+            "smithy.api#tags" : [
+               "bots",
+               "data-retention"
+            ]
+         },
+         "type" : "operation"
+      },
+      "com.amazonaws.wickr#StopDataRetentionBotDeviceRequest" : {
+         "members" : {
+            "dataRetentionType" : {
+               "target" : "com.amazonaws.wickr#GenericString",
+               "traits" : {
+                  "smithy.api#documentation" : "<p>The type of data retention bot device to stop. Valid values are serverless or dockerimage.</p>",
+                  "smithy.api#required" : {}
+               }
+            },
+            "networkId" : {
+               "target" : "com.amazonaws.wickr#NetworkId",
+               "traits" : {
+                  "smithy.api#documentation" : "<p>The ID of the Wickr network for which to stop the data retention bot device.</p>",
+                  "smithy.api#httpLabel" : {},
+                  "smithy.api#required" : {}
+               }
+            }
+         },
+         "traits" : {
+            "smithy.api#input" : {}
+         },
+         "type" : "structure"
+      },
+      "com.amazonaws.wickr#StopDataRetentionBotDeviceResponse" : {
+         "members" : {
+            "message" : {
+               "target" : "com.amazonaws.wickr#GenericString",
+               "traits" : {
+                  "smithy.api#documentation" : "<p>A message indicating the result of the stop operation.</p>"
+               }
+            }
+         },
+         "traits" : {
+            "smithy.api#output" : {}
+         },
+         "type" : "structure"
+      },
       "com.amazonaws.wickr#StringList" : {
          "member" : {
             "target" : "com.amazonaws.wickr#GenericString"
          },
          "type" : "list"
+      },
+      "com.amazonaws.wickr#TagKey" : {
+         "traits" : {
+            "smithy.api#documentation" : "<p>The key of a tag associated with the network.</p>",
+            "smithy.api#length" : {
+               "max" : 128,
+               "min" : 1
+            }
+         },
+         "type" : "string"
+      },
+      "com.amazonaws.wickr#TagKeyList" : {
+         "member" : {
+            "target" : "com.amazonaws.wickr#TagKey"
+         },
+         "traits" : {
+            "smithy.api#documentation" : "<p>A list of tag keys associated with the network.</p>",
+            "smithy.api#length" : {
+               "max" : 50
+            }
+         },
+         "type" : "list"
+      },
+      "com.amazonaws.wickr#TagResource" : {
+         "errors" : [
+            {
+               "target" : "com.amazonaws.wickr#BadRequestError"
+            },
+            {
+               "target" : "com.amazonaws.wickr#ForbiddenError"
+            },
+            {
+               "target" : "com.amazonaws.wickr#InternalServerError"
+            },
+            {
+               "target" : "com.amazonaws.wickr#RateLimitError"
+            },
+            {
+               "target" : "com.amazonaws.wickr#ResourceNotFoundError"
+            },
+            {
+               "target" : "com.amazonaws.wickr#UnauthorizedError"
+            },
+            {
+               "target" : "com.amazonaws.wickr#ValidationError"
+            }
+         ],
+         "input" : {
+            "target" : "com.amazonaws.wickr#TagResourceRequest"
+         },
+         "output" : {
+            "target" : "smithy.api#Unit"
+         },
+         "traits" : {
+            "smithy.api#documentation" : "<p>Adds or updates tags for a specified Wickr network. If a tag key is already associated with the network, this operation replaces its value.</p>",
+            "smithy.api#http" : {
+               "code" : 200,
+               "method" : "POST",
+               "uri" : "/tags/{arn}"
+            },
+            "smithy.api#idempotent" : {}
+         },
+         "type" : "operation"
+      },
+      "com.amazonaws.wickr#TagResourceRequest" : {
+         "members" : {
+            "arn" : {
+               "target" : "com.amazonaws.wickr#NetworkResourceArn",
+               "traits" : {
+                  "smithy.api#documentation" : "<p>The Amazon Resource Name (ARN) of the network to tag. For example, <code>arn:aws:wickr:us-east-1:123456789012:network/12345678</code>.</p>",
+                  "smithy.api#httpLabel" : {},
+                  "smithy.api#required" : {}
+               }
+            },
+            "tags" : {
+               "target" : "com.amazonaws.wickr#NetworkTags",
+               "traits" : {
+                  "smithy.api#documentation" : "<p>The tag key-value pairs to add or update.</p>",
+                  "smithy.api#required" : {}
+               }
+            }
+         },
+         "traits" : {
+            "smithy.api#input" : {},
+            "smithy.api#references" : [
+               {
+                  "ids" : {
+                     "networkId" : "arn"
+                  },
+                  "resource" : "com.amazonaws.wickr#NetworkResource"
+               }
+            ]
+         },
+         "type" : "structure"
+      },
+      "com.amazonaws.wickr#TagValue" : {
+         "traits" : {
+            "smithy.api#documentation" : "<p>The value of a tag associated with the network.</p>",
+            "smithy.api#length" : {
+               "max" : 256,
+               "min" : 0
+            }
+         },
+         "type" : "string"
       },
       "com.amazonaws.wickr#Uname" : {
          "type" : "string"
@@ -5998,6 +6747,79 @@
             "smithy.api#documentation" : "<p>The request was not authenticated or the authentication credentials were invalid. This error occurs when the request lacks valid authentication credentials or the credentials have expired.</p>",
             "smithy.api#error" : "client",
             "smithy.api#httpError" : 401
+         },
+         "type" : "structure"
+      },
+      "com.amazonaws.wickr#UntagResource" : {
+         "errors" : [
+            {
+               "target" : "com.amazonaws.wickr#BadRequestError"
+            },
+            {
+               "target" : "com.amazonaws.wickr#ForbiddenError"
+            },
+            {
+               "target" : "com.amazonaws.wickr#InternalServerError"
+            },
+            {
+               "target" : "com.amazonaws.wickr#RateLimitError"
+            },
+            {
+               "target" : "com.amazonaws.wickr#ResourceNotFoundError"
+            },
+            {
+               "target" : "com.amazonaws.wickr#UnauthorizedError"
+            },
+            {
+               "target" : "com.amazonaws.wickr#ValidationError"
+            }
+         ],
+         "input" : {
+            "target" : "com.amazonaws.wickr#UntagResourceRequest"
+         },
+         "output" : {
+            "target" : "smithy.api#Unit"
+         },
+         "traits" : {
+            "smithy.api#documentation" : "<p>Removes the specified tag keys from a Wickr network.</p>",
+            "smithy.api#http" : {
+               "code" : 200,
+               "method" : "DELETE",
+               "uri" : "/tags/{arn}"
+            },
+            "smithy.api#idempotent" : {}
+         },
+         "type" : "operation"
+      },
+      "com.amazonaws.wickr#UntagResourceRequest" : {
+         "members" : {
+            "arn" : {
+               "target" : "com.amazonaws.wickr#NetworkResourceArn",
+               "traits" : {
+                  "smithy.api#documentation" : "<p>The Amazon Resource Name (ARN) of the network from which to remove tags. For example, <code>arn:aws:wickr:us-east-1:123456789012:network/12345678</code>.</p>",
+                  "smithy.api#httpLabel" : {},
+                  "smithy.api#required" : {}
+               }
+            },
+            "tagKeys" : {
+               "target" : "com.amazonaws.wickr#TagKeyList",
+               "traits" : {
+                  "smithy.api#documentation" : "<p>The tag keys to remove from the network.</p>",
+                  "smithy.api#httpQuery" : "tagKeys",
+                  "smithy.api#required" : {}
+               }
+            }
+         },
+         "traits" : {
+            "smithy.api#input" : {},
+            "smithy.api#references" : [
+               {
+                  "ids" : {
+                     "networkId" : "arn"
+                  },
+                  "resource" : "com.amazonaws.wickr#NetworkResource"
+               }
+            ]
          },
          "type" : "structure"
       },
@@ -6686,6 +7508,10 @@
             "codeValidation" : {
                "target" : "smithy.api#Boolean",
                "traits" : {
+                  "smithy.api#deprecated" : {
+                     "message" : "Invite code fields are no longer returned in UpdateUser responses.",
+                     "since" : "2026-07-30"
+                  },
                   "smithy.api#documentation" : "<p>Indicates whether the user can be verified through a custom invite code.</p>"
                }
             },
@@ -6698,12 +7524,20 @@
             "inviteCode" : {
                "target" : "com.amazonaws.wickr#GenericString",
                "traits" : {
+                  "smithy.api#deprecated" : {
+                     "message" : "Invite code fields are no longer returned in UpdateUser responses. Use BatchCreateUser for invite code functionality.",
+                     "since" : "2026-07-30"
+                  },
                   "smithy.api#documentation" : "<p>The updated invite code for the user, if applicable.</p>"
                }
             },
             "inviteExpiration" : {
                "target" : "smithy.api#Integer",
                "traits" : {
+                  "smithy.api#deprecated" : {
+                     "message" : "Invite code fields are no longer returned in UpdateUser responses.",
+                     "since" : "2026-07-30"
+                  },
                   "smithy.api#documentation" : "<p>The expiration time of the user's invite code, specified in epoch seconds.</p>"
                }
             },
@@ -6979,9 +7813,6 @@
                "target" : "com.amazonaws.wickr#CreateDataRetentionBotChallenge"
             },
             {
-               "target" : "com.amazonaws.wickr#CreateNetwork"
-            },
-            {
                "target" : "com.amazonaws.wickr#CreateSecurityGroup"
             },
             {
@@ -6989,9 +7820,6 @@
             },
             {
                "target" : "com.amazonaws.wickr#DeleteDataRetentionBot"
-            },
-            {
-               "target" : "com.amazonaws.wickr#DeleteNetwork"
             },
             {
                "target" : "com.amazonaws.wickr#DeleteSecurityGroup"
@@ -7009,9 +7837,6 @@
                "target" : "com.amazonaws.wickr#GetGuestUserHistoryCount"
             },
             {
-               "target" : "com.amazonaws.wickr#GetNetwork"
-            },
-            {
                "target" : "com.amazonaws.wickr#GetNetworkSettings"
             },
             {
@@ -7022,6 +7847,9 @@
             },
             {
                "target" : "com.amazonaws.wickr#GetSecurityGroup"
+            },
+            {
+               "target" : "com.amazonaws.wickr#GetServerlessDataRetentionResources"
             },
             {
                "target" : "com.amazonaws.wickr#GetUser"
@@ -7042,16 +7870,19 @@
                "target" : "com.amazonaws.wickr#ListGuestUsers"
             },
             {
-               "target" : "com.amazonaws.wickr#ListNetworks"
-            },
-            {
                "target" : "com.amazonaws.wickr#ListSecurityGroups"
             },
             {
                "target" : "com.amazonaws.wickr#ListSecurityGroupUsers"
             },
             {
+               "target" : "com.amazonaws.wickr#ListTagsForResource"
+            },
+            {
                "target" : "com.amazonaws.wickr#ListUsers"
+            },
+            {
+               "target" : "com.amazonaws.wickr#PutServerlessDataRetentionResources"
             },
             {
                "target" : "com.amazonaws.wickr#RegisterOidcConfig"
@@ -7063,6 +7894,21 @@
                "target" : "com.amazonaws.wickr#RegisterOpentdfConfig"
             },
             {
+               "target" : "com.amazonaws.wickr#RegisterServerlessDataRetentionPortfolio"
+            },
+            {
+               "target" : "com.amazonaws.wickr#StartServerlessDataRetentionBotDevice"
+            },
+            {
+               "target" : "com.amazonaws.wickr#StopDataRetentionBotDevice"
+            },
+            {
+               "target" : "com.amazonaws.wickr#TagResource"
+            },
+            {
+               "target" : "com.amazonaws.wickr#UntagResource"
+            },
+            {
                "target" : "com.amazonaws.wickr#UpdateBot"
             },
             {
@@ -7070,9 +7916,6 @@
             },
             {
                "target" : "com.amazonaws.wickr#UpdateGuestUser"
-            },
-            {
-               "target" : "com.amazonaws.wickr#UpdateNetwork"
             },
             {
                "target" : "com.amazonaws.wickr#UpdateNetworkSettings"
@@ -7084,12 +7927,18 @@
                "target" : "com.amazonaws.wickr#UpdateUser"
             }
          ],
+         "resources" : [
+            {
+               "target" : "com.amazonaws.wickr#NetworkResource"
+            }
+         ],
          "traits" : {
             "aws.api#service" : {
                "arnNamespace" : "wickr",
                "endpointPrefix" : "admin.wickr",
                "sdkId" : "Wickr"
             },
+            "aws.api#tagEnabled" : {},
             "aws.auth#sigv4" : {
                "name" : "wickr"
             },

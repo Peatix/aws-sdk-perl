@@ -1,9 +1,26 @@
 {
    "shapes" : {
       "com.amazonaws.marketplacereporting#AWSMarketplaceReporting" : {
+         "operations" : [
+            {
+               "target" : "com.amazonaws.marketplacereporting#ListTagsForResource"
+            },
+            {
+               "target" : "com.amazonaws.marketplacereporting#TagResource"
+            },
+            {
+               "target" : "com.amazonaws.marketplacereporting#UntagResource"
+            }
+         ],
          "resources" : [
             {
                "target" : "com.amazonaws.marketplacereporting#Dashboard"
+            },
+            {
+               "target" : "com.amazonaws.marketplacereporting#DataSubscription"
+            },
+            {
+               "target" : "com.amazonaws.marketplacereporting#SellerDataset"
             }
          ],
          "traits" : {
@@ -16,6 +33,23 @@
             "aws.auth#sigv4" : {
                "name" : "aws-marketplace"
             },
+            "aws.iam#defineConditionKeys" : {
+               "aws:RequestTag/${TagKey}" : {
+                  "documentation" : "Filters access by the tags that are passed in the request",
+                  "externalDocumentation" : "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-keys.html#condition-keys-requesttag",
+                  "type" : "String"
+               },
+               "aws:ResourceTag/${TagKey}" : {
+                  "documentation" : "Filters access by the tags associated with the resource",
+                  "externalDocumentation" : "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-keys.html#condition-keys-resourcetag",
+                  "type" : "String"
+               },
+               "aws:TagKeys" : {
+                  "documentation" : "Filters access by the tag keys that are passed in the request",
+                  "externalDocumentation" : "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-keys.html#condition-keys-tagkeys",
+                  "type" : "ArrayOfString"
+               }
+            },
             "aws.protocols#restJson1" : {},
             "smithy.api#cors" : {
                "additionalExposedHeaders" : [
@@ -25,7 +59,7 @@
                   "date"
                ]
             },
-            "smithy.api#documentation" : "<p>The Amazon Web Services Marketplace <code>GetBuyerDashboard</code> API enables you to get a procurement insights\n      dashboard programmatically. The API gets the agreement and cost analysis dashboards with\n      data for all of the Amazon Web Services accounts in your Amazon Web Services Organization. </p>\n         <p>To use the Amazon Web Services Marketplace Reporting API, you must complete the following prerequisites:</p>\n         <ul>\n            <li>\n               <p>Enable all features for your organization. For more information, see <a href=\"https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_org_support-all-features.html\">Enabling all features for an organization with Organizations</a>, in the\n          <i>Organizations User Guide</i>.</p>\n            </li>\n            <li>\n               <p>Call the service as the Organizations management account or an account registered\n          as a delegated administrator for the procurement insights service.</p>\n               <p>For more information about management accounts, see <a href=\"https://docs.aws.amazon.com/organizations/latest/userguide/orgs_tutorials_basic.html\">Tutorial:\n          Creating and configuring an organization</a> and <a href=\"https://docs.aws.amazon.com/organizations/latest/userguide/orgs-manage_accounts_management.html\">Managing the management account with Organizations</a>, both in the\n          <i>Organizations User Guide</i>.</p>\n               <p>For more information about delegated administrators, see <a href=\"https://docs.aws.amazon.com/marketplace/latest/buyerguide/management-delegates.html\">Using\n          delegated administrators</a>, in the <i>Amazon Web Services Marketplace Buyer\n            Guide</i>.</p>\n            </li>\n            <li>\n               <p>Create an IAM policy that enables the\n          <code>aws-marketplace:GetBuyerDashboard</code> and\n          <code>organizations:DescribeOrganization</code> permissions. In addition,\n          the management account requires the\n          <code>organizations:EnableAWSServiceAccess</code> and\n          <code>iam:CreateServiceLinkedRole</code> permissions to create. For more\n          information about creating the policy, see <a href=\"https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies.html\">Policies and permissions in\n            Identity and Access Management</a>, in the <i>IAM User Guide</i>.</p>\n               <note>\n                  <p>Access can be shared only by registering the desired linked account as a\n            delegated administrator. That requires\n            <code>organizations:RegisterDelegatedAdministrator</code>\n                     <code>organizations:ListDelegatedAdministrators</code> and\n            <code>organizations:DeregisterDelegatedAdministrator</code>\n            permissions.</p>\n               </note>\n            </li>\n            <li>\n               <p>Use the Amazon Web Services Marketplace console to create the\n          <code>AWSServiceRoleForProcurementInsightsPolicy</code> service-linked role.\n          The role enables Amazon Web Services Marketplace procurement visibility integration. The management\n          account requires an IAM policy with the\n          <code>organizations:EnableAWSServiceAccess</code> and\n          <code>iam:CreateServiceLinkedRole</code> permissions to create the\n          service-linked role and enable the service access. For more information, see\n          <a href=\"https://docs.aws.amazon.com/marketplace/latest/buyerguide/orgs-access-slr.html\">Granting access to\n            Organizations</a> and <a href=\"https://docs.aws.amazon.com/marketplace/latest/buyerguide/buyer-service-linked-role-procurement.html\">Service-linked role to share procurement data</a> in the\n          <i>Amazon Web Services Marketplace Buyer Guide</i>.</p>\n            </li>\n            <li>\n               <p>After creating the service-linked role, you must enable trusted access that\n          grants Amazon Web Services Marketplace permission to access data from your Organizations. For more information,\n          see <a href=\"https://docs.aws.amazon.com/marketplace/latest/buyerguide/orgs-access-slr.html\">Granting access to\n            Organizations</a> in the <i>Amazon Web Services Marketplace Buyer Guide</i>.</p>\n            </li>\n         </ul>",
+            "smithy.api#documentation" : "<p>The Amazon Web Services Marketplace <code>GetBuyerDashboard</code> API enables you to get a procurement insights dashboard programmatically. The API gets the agreement and cost analysis dashboards with data for all of the Amazon Web Services accounts in your Amazon Web Services Organization. </p> <p>To use the Amazon Web Services Marketplace Reporting API, you must complete the following prerequisites:</p> <ul> <li> <p>Enable all features for your organization. For more information, see <a href=\"https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_org_support-all-features.html\">Enabling all features for an organization with Organizations</a>, in the <i>Organizations User Guide</i>.</p> </li> <li> <p>Call the service as the Organizations management account or an account registered as a delegated administrator for the procurement insights service.</p> <p>For more information about management accounts, see <a href=\"https://docs.aws.amazon.com/organizations/latest/userguide/orgs_tutorials_basic.html\">Tutorial: Creating and configuring an organization</a> and <a href=\"https://docs.aws.amazon.com/organizations/latest/userguide/orgs-manage_accounts_management.html\">Managing the management account with Organizations</a>, both in the <i>Organizations User Guide</i>.</p> <p>For more information about delegated administrators, see <a href=\"https://docs.aws.amazon.com/marketplace/latest/buyerguide/management-delegates.html\">Using delegated administrators</a>, in the <i>Amazon Web Services Marketplace Buyer Guide</i>.</p> </li> <li> <p>Create an IAM policy that enables the <code>aws-marketplace:GetBuyerDashboard</code> and <code>organizations:DescribeOrganization</code> permissions. In addition, the management account requires the <code>organizations:EnableAWSServiceAccess</code> and <code>iam:CreateServiceLinkedRole</code> permissions to create. For more information about creating the policy, see <a href=\"https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies.html\">Policies and permissions in Identity and Access Management</a>, in the <i>IAM User Guide</i>.</p> <note> <p>Access can be shared only by registering the desired linked account as a delegated administrator. That requires <code>organizations:RegisterDelegatedAdministrator</code> <code>organizations:ListDelegatedAdministrators</code> and <code>organizations:DeregisterDelegatedAdministrator</code> permissions.</p> </note> </li> <li> <p>Use the Amazon Web Services Marketplace console to create the <code>AWSServiceRoleForProcurementInsightsPolicy</code> service-linked role. The role enables Amazon Web Services Marketplace procurement visibility integration. The management account requires an IAM policy with the <code>organizations:EnableAWSServiceAccess</code> and <code>iam:CreateServiceLinkedRole</code> permissions to create the service-linked role and enable the service access. For more information, see <a href=\"https://docs.aws.amazon.com/marketplace/latest/buyerguide/orgs-access-slr.html\">Granting access to Organizations</a> and <a href=\"https://docs.aws.amazon.com/marketplace/latest/buyerguide/buyer-service-linked-role-procurement.html\">Service-linked role to share procurement data</a> in the <i>Amazon Web Services Marketplace Buyer Guide</i>.</p> </li> <li> <p>After creating the service-linked role, you must enable trusted access that grants Amazon Web Services Marketplace permission to access data from your Organizations. For more information, see <a href=\"https://docs.aws.amazon.com/marketplace/latest/buyerguide/orgs-access-slr.html\">Granting access to Organizations</a> in the <i>Amazon Web Services Marketplace Buyer Guide</i>.</p> </li> </ul>",
             "smithy.api#title" : "AWS Marketplace Reporting Service",
             "smithy.rules#endpointBdd" : {
                "conditions" : [
@@ -865,6 +899,172 @@
          },
          "type" : "structure"
       },
+      "com.amazonaws.marketplacereporting#ClientToken" : {
+         "traits" : {
+            "smithy.api#documentation" : "A unique, case-sensitive idempotency token.",
+            "smithy.api#length" : {
+               "max" : 128,
+               "min" : 1
+            },
+            "smithy.api#pattern" : "^[\\x21-\\x7E]+$"
+         },
+         "type" : "string"
+      },
+      "com.amazonaws.marketplacereporting#ConflictException" : {
+         "members" : {
+            "message" : {
+               "target" : "smithy.api#String"
+            }
+         },
+         "traits" : {
+            "smithy.api#documentation" : "An active data subscription with the same dataset, delivery method, and destination already exists for the caller.",
+            "smithy.api#error" : "client",
+            "smithy.api#httpError" : 409
+         },
+         "type" : "structure"
+      },
+      "com.amazonaws.marketplacereporting#CreateDataSubscription" : {
+         "errors" : [
+            {
+               "target" : "com.amazonaws.marketplacereporting#AccessDeniedException"
+            },
+            {
+               "target" : "com.amazonaws.marketplacereporting#BadRequestException"
+            },
+            {
+               "target" : "com.amazonaws.marketplacereporting#ConflictException"
+            },
+            {
+               "target" : "com.amazonaws.marketplacereporting#IdempotentParameterMismatchException"
+            },
+            {
+               "target" : "com.amazonaws.marketplacereporting#InternalServerException"
+            },
+            {
+               "target" : "com.amazonaws.marketplacereporting#KmsKeyAccessException"
+            },
+            {
+               "target" : "com.amazonaws.marketplacereporting#S3AccessException"
+            },
+            {
+               "target" : "com.amazonaws.marketplacereporting#ServiceQuotaExceededException"
+            },
+            {
+               "target" : "com.amazonaws.marketplacereporting#ThrottlingException"
+            },
+            {
+               "target" : "com.amazonaws.marketplacereporting#UnauthorizedException"
+            }
+         ],
+         "input" : {
+            "target" : "com.amazonaws.marketplacereporting#CreateDataSubscriptionInput"
+         },
+         "output" : {
+            "target" : "com.amazonaws.marketplacereporting#CreateDataSubscriptionOutput"
+         },
+         "traits" : {
+            "aws.iam#conditionKeys" : [
+               "aws:RequestTag/${TagKey}",
+               "aws:TagKeys"
+            ],
+            "smithy.api#documentation" : "Creates a data subscription that delivers a seller dataset to an S3 bucket in the caller's AWS account on a schedule. The delivery destination is validated before the subscription is created: the service performs a test write to the bucket as its delivery principal using the supplied KMS key. Subscriptions are immutable; delete and recreate to change one.",
+            "smithy.api#http" : {
+               "code" : 200,
+               "method" : "POST",
+               "uri" : "/createDataSubscription"
+            },
+            "smithy.test#smokeTests" : [
+               {
+                  "expect" : {
+                     "failure" : {}
+                  },
+                  "id" : "CreateDataSubscriptionUnauthorized",
+                  "params" : {
+                     "datasetIdentifier" : "arn:aws:aws-marketplace::021234567890:AWSMarketplace/ReportingData/BillingEvent_V1/Dataset/BilledRevenue_V1",
+                     "deliveryMethod" : "S3",
+                     "kmsKeyArn" : "arn:aws:kms:us-east-1:021234567890:key/12345678-1234-1234-1234-123456789012",
+                     "s3Arn" : "arn:aws:s3:::example-seller-reporting-bucket"
+                  },
+                  "vendorParams" : {
+                     "region" : "us-east-1"
+                  },
+                  "vendorParamsShape" : "aws.test#AwsVendorParams"
+               }
+            ]
+         },
+         "type" : "operation"
+      },
+      "com.amazonaws.marketplacereporting#CreateDataSubscriptionInput" : {
+         "members" : {
+            "clientToken" : {
+               "target" : "com.amazonaws.marketplacereporting#ClientToken",
+               "traits" : {
+                  "smithy.api#documentation" : "A unique, case-sensitive identifier that ensures the idempotency of the request. Reusing a token within 24 hours with the same parameters returns the original subscription; reusing it with different parameters is rejected."
+               }
+            },
+            "datasetIdentifier" : {
+               "target" : "com.amazonaws.marketplacereporting#SellerDatasetIdentifier",
+               "traits" : {
+                  "smithy.api#documentation" : "The ARN of the seller dataset to subscribe to. The account in the ARN must be the calling account.",
+                  "smithy.api#required" : {}
+               }
+            },
+            "deliveryMethod" : {
+               "target" : "com.amazonaws.marketplacereporting#DeliveryMethod",
+               "traits" : {
+                  "smithy.api#documentation" : "How the dataset is delivered.",
+                  "smithy.api#required" : {}
+               }
+            },
+            "kmsKeyArn" : {
+               "target" : "com.amazonaws.marketplacereporting#KmsKeyArn",
+               "traits" : {
+                  "smithy.api#documentation" : "The ARN of the caller-owned KMS key used to encrypt delivered objects.",
+                  "smithy.api#required" : {}
+               }
+            },
+            "s3Arn" : {
+               "target" : "com.amazonaws.marketplacereporting#S3BucketArn",
+               "traits" : {
+                  "smithy.api#documentation" : "The ARN of the S3 bucket in the caller's account that receives deliveries.",
+                  "smithy.api#required" : {}
+               }
+            },
+            "tags" : {
+               "target" : "com.amazonaws.marketplacereporting#TagMap",
+               "traits" : {
+                  "smithy.api#documentation" : "Tags to apply to the new subscription. Up to 50 tags; key length 1-128, value length 0-256; keys beginning with the reserved `aws:` prefix are rejected."
+               }
+            }
+         },
+         "traits" : {
+            "smithy.api#input" : {},
+            "smithy.api#references" : [
+               {
+                  "ids" : {
+                     "datasetIdentifier" : "datasetIdentifier"
+                  },
+                  "resource" : "com.amazonaws.marketplacereporting#SellerDataset"
+               }
+            ]
+         },
+         "type" : "structure"
+      },
+      "com.amazonaws.marketplacereporting#CreateDataSubscriptionOutput" : {
+         "members" : {
+            "dataSubscriptionIdentifier" : {
+               "target" : "com.amazonaws.marketplacereporting#DataSubscriptionIdentifier",
+               "traits" : {
+                  "smithy.api#documentation" : "The ARN of the created data subscription.",
+                  "smithy.api#required" : {}
+               }
+            }
+         },
+         "traits" : {
+            "smithy.api#output" : {}
+         },
+         "type" : "structure"
+      },
       "com.amazonaws.marketplacereporting#Dashboard" : {
          "identifiers" : {
             "dashboardIdentifier" : {
@@ -897,6 +1097,225 @@
                "min" : 1
             },
             "smithy.api#pattern" : "^arn:aws:aws-marketplace::[0-9]{12}:AWSMarketplace/ReportingData/(Agreement_V1/Dashboard/AgreementSummary_V1|BillingEvent_V1/Dashboard/CostAnalysis_V1)$"
+         },
+         "type" : "string"
+      },
+      "com.amazonaws.marketplacereporting#DataSubscription" : {
+         "create" : {
+            "target" : "com.amazonaws.marketplacereporting#CreateDataSubscription"
+         },
+         "delete" : {
+            "target" : "com.amazonaws.marketplacereporting#DeleteDataSubscription"
+         },
+         "identifiers" : {
+            "dataSubscriptionIdentifier" : {
+               "target" : "com.amazonaws.marketplacereporting#DataSubscriptionIdentifier"
+            }
+         },
+         "list" : {
+            "target" : "com.amazonaws.marketplacereporting#ListDataSubscriptions"
+         },
+         "read" : {
+            "target" : "com.amazonaws.marketplacereporting#GetDataSubscription"
+         },
+         "traits" : {
+            "aws.api#arn" : {
+               "absolute" : true,
+               "noRegion" : true,
+               "template" : "{dataSubscriptionIdentifier}"
+            },
+            "aws.iam#conditionKeys" : [
+               "aws:ResourceTag/${TagKey}"
+            ]
+         },
+         "type" : "resource"
+      },
+      "com.amazonaws.marketplacereporting#DataSubscriptionIdentifier" : {
+         "traits" : {
+            "aws.api#arnReference" : {
+               "resource" : "com.amazonaws.marketplacereporting#DataSubscription",
+               "service" : "com.amazonaws.marketplacereporting#AWSMarketplaceReporting",
+               "type" : "AWS::MarketplaceReporting::DataSubscription"
+            },
+            "smithy.api#documentation" : "The ARN of a data subscription.",
+            "smithy.api#length" : {
+               "max" : 1023,
+               "min" : 1
+            },
+            "smithy.api#pattern" : "^arn:aws:aws-marketplace::[0-9]{12}:AWSMarketplace/ReportingData/(BillingEvent_V1|Agreement_V1|TaxItem_V1|Usage_V1|Marketing_V1)/DataSubscription/ds-[0-9a-z]{15}$"
+         },
+         "type" : "string"
+      },
+      "com.amazonaws.marketplacereporting#DataSubscriptionSummary" : {
+         "members" : {
+            "dataSubscriptionIdentifier" : {
+               "target" : "com.amazonaws.marketplacereporting#DataSubscriptionIdentifier",
+               "traits" : {
+                  "smithy.api#required" : {}
+               }
+            },
+            "datasetIdentifier" : {
+               "target" : "com.amazonaws.marketplacereporting#SellerDatasetIdentifier",
+               "traits" : {
+                  "smithy.api#required" : {}
+               }
+            }
+         },
+         "traits" : {
+            "smithy.api#documentation" : "A summary of a data subscription."
+         },
+         "type" : "structure"
+      },
+      "com.amazonaws.marketplacereporting#DataSubscriptionSummaryList" : {
+         "member" : {
+            "target" : "com.amazonaws.marketplacereporting#DataSubscriptionSummary"
+         },
+         "traits" : {
+            "smithy.api#length" : {
+               "max" : 100
+            }
+         },
+         "type" : "list"
+      },
+      "com.amazonaws.marketplacereporting#DeleteDataSubscription" : {
+         "errors" : [
+            {
+               "target" : "com.amazonaws.marketplacereporting#AccessDeniedException"
+            },
+            {
+               "target" : "com.amazonaws.marketplacereporting#BadRequestException"
+            },
+            {
+               "target" : "com.amazonaws.marketplacereporting#InternalServerException"
+            },
+            {
+               "target" : "com.amazonaws.marketplacereporting#ResourceNotFoundException"
+            },
+            {
+               "target" : "com.amazonaws.marketplacereporting#ThrottlingException"
+            },
+            {
+               "target" : "com.amazonaws.marketplacereporting#UnauthorizedException"
+            }
+         ],
+         "input" : {
+            "target" : "com.amazonaws.marketplacereporting#DeleteDataSubscriptionInput"
+         },
+         "output" : {
+            "target" : "com.amazonaws.marketplacereporting#DeleteDataSubscriptionOutput"
+         },
+         "traits" : {
+            "smithy.api#documentation" : "Deletes a data subscription owned by the calling account. Delivery stops immediately; data already delivered stays in the caller's bucket. Deleting an already-deleted subscription succeeds.",
+            "smithy.api#http" : {
+               "code" : 200,
+               "method" : "POST",
+               "uri" : "/deleteDataSubscription"
+            },
+            "smithy.api#idempotent" : {},
+            "smithy.test#smokeTests" : [
+               {
+                  "expect" : {
+                     "failure" : {}
+                  },
+                  "id" : "DeleteDataSubscriptionUnauthorized",
+                  "params" : {
+                     "dataSubscriptionIdentifier" : "arn:aws:aws-marketplace::021234567890:AWSMarketplace/ReportingData/BillingEvent_V1/DataSubscription/ds-0123456789abcde"
+                  },
+                  "vendorParams" : {
+                     "region" : "us-east-1"
+                  },
+                  "vendorParamsShape" : "aws.test#AwsVendorParams"
+               }
+            ]
+         },
+         "type" : "operation"
+      },
+      "com.amazonaws.marketplacereporting#DeleteDataSubscriptionInput" : {
+         "members" : {
+            "dataSubscriptionIdentifier" : {
+               "target" : "com.amazonaws.marketplacereporting#DataSubscriptionIdentifier",
+               "traits" : {
+                  "smithy.api#documentation" : "The ARN of the data subscription to delete.",
+                  "smithy.api#required" : {}
+               }
+            }
+         },
+         "traits" : {
+            "smithy.api#input" : {}
+         },
+         "type" : "structure"
+      },
+      "com.amazonaws.marketplacereporting#DeleteDataSubscriptionOutput" : {
+         "members" : {},
+         "traits" : {
+            "smithy.api#output" : {}
+         },
+         "type" : "structure"
+      },
+      "com.amazonaws.marketplacereporting#DeliveryMethod" : {
+         "members" : {
+            "S3" : {
+               "target" : "smithy.api#Unit",
+               "traits" : {
+                  "smithy.api#enumValue" : "S3"
+               }
+            }
+         },
+         "traits" : {
+            "smithy.api#documentation" : "How a dataset is delivered. Only S3 is available at launch."
+         },
+         "type" : "enum"
+      },
+      "com.amazonaws.marketplacereporting#DeliveryStatus" : {
+         "members" : {
+            "CREATED" : {
+               "target" : "smithy.api#Unit",
+               "traits" : {
+                  "smithy.api#enumValue" : "Created"
+               }
+            },
+            "CREATE_FAILED" : {
+               "target" : "smithy.api#Unit",
+               "traits" : {
+                  "smithy.api#enumValue" : "Create_Failed"
+               }
+            },
+            "DELETED" : {
+               "target" : "smithy.api#Unit",
+               "traits" : {
+                  "smithy.api#enumValue" : "Deleted"
+               }
+            },
+            "DELETE_FAILED" : {
+               "target" : "smithy.api#Unit",
+               "traits" : {
+                  "smithy.api#enumValue" : "Delete_Failed"
+               }
+            },
+            "INITIATED" : {
+               "target" : "smithy.api#Unit",
+               "traits" : {
+                  "smithy.api#enumValue" : "Initiated"
+               }
+            },
+            "PENDING" : {
+               "target" : "smithy.api#Unit",
+               "traits" : {
+                  "smithy.api#enumValue" : "Pending"
+               }
+            }
+         },
+         "traits" : {
+            "smithy.api#documentation" : "The lifecycle state of a data subscription."
+         },
+         "type" : "enum"
+      },
+      "com.amazonaws.marketplacereporting#DeliveryStatusMessage" : {
+         "traits" : {
+            "smithy.api#documentation" : "Additional detail about a delivery status.",
+            "smithy.api#length" : {
+               "max" : 2048
+            }
          },
          "type" : "string"
       },
@@ -944,7 +1363,7 @@
             "target" : "com.amazonaws.marketplacereporting#GetBuyerDashboardOutput"
          },
          "traits" : {
-            "smithy.api#documentation" : "<p>Generates an embedding URL for an Amazon QuickSight dashboard for an anonymous user.</p>\n         <note>\n            <p>This API is available only to Amazon Web Services Organization management accounts or\n      delegated administrators registered for the procurement insights\n      (<code>procurement-insights.marketplace.amazonaws.com</code>) feature.</p>\n         </note>\n         <p>The following rules apply to a generated URL:</p>\n         <ul>\n            <li>\n               <p>It contains a temporary bearer token, valid for 5 minutes after it is generated. Once redeemed within that period, it cannot be re-used again.</p>\n            </li>\n            <li>\n               <p>It has a session lifetime of one hour. The 5-minute validity period runs separately from the session lifetime.</p>\n            </li>\n         </ul>",
+            "smithy.api#documentation" : "<p>Generates an embedding URL for an Amazon QuickSight dashboard for an anonymous user.</p> <note> <p>This API is available only to Amazon Web Services Organization management accounts or delegated administrators registered for the procurement insights (<code>procurement-insights.marketplace.amazonaws.com</code>) feature.</p> </note> <p>The following rules apply to a generated URL:</p> <ul> <li> <p>It contains a temporary bearer token, valid for 5 minutes after it is generated. Once redeemed within that period, it cannot be re-used again.</p> </li> <li> <p>It has a session lifetime of one hour. The 5-minute validity period runs separately from the session lifetime.</p> </li> </ul>",
             "smithy.api#http" : {
                "code" : 200,
                "method" : "POST",
@@ -984,7 +1403,7 @@
             "embeddingDomains" : {
                "target" : "com.amazonaws.marketplacereporting#EmbeddingDomains",
                "traits" : {
-                  "smithy.api#documentation" : "<p>Fully qualified domains that you add to the allow list for access to the generated URL that is then embedded. You can list up to two domains or subdomains in each API call.\n      To include all subdomains under a specific domain, use <code>*</code>. For example, <code>https://*.amazon.com</code> includes all subdomains under \n      <code>https://aws.amazon.com</code>.</p>",
+                  "smithy.api#documentation" : "<p>Fully qualified domains that you add to the allow list for access to the generated URL that is then embedded. You can list up to two domains or subdomains in each API call. To include all subdomains under a specific domain, use <code>*</code>. For example, <code>https://*.amazon.com</code> includes all subdomains under <code>https://aws.amazon.com</code>.</p>",
                   "smithy.api#required" : {}
                }
             }
@@ -1021,13 +1440,164 @@
             "embeddingDomains" : {
                "target" : "com.amazonaws.marketplacereporting#EmbeddingDomains",
                "traits" : {
-                  "smithy.api#documentation" : "<p>The fully qualified domains specified in the request. The domains enable access to the generated URL that is then embedded. You can list up to two domains or subdomains in each API call.\n      To include all subdomains under a specific domain, use <code>*</code>. For example, <code>https://*.amazon.com</code> includes all subdomains under \n      <code>https://aws.amazon.com</code>.</p>",
+                  "smithy.api#documentation" : "<p>The fully qualified domains specified in the request. The domains enable access to the generated URL that is then embedded. You can list up to two domains or subdomains in each API call. To include all subdomains under a specific domain, use <code>*</code>. For example, <code>https://*.amazon.com</code> includes all subdomains under <code>https://aws.amazon.com</code>.</p>",
                   "smithy.api#required" : {}
                }
             }
          },
          "traits" : {
             "smithy.api#output" : {}
+         },
+         "type" : "structure"
+      },
+      "com.amazonaws.marketplacereporting#GetDataSubscription" : {
+         "errors" : [
+            {
+               "target" : "com.amazonaws.marketplacereporting#AccessDeniedException"
+            },
+            {
+               "target" : "com.amazonaws.marketplacereporting#BadRequestException"
+            },
+            {
+               "target" : "com.amazonaws.marketplacereporting#InternalServerException"
+            },
+            {
+               "target" : "com.amazonaws.marketplacereporting#ResourceNotFoundException"
+            },
+            {
+               "target" : "com.amazonaws.marketplacereporting#ThrottlingException"
+            },
+            {
+               "target" : "com.amazonaws.marketplacereporting#UnauthorizedException"
+            }
+         ],
+         "input" : {
+            "target" : "com.amazonaws.marketplacereporting#GetDataSubscriptionInput"
+         },
+         "output" : {
+            "target" : "com.amazonaws.marketplacereporting#GetDataSubscriptionOutput"
+         },
+         "traits" : {
+            "smithy.api#documentation" : "Returns the full details of a data subscription owned by the calling account, including its delivery status and how far delivery has progressed.",
+            "smithy.api#http" : {
+               "code" : 200,
+               "method" : "POST",
+               "uri" : "/getDataSubscription"
+            },
+            "smithy.api#readonly" : {},
+            "smithy.test#smokeTests" : [
+               {
+                  "expect" : {
+                     "failure" : {}
+                  },
+                  "id" : "GetDataSubscriptionUnauthorized",
+                  "params" : {
+                     "dataSubscriptionIdentifier" : "arn:aws:aws-marketplace::021234567890:AWSMarketplace/ReportingData/BillingEvent_V1/DataSubscription/ds-0123456789abcde"
+                  },
+                  "vendorParams" : {
+                     "region" : "us-east-1"
+                  },
+                  "vendorParamsShape" : "aws.test#AwsVendorParams"
+               }
+            ]
+         },
+         "type" : "operation"
+      },
+      "com.amazonaws.marketplacereporting#GetDataSubscriptionInput" : {
+         "members" : {
+            "dataSubscriptionIdentifier" : {
+               "target" : "com.amazonaws.marketplacereporting#DataSubscriptionIdentifier",
+               "traits" : {
+                  "smithy.api#documentation" : "The ARN of the data subscription.",
+                  "smithy.api#required" : {}
+               }
+            }
+         },
+         "traits" : {
+            "smithy.api#input" : {}
+         },
+         "type" : "structure"
+      },
+      "com.amazonaws.marketplacereporting#GetDataSubscriptionOutput" : {
+         "members" : {
+            "createTimestamp" : {
+               "target" : "smithy.api#Timestamp",
+               "traits" : {
+                  "smithy.api#documentation" : "When the subscription was created.",
+                  "smithy.api#required" : {}
+               }
+            },
+            "dataSubscriptionIdentifier" : {
+               "target" : "com.amazonaws.marketplacereporting#DataSubscriptionIdentifier",
+               "traits" : {
+                  "smithy.api#required" : {}
+               }
+            },
+            "datasetIdentifier" : {
+               "target" : "com.amazonaws.marketplacereporting#SellerDatasetIdentifier",
+               "traits" : {
+                  "smithy.api#required" : {}
+               }
+            },
+            "deleteTimestamp" : {
+               "target" : "smithy.api#Timestamp",
+               "traits" : {
+                  "smithy.api#documentation" : "When the subscription was deleted. Present only on deleted subscriptions."
+               }
+            },
+            "deliveryCompleteness" : {
+               "target" : "smithy.api#Timestamp",
+               "traits" : {
+                  "smithy.api#documentation" : "The extract date through which data has been delivered. Absent until the first successful delivery."
+               }
+            },
+            "deliveryMethod" : {
+               "target" : "com.amazonaws.marketplacereporting#DeliveryMethod",
+               "traits" : {
+                  "smithy.api#required" : {}
+               }
+            },
+            "deliveryStatus" : {
+               "target" : "com.amazonaws.marketplacereporting#DeliveryStatus",
+               "traits" : {
+                  "smithy.api#documentation" : "The lifecycle state of the subscription.",
+                  "smithy.api#required" : {}
+               }
+            },
+            "deliveryStatusMessage" : {
+               "target" : "com.amazonaws.marketplacereporting#DeliveryStatusMessage",
+               "traits" : {
+                  "smithy.api#documentation" : "Additional detail about the delivery status, when available."
+               }
+            },
+            "kmsKeyArn" : {
+               "target" : "com.amazonaws.marketplacereporting#KmsKeyArn",
+               "traits" : {
+                  "smithy.api#required" : {}
+               }
+            },
+            "s3Arn" : {
+               "target" : "com.amazonaws.marketplacereporting#S3BucketArn",
+               "traits" : {
+                  "smithy.api#required" : {}
+               }
+            }
+         },
+         "traits" : {
+            "smithy.api#output" : {}
+         },
+         "type" : "structure"
+      },
+      "com.amazonaws.marketplacereporting#IdempotentParameterMismatchException" : {
+         "members" : {
+            "message" : {
+               "target" : "smithy.api#String"
+            }
+         },
+         "traits" : {
+            "smithy.api#documentation" : "The supplied clientToken was used on a prior successful request with different parameters.",
+            "smithy.api#error" : "client",
+            "smithy.api#httpError" : 409
          },
          "type" : "structure"
       },
@@ -1044,6 +1614,483 @@
          },
          "type" : "structure"
       },
+      "com.amazonaws.marketplacereporting#KmsKeyAccessException" : {
+         "members" : {
+            "message" : {
+               "target" : "smithy.api#String"
+            }
+         },
+         "traits" : {
+            "smithy.api#documentation" : "The KMS key is not usable by the delivery principal for the destination bucket. Check the key policy.",
+            "smithy.api#error" : "client",
+            "smithy.api#httpError" : 400
+         },
+         "type" : "structure"
+      },
+      "com.amazonaws.marketplacereporting#KmsKeyArn" : {
+         "traits" : {
+            "smithy.api#documentation" : "The ARN of a KMS key.",
+            "smithy.api#length" : {
+               "max" : 2048,
+               "min" : 1
+            },
+            "smithy.api#pattern" : "^arn:aws[a-zA-Z-]*:kms:[a-z0-9-]+:[0-9]{12}:key/[a-zA-Z0-9-]+$"
+         },
+         "type" : "string"
+      },
+      "com.amazonaws.marketplacereporting#ListDataSubscriptions" : {
+         "errors" : [
+            {
+               "target" : "com.amazonaws.marketplacereporting#AccessDeniedException"
+            },
+            {
+               "target" : "com.amazonaws.marketplacereporting#BadRequestException"
+            },
+            {
+               "target" : "com.amazonaws.marketplacereporting#InternalServerException"
+            },
+            {
+               "target" : "com.amazonaws.marketplacereporting#ThrottlingException"
+            },
+            {
+               "target" : "com.amazonaws.marketplacereporting#UnauthorizedException"
+            }
+         ],
+         "input" : {
+            "target" : "com.amazonaws.marketplacereporting#ListDataSubscriptionsInput"
+         },
+         "output" : {
+            "target" : "com.amazonaws.marketplacereporting#ListDataSubscriptionsOutput"
+         },
+         "traits" : {
+            "smithy.api#documentation" : "Lists the data subscriptions owned by the calling account. Deleted subscriptions are not listed; use GetDataSubscription to retrieve a deleted subscription by its ARN.",
+            "smithy.api#http" : {
+               "code" : 200,
+               "method" : "POST",
+               "uri" : "/listDataSubscriptions"
+            },
+            "smithy.api#paginated" : {
+               "inputToken" : "nextToken",
+               "items" : "dataSubscriptions",
+               "outputToken" : "nextToken",
+               "pageSize" : "maxResults"
+            },
+            "smithy.api#readonly" : {},
+            "smithy.test#smokeTests" : [
+               {
+                  "expect" : {
+                     "failure" : {}
+                  },
+                  "id" : "ListDataSubscriptionsUnauthorized",
+                  "params" : {},
+                  "vendorParams" : {
+                     "region" : "us-east-1"
+                  },
+                  "vendorParamsShape" : "aws.test#AwsVendorParams"
+               }
+            ]
+         },
+         "type" : "operation"
+      },
+      "com.amazonaws.marketplacereporting#ListDataSubscriptionsInput" : {
+         "members" : {
+            "maxResults" : {
+               "target" : "smithy.api#Integer",
+               "traits" : {
+                  "smithy.api#documentation" : "The maximum number of subscriptions to return per page.",
+                  "smithy.api#range" : {
+                     "max" : 100,
+                     "min" : 1
+                  }
+               }
+            },
+            "nextToken" : {
+               "target" : "com.amazonaws.marketplacereporting#NextToken",
+               "traits" : {
+                  "smithy.api#documentation" : "Opaque pagination token from a previous response."
+               }
+            }
+         },
+         "traits" : {
+            "smithy.api#input" : {}
+         },
+         "type" : "structure"
+      },
+      "com.amazonaws.marketplacereporting#ListDataSubscriptionsOutput" : {
+         "members" : {
+            "dataSubscriptions" : {
+               "target" : "com.amazonaws.marketplacereporting#DataSubscriptionSummaryList",
+               "traits" : {
+                  "smithy.api#documentation" : "The data subscriptions owned by the calling account, one summary per subscription. Empty when the account has no active subscriptions.",
+                  "smithy.api#required" : {}
+               }
+            },
+            "nextToken" : {
+               "target" : "com.amazonaws.marketplacereporting#NextToken",
+               "traits" : {
+                  "smithy.api#documentation" : "Opaque pagination token to fetch the next page. Absent when no more results exist."
+               }
+            }
+         },
+         "traits" : {
+            "smithy.api#output" : {}
+         },
+         "type" : "structure"
+      },
+      "com.amazonaws.marketplacereporting#ListTagsForResource" : {
+         "errors" : [
+            {
+               "target" : "com.amazonaws.marketplacereporting#AccessDeniedException"
+            },
+            {
+               "target" : "com.amazonaws.marketplacereporting#BadRequestException"
+            },
+            {
+               "target" : "com.amazonaws.marketplacereporting#InternalServerException"
+            },
+            {
+               "target" : "com.amazonaws.marketplacereporting#ResourceNotFoundException"
+            },
+            {
+               "target" : "com.amazonaws.marketplacereporting#ThrottlingException"
+            },
+            {
+               "target" : "com.amazonaws.marketplacereporting#UnauthorizedException"
+            }
+         ],
+         "input" : {
+            "target" : "com.amazonaws.marketplacereporting#ListTagsForResourceInput"
+         },
+         "output" : {
+            "target" : "com.amazonaws.marketplacereporting#ListTagsForResourceOutput"
+         },
+         "traits" : {
+            "aws.iam#iamAction" : {
+               "documentation" : "Grants permission to list the tags on a data subscription owned by the caller",
+               "resources" : {
+                  "required" : {
+                     "DataSubscription" : {}
+                  }
+               }
+            },
+            "smithy.api#documentation" : "Lists the tags on a data subscription owned by the calling account.",
+            "smithy.api#http" : {
+               "code" : 200,
+               "method" : "POST",
+               "uri" : "/listTagsForResource"
+            },
+            "smithy.api#readonly" : {},
+            "smithy.test#smokeTests" : [
+               {
+                  "expect" : {
+                     "failure" : {}
+                  },
+                  "id" : "ListTagsForResourceUnauthorized",
+                  "params" : {
+                     "resourceArn" : "arn:aws:aws-marketplace::021234567890:AWSMarketplace/ReportingData/BillingEvent_V1/DataSubscription/ds-0123456789abcde"
+                  },
+                  "vendorParams" : {
+                     "region" : "us-east-1"
+                  },
+                  "vendorParamsShape" : "aws.test#AwsVendorParams"
+               }
+            ]
+         },
+         "type" : "operation"
+      },
+      "com.amazonaws.marketplacereporting#ListTagsForResourceInput" : {
+         "members" : {
+            "resourceArn" : {
+               "target" : "com.amazonaws.marketplacereporting#DataSubscriptionIdentifier",
+               "traits" : {
+                  "smithy.api#documentation" : "The ARN of the data subscription.",
+                  "smithy.api#required" : {}
+               }
+            }
+         },
+         "traits" : {
+            "smithy.api#input" : {},
+            "smithy.api#references" : [
+               {
+                  "ids" : {
+                     "dataSubscriptionIdentifier" : "resourceArn"
+                  },
+                  "resource" : "com.amazonaws.marketplacereporting#DataSubscription"
+               }
+            ]
+         },
+         "type" : "structure"
+      },
+      "com.amazonaws.marketplacereporting#ListTagsForResourceOutput" : {
+         "members" : {
+            "tags" : {
+               "target" : "com.amazonaws.marketplacereporting#TagMap",
+               "traits" : {
+                  "smithy.api#documentation" : "The tags on the subscription.",
+                  "smithy.api#required" : {}
+               }
+            }
+         },
+         "traits" : {
+            "smithy.api#output" : {}
+         },
+         "type" : "structure"
+      },
+      "com.amazonaws.marketplacereporting#NextToken" : {
+         "traits" : {
+            "smithy.api#documentation" : "An opaque pagination token.",
+            "smithy.api#length" : {
+               "max" : 4096,
+               "min" : 1
+            }
+         },
+         "type" : "string"
+      },
+      "com.amazonaws.marketplacereporting#ResourceNotFoundException" : {
+         "members" : {
+            "message" : {
+               "target" : "smithy.api#String"
+            }
+         },
+         "traits" : {
+            "smithy.api#documentation" : "The requested data subscription does not exist or is not owned by the calling account.",
+            "smithy.api#error" : "client",
+            "smithy.api#httpError" : 404
+         },
+         "type" : "structure"
+      },
+      "com.amazonaws.marketplacereporting#S3AccessException" : {
+         "members" : {
+            "message" : {
+               "target" : "smithy.api#String"
+            }
+         },
+         "traits" : {
+            "smithy.api#documentation" : "The destination S3 bucket is not accessible to the delivery principal. Check the bucket policy and ownership.",
+            "smithy.api#error" : "client",
+            "smithy.api#httpError" : 400
+         },
+         "type" : "structure"
+      },
+      "com.amazonaws.marketplacereporting#S3BucketArn" : {
+         "traits" : {
+            "smithy.api#documentation" : "The ARN of an S3 bucket.",
+            "smithy.api#length" : {
+               "max" : 2048,
+               "min" : 1
+            },
+            "smithy.api#pattern" : "^arn:aws[a-zA-Z-]*:s3:::[a-z0-9][a-z0-9.\\-]{1,61}[a-z0-9]$"
+         },
+         "type" : "string"
+      },
+      "com.amazonaws.marketplacereporting#SellerDataset" : {
+         "identifiers" : {
+            "datasetIdentifier" : {
+               "target" : "com.amazonaws.marketplacereporting#SellerDatasetIdentifier"
+            }
+         },
+         "traits" : {
+            "aws.api#arn" : {
+               "absolute" : true,
+               "noRegion" : true,
+               "template" : "{datasetIdentifier}"
+            }
+         },
+         "type" : "resource"
+      },
+      "com.amazonaws.marketplacereporting#SellerDatasetIdentifier" : {
+         "traits" : {
+            "aws.api#arnReference" : {
+               "resource" : "com.amazonaws.marketplacereporting#SellerDataset",
+               "service" : "com.amazonaws.marketplacereporting#AWSMarketplaceReporting",
+               "type" : "AWS::MarketplaceReporting::SellerDataset"
+            },
+            "smithy.api#documentation" : "The ARN of a seller dataset.",
+            "smithy.api#length" : {
+               "max" : 1023,
+               "min" : 1
+            },
+            "smithy.api#pattern" : "^arn:aws:aws-marketplace::[0-9]{12}:AWSMarketplace/ReportingData/(BillingEvent_V1/Dataset/(BilledRevenue_V1|CollectionsAndDisbursements_V1)|Agreement_V1/Dataset/AgreementsAndRenewals_V1|TaxItem_V1/Dataset/Tax_V1|Usage_V1/Dataset/Usage_V1|Marketing_V1/Dataset/(CustomerAgreements_V1|ListingPerformance_V1|SearchPerformance_V1|BuyWithAws_V1))$"
+         },
+         "type" : "string"
+      },
+      "com.amazonaws.marketplacereporting#ServiceQuotaExceededException" : {
+         "members" : {
+            "message" : {
+               "target" : "smithy.api#String"
+            }
+         },
+         "traits" : {
+            "smithy.api#documentation" : "Creating the data subscription would exceed the per-dataset subscription quota for the caller.",
+            "smithy.api#error" : "client",
+            "smithy.api#httpError" : 402
+         },
+         "type" : "structure"
+      },
+      "com.amazonaws.marketplacereporting#TagKey" : {
+         "traits" : {
+            "smithy.api#length" : {
+               "max" : 128,
+               "min" : 1
+            }
+         },
+         "type" : "string"
+      },
+      "com.amazonaws.marketplacereporting#TagKeyList" : {
+         "member" : {
+            "target" : "com.amazonaws.marketplacereporting#TagKey"
+         },
+         "traits" : {
+            "smithy.api#documentation" : "Tag keys to remove on UntagResource.",
+            "smithy.api#length" : {
+               "max" : 50,
+               "min" : 0
+            }
+         },
+         "type" : "list"
+      },
+      "com.amazonaws.marketplacereporting#TagMap" : {
+         "key" : {
+            "target" : "com.amazonaws.marketplacereporting#TagKey"
+         },
+         "traits" : {
+            "smithy.api#documentation" : "A map of tag keys to tag values. Up to 50 entries; key length 1-128, value length 0-256. Keys beginning with the reserved `aws:` prefix are rejected on write (enforced by the backend).",
+            "smithy.api#length" : {
+               "max" : 50,
+               "min" : 0
+            }
+         },
+         "type" : "map",
+         "value" : {
+            "target" : "com.amazonaws.marketplacereporting#TagValue"
+         }
+      },
+      "com.amazonaws.marketplacereporting#TagResource" : {
+         "errors" : [
+            {
+               "target" : "com.amazonaws.marketplacereporting#AccessDeniedException"
+            },
+            {
+               "target" : "com.amazonaws.marketplacereporting#BadRequestException"
+            },
+            {
+               "target" : "com.amazonaws.marketplacereporting#InternalServerException"
+            },
+            {
+               "target" : "com.amazonaws.marketplacereporting#ResourceNotFoundException"
+            },
+            {
+               "target" : "com.amazonaws.marketplacereporting#ThrottlingException"
+            },
+            {
+               "target" : "com.amazonaws.marketplacereporting#UnauthorizedException"
+            }
+         ],
+         "input" : {
+            "target" : "com.amazonaws.marketplacereporting#TagResourceInput"
+         },
+         "output" : {
+            "target" : "com.amazonaws.marketplacereporting#TagResourceOutput"
+         },
+         "traits" : {
+            "aws.iam#conditionKeys" : [
+               "aws:RequestTag/${TagKey}",
+               "aws:TagKeys"
+            ],
+            "aws.iam#iamAction" : {
+               "documentation" : "Grants permission to add or overwrite tags on a data subscription owned by the caller",
+               "resources" : {
+                  "required" : {
+                     "DataSubscription" : {}
+                  }
+               }
+            },
+            "smithy.api#documentation" : "Adds or overwrites tags on a data subscription owned by the calling account.",
+            "smithy.api#http" : {
+               "code" : 200,
+               "method" : "POST",
+               "uri" : "/tagResource"
+            },
+            "smithy.test#smokeTests" : [
+               {
+                  "expect" : {
+                     "failure" : {}
+                  },
+                  "id" : "TagResourceUnauthorized",
+                  "params" : {
+                     "resourceArn" : "arn:aws:aws-marketplace::021234567890:AWSMarketplace/ReportingData/BillingEvent_V1/DataSubscription/ds-0123456789abcde",
+                     "tags" : {
+                        "team" : "analytics"
+                     }
+                  },
+                  "vendorParams" : {
+                     "region" : "us-east-1"
+                  },
+                  "vendorParamsShape" : "aws.test#AwsVendorParams"
+               }
+            ]
+         },
+         "type" : "operation"
+      },
+      "com.amazonaws.marketplacereporting#TagResourceInput" : {
+         "members" : {
+            "resourceArn" : {
+               "target" : "com.amazonaws.marketplacereporting#DataSubscriptionIdentifier",
+               "traits" : {
+                  "smithy.api#documentation" : "The ARN of the data subscription to tag.",
+                  "smithy.api#required" : {}
+               }
+            },
+            "tags" : {
+               "target" : "com.amazonaws.marketplacereporting#TagMap",
+               "traits" : {
+                  "smithy.api#documentation" : "The tags to add or overwrite. Up to 50 tags; key length 1-128, value length 0-256; keys beginning with the reserved `aws:` prefix are rejected.",
+                  "smithy.api#required" : {}
+               }
+            }
+         },
+         "traits" : {
+            "smithy.api#input" : {},
+            "smithy.api#references" : [
+               {
+                  "ids" : {
+                     "dataSubscriptionIdentifier" : "resourceArn"
+                  },
+                  "resource" : "com.amazonaws.marketplacereporting#DataSubscription"
+               }
+            ]
+         },
+         "type" : "structure"
+      },
+      "com.amazonaws.marketplacereporting#TagResourceOutput" : {
+         "members" : {},
+         "traits" : {
+            "smithy.api#output" : {}
+         },
+         "type" : "structure"
+      },
+      "com.amazonaws.marketplacereporting#TagValue" : {
+         "traits" : {
+            "smithy.api#length" : {
+               "max" : 256,
+               "min" : 0
+            }
+         },
+         "type" : "string"
+      },
+      "com.amazonaws.marketplacereporting#ThrottlingException" : {
+         "members" : {
+            "message" : {
+               "target" : "smithy.api#String"
+            }
+         },
+         "traits" : {
+            "smithy.api#documentation" : "The request was throttled. Retry with exponential backoff.",
+            "smithy.api#error" : "client",
+            "smithy.api#httpError" : 429
+         },
+         "type" : "structure"
+      },
       "com.amazonaws.marketplacereporting#UnauthorizedException" : {
          "members" : {
             "message" : {
@@ -1054,6 +2101,110 @@
             "smithy.api#documentation" : "<p>You do not have permission to perform this action.</p>",
             "smithy.api#error" : "client",
             "smithy.api#httpError" : 401
+         },
+         "type" : "structure"
+      },
+      "com.amazonaws.marketplacereporting#UntagResource" : {
+         "errors" : [
+            {
+               "target" : "com.amazonaws.marketplacereporting#AccessDeniedException"
+            },
+            {
+               "target" : "com.amazonaws.marketplacereporting#BadRequestException"
+            },
+            {
+               "target" : "com.amazonaws.marketplacereporting#InternalServerException"
+            },
+            {
+               "target" : "com.amazonaws.marketplacereporting#ResourceNotFoundException"
+            },
+            {
+               "target" : "com.amazonaws.marketplacereporting#ThrottlingException"
+            },
+            {
+               "target" : "com.amazonaws.marketplacereporting#UnauthorizedException"
+            }
+         ],
+         "input" : {
+            "target" : "com.amazonaws.marketplacereporting#UntagResourceInput"
+         },
+         "output" : {
+            "target" : "com.amazonaws.marketplacereporting#UntagResourceOutput"
+         },
+         "traits" : {
+            "aws.iam#conditionKeys" : [
+               "aws:TagKeys"
+            ],
+            "aws.iam#iamAction" : {
+               "documentation" : "Grants permission to remove tags from a data subscription owned by the caller",
+               "resources" : {
+                  "required" : {
+                     "DataSubscription" : {}
+                  }
+               }
+            },
+            "smithy.api#documentation" : "Removes the named tag keys from a data subscription owned by the calling account.",
+            "smithy.api#http" : {
+               "code" : 200,
+               "method" : "POST",
+               "uri" : "/untagResource"
+            },
+            "smithy.test#smokeTests" : [
+               {
+                  "expect" : {
+                     "failure" : {}
+                  },
+                  "id" : "UntagResourceUnauthorized",
+                  "params" : {
+                     "resourceArn" : "arn:aws:aws-marketplace::021234567890:AWSMarketplace/ReportingData/BillingEvent_V1/DataSubscription/ds-0123456789abcde",
+                     "tagKeys" : [
+                        "team"
+                     ]
+                  },
+                  "vendorParams" : {
+                     "region" : "us-east-1"
+                  },
+                  "vendorParamsShape" : "aws.test#AwsVendorParams"
+               }
+            ]
+         },
+         "type" : "operation"
+      },
+      "com.amazonaws.marketplacereporting#UntagResourceInput" : {
+         "members" : {
+            "resourceArn" : {
+               "target" : "com.amazonaws.marketplacereporting#DataSubscriptionIdentifier",
+               "traits" : {
+                  "smithy.api#documentation" : "The ARN of the data subscription to untag.",
+                  "smithy.api#required" : {}
+               }
+            },
+            "tagKeys" : {
+               "target" : "com.amazonaws.marketplacereporting#TagKeyList",
+               "traits" : {
+                  "aws.iam#conditionKeyValue" : "aws:TagKeys",
+                  "smithy.api#documentation" : "The tag keys to remove.",
+                  "smithy.api#required" : {}
+               }
+            }
+         },
+         "traits" : {
+            "smithy.api#input" : {},
+            "smithy.api#references" : [
+               {
+                  "ids" : {
+                     "dataSubscriptionIdentifier" : "resourceArn"
+                  },
+                  "resource" : "com.amazonaws.marketplacereporting#DataSubscription"
+               }
+            ]
+         },
+         "type" : "structure"
+      },
+      "com.amazonaws.marketplacereporting#UntagResourceOutput" : {
+         "members" : {},
+         "traits" : {
+            "smithy.api#output" : {}
          },
          "type" : "structure"
       }
